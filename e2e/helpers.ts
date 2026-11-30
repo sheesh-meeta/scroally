@@ -2,7 +2,7 @@ import { expect, type Page } from "@playwright/test";
 
 /** Read the bar's state from inside the element's shadow root. */
 export const bar = (page: Page) =>
-  page.evaluate(() => ({ ...document.querySelector("scro-ally")!.shadowRoot!.querySelector<HTMLElement>(".sb")!.dataset }));
+  page.evaluate(() => ({ ...document.querySelector("scro-ally")!.shadowRoot!.querySelector<HTMLElement>(".sa")!.dataset }));
 
 /** Fail the test on any page error or console error. */
 export function failOnErrors(page: Page): void {

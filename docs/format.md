@@ -56,7 +56,7 @@ In code, an ally is `{ file, svg, css? }`: the JSON above, the SVG text, and opt
 
 Animations are plain CSS rules on the element's internal bar, keyed by attributes the engine sets:
 
-| Attribute on `.sb` | Value |
+| Attribute on `.sa` | Value |
 |---|---|
 | `data-anim` | The animation playing now. |
 | `data-cat` | The category chain, space-separated. Match with `[data-cat~="winged"]`. |
@@ -66,7 +66,7 @@ Animations are plain CSS rules on the element's internal bar, keyed by attribute
 | `data-motion` | `reduce` when the reader prefers less motion. Loops are switched off for you. |
 
 ```css
-.sb[data-anim="flap"] .p-wing-l { animation: my-flap .36s ease-in-out infinite alternate; }
+.sa[data-anim="flap"] .p-wing-l { animation: my-flap .36s ease-in-out infinite alternate; }
 ```
 
 Shared keyframes you can use: `sa-bob`, `sa-hover`, `sa-shake`, `sa-sway`, `sa-sway-s`, `sa-breathe`, `sa-scan`, `sa-streak`, `sa-z`, `sa-blink`, `sa-startle`, `sa-rise`. They are defined in `src/styles/rig.css`.

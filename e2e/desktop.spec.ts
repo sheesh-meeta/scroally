@@ -25,7 +25,7 @@ test("works like a scrollbar: drag and expand", async ({ page }) => {
   await expect.poll(async () => (await bar(page)).expanded).toBe("true");
 
   const box = await page.evaluate(() => {
-    const r = document.querySelector("scro-ally")!.shadowRoot!.querySelector(".sb-char")!.getBoundingClientRect();
+    const r = document.querySelector("scro-ally")!.shadowRoot!.querySelector(".sa-ally")!.getBoundingClientRect();
     return { x: r.x + r.width / 2, y: r.y + r.height / 2 };
   });
   await page.mouse.move(box.x, box.y);

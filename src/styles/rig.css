@@ -23,38 +23,38 @@
   }
 }
 /* Printing, and Windows High Contrast (where the native scrollbar comes back). */
-@media print, (forced-colors: active) { .sb { display: none !important; } }
+@media print, (forced-colors: active) { .sa { display: none !important; } }
 
 /* ---------- The bar ---------- */
-.sb {
+.sa {
   --tw: 50px; --cw: 44px; --ch: 69px; --rw: 4px;
   position: fixed; top: 0; right: env(safe-area-inset-right, 0px); bottom: env(safe-area-inset-bottom, 0px);
   width: var(--tw); z-index: var(--scroally-z); pointer-events: none;
 }
-.sb[data-side="left"] { right: auto; left: env(safe-area-inset-left, 0px); }
-.sb[data-mode="expand"] { pointer-events: auto; cursor: pointer; }
-.sb[data-overflow="false"] { display: none; }
-.sb-rail {
+.sa[data-side="left"] { right: auto; left: env(safe-area-inset-left, 0px); }
+.sa[data-mode="expand"] { pointer-events: auto; cursor: pointer; }
+.sa[data-overflow="false"] { display: none; }
+.sa-track {
   position: absolute; top: 0; bottom: 0; left: calc(50% - var(--rw) / 2); width: var(--rw);
   background: var(--scroally-rail); border-radius: 99px;
 }
-.sb[data-track="off"] .sb-rail { display: none; }
-.sb-thumb { position: absolute; top: 0; left: 0; right: 0; height: 40px; background: var(--scroally-thumb); border-radius: 99px; will-change: transform; }
-.sb-char {
+.sa[data-track="off"] .sa-track { display: none; }
+.sa-thumb { position: absolute; top: 0; left: 0; right: 0; height: 40px; background: var(--scroally-thumb); border-radius: 99px; will-change: transform; }
+.sa-ally {
   position: absolute; top: 0; left: calc(50% - var(--cw) / 2); width: var(--cw); height: var(--ch);
   pointer-events: auto; cursor: grab; touch-action: none; will-change: transform;
 }
 /* Fingers are bigger than the art: keep the grab area at least 44px. */
-.sb-char::before { content: ""; position: absolute; left: 50%; top: 50%; width: max(100%, 44px); height: max(100%, 44px); transform: translate(-50%, -50%); }
-.sb[data-mode="expand"] .sb-char, .sb[data-mode="expand"] .sb-rail { transition: width .2s ease, height .2s ease, left .2s ease; }
+.sa-ally::before { content: ""; position: absolute; left: 50%; top: 50%; width: max(100%, 44px); height: max(100%, 44px); transform: translate(-50%, -50%); }
+.sa[data-mode="expand"] .sa-ally, .sa[data-mode="expand"] .sa-track { transition: width .2s ease, height .2s ease, left .2s ease; }
 /* The page grew or shrank: glide to the new position. */
-.sb[data-easing="true"] .sb-char, .sb[data-easing="true"] .sb-thumb { transition: transform .3s ease-out, width .2s ease, height .2s ease, left .2s ease; }
-.sb[data-drag="true"] .sb-char { cursor: grabbing; }
-.sb-char svg { position: relative; width: 100%; height: 100%; display: block; overflow: visible; filter: var(--scroally-shadow); }
+.sa[data-easing="true"] .sa-ally, .sa[data-easing="true"] .sa-thumb { transition: transform .3s ease-out, width .2s ease, height .2s ease, left .2s ease; }
+.sa[data-drag="true"] .sa-ally { cursor: grabbing; }
+.sa-ally svg { position: relative; width: 100%; height: 100%; display: block; overflow: visible; filter: var(--scroally-shadow); }
 /* At the small collapsed size, fine details are noise. Art marks them with class="detail". */
-.sb[data-size="compact"] .detail { display: none; }
+.sa[data-size="compact"] .detail { display: none; }
 /* After a long rest, pause every loop to save battery. */
-.sb[data-still="true"] * { animation-play-state: paused !important; }
+.sa[data-still="true"] * { animation-play-state: paused !important; }
 
 /* ---------- Part names (classes, or ids from design tools) ---------- */
 .p-root, .p-tilt, .p-move { transform-box: view-box; transform-origin: 32px 52px; }
@@ -81,7 +81,7 @@
 .p-food { opacity: 0; transition: opacity .3s; }
 /* Art with several views puts each in a group with class "view view-<name>"; only the current one shows. */
 .view:not(.view-on) { display: none; }
-.sb[data-turning="true"] .p-root { animation: sa-turn .19s ease-in-out; }
+.sa[data-turning="true"] .p-root { animation: sa-turn .19s ease-in-out; }
 
 /* Outline styles art can use. */
 .ol { stroke: var(--scroally-ink); stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; }
@@ -103,4 +103,4 @@
 @keyframes sa-rise { 0% { transform: translateY(4px) scale(.5); opacity: 0; } 30% { opacity: .9; } 100% { transform: translateY(-14px) scale(1.2); opacity: 0; } }
 
 /* Reduced motion: keep the poses, drop every loop, turn and transition. */
-.sb[data-motion="reduce"], .sb[data-motion="reduce"] * { animation: none !important; transition: none !important; }
+.sa[data-motion="reduce"], .sa[data-motion="reduce"] * { animation: none !important; transition: none !important; }

@@ -74,7 +74,7 @@ If a category is almost right, change only the part that isn't. A bat sleeps han
 `"2"` means the third rest step; only that step changes. To add a new animation like `hang`, give the ally CSS for it:
 
 ```css
-.sb[data-anim="hang"] .p-root { transform: rotate(180deg); }
+.sa[data-anim="hang"] .p-root { transform: rotate(180deg); }
 ```
 
 See [format.md](format.md) for every field, and [CONTRIBUTING.md](../CONTRIBUTING.md) to add your ally to Scroally itself.

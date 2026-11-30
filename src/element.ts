@@ -165,12 +165,12 @@ export class ScroallyElement extends Base {
     const shadow = this.attachShadow({ mode: "open" });
     this.styles = document.createElement("style");
     this.bar = document.createElement("div");
-    this.bar.className = "sb";
+    this.bar.className = "sa";
     this.bar.setAttribute("part", "bar");
     this.bar.setAttribute("aria-hidden", "true");
-    this.bar.innerHTML = '<div class="sb-rail" part="track"><div class="sb-thumb"></div></div><div class="sb-char" part="ally"></div>';
-    this.thumb = this.bar.querySelector(".sb-thumb")!;
-    this.char = this.bar.querySelector(".sb-char")!;
+    this.bar.innerHTML = '<div class="sa-track" part="track"><div class="sa-thumb"></div></div><div class="sa-ally" part="ally"></div>';
+    this.thumb = this.bar.querySelector(".sa-thumb")!;
+    this.char = this.bar.querySelector(".sa-ally")!;
     shadow.append(this.styles, this.bar);
   }
 

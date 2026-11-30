@@ -11,7 +11,7 @@ test("works on a phone: moves with touch scrolling and is easy to grab", async (
   await expect.poll(async () => (await bar(page)).expanded).toBe("true");
 
   const grab = await page.evaluate(() => {
-    const char = document.querySelector("scro-ally")!.shadowRoot!.querySelector(".sb-char")!;
+    const char = document.querySelector("scro-ally")!.shadowRoot!.querySelector(".sa-ally")!;
     const before = getComputedStyle(char, "::before");
     return Math.min(parseFloat(before.width), parseFloat(before.height));
   });

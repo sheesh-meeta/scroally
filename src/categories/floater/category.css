@@ -6,24 +6,24 @@
 @keyframes fl-turn { 0%, 100% { transform: scaleX(1); } 50% { transform: scaleX(.82); } }
 @keyframes fl-wobble { 0%, 100% { transform: rotate(-14deg); } 50% { transform: rotate(14deg); } }
 
-.sb[data-cat~="floater"] .p-move { transform-origin: 32px 30px; }
-.sb[data-cat~="floater"] .p-body { transition: transform .3s; }
+.sa[data-cat~="floater"] .p-move { transform-origin: 32px 30px; }
+.sa[data-cat~="floater"] .p-body { transition: transform .3s; }
 
 /* Moving */
-.sb[data-anim="rise"] .p-string { animation: fl-string 1.2s ease-in-out infinite; }
-.sb[data-anim="rise"] .p-move { animation: fl-bob 1.2s ease-in-out infinite; }
-.sb[data-anim="zoom"] .p-body { transform: scale(.94, 1.06); }
-.sb[data-anim="zoom"] .p-lines, .sb[data-anim="tumble"] .p-lines { opacity: 1; }
-.sb[data-anim="zoom"] .p-lines line { animation: sa-streak .3s linear infinite; }
-.sb[data-anim="drift"] .p-move { animation: fl-sway 2.4s ease-in-out infinite; }
-.sb[data-anim="drift"] .p-string { animation: fl-string 1.2s ease-in-out infinite; }
-.sb[data-anim="tumble"] .p-move { animation: fl-wobble .4s ease-in-out infinite; }
-.sb[data-anim="tumble"] .p-lines line { animation: sa-streak .3s linear infinite reverse; }
+.sa[data-anim="rise"] .p-string { animation: fl-string 1.2s ease-in-out infinite; }
+.sa[data-anim="rise"] .p-move { animation: fl-bob 1.2s ease-in-out infinite; }
+.sa[data-anim="zoom"] .p-body { transform: scale(.94, 1.06); }
+.sa[data-anim="zoom"] .p-lines, .sa[data-anim="tumble"] .p-lines { opacity: 1; }
+.sa[data-anim="zoom"] .p-lines line { animation: sa-streak .3s linear infinite; }
+.sa[data-anim="drift"] .p-move { animation: fl-sway 2.4s ease-in-out infinite; }
+.sa[data-anim="drift"] .p-string { animation: fl-string 1.2s ease-in-out infinite; }
+.sa[data-anim="tumble"] .p-move { animation: fl-wobble .4s ease-in-out infinite; }
+.sa[data-anim="tumble"] .p-lines line { animation: sa-streak .3s linear infinite reverse; }
 
 /* Resting */
-.sb[data-anim="bob"] .p-move { animation: fl-bob 2.2s ease-in-out infinite; }
-.sb[data-anim="bob"] .p-string { animation: fl-string 3s ease-in-out infinite; }
-.sb[data-anim="sway"] .p-move { animation: fl-sway 4s ease-in-out infinite; }
-.sb[data-anim="turn"] .p-body { animation: fl-turn 4s ease-in-out infinite; }
-.sb[data-anim="hang"] .p-move { animation: fl-bob 5s ease-in-out infinite; }
-.sb[data-anim="ceiling"] .p-body { transform: translateY(-3px) scale(1.06, .92); transform-origin: center top; }
+.sa[data-anim="bob"] .p-move { animation: fl-bob 2.2s ease-in-out infinite; }
+.sa[data-anim="bob"] .p-string { animation: fl-string 3s ease-in-out infinite; }
+.sa[data-anim="sway"] .p-move { animation: fl-sway 4s ease-in-out infinite; }
+.sa[data-anim="turn"] .p-body { animation: fl-turn 4s ease-in-out infinite; }
+.sa[data-anim="hang"] .p-move { animation: fl-bob 5s ease-in-out infinite; }
+.sa[data-anim="ceiling"] .p-body { transform: translateY(-3px) scale(1.06, .92); transform-origin: center top; }
