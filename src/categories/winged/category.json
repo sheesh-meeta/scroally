@@ -1,0 +1,33 @@
+{
+  "schema": "scroally.category/1",
+  "id": "winged",
+  "about": "Birds, bats, bees, butterflies, dragons: anything that flies with wings. Faces you, and only turns its back when flying up.",
+  "parts": {
+    "required": ["wing-l", "wing-r"],
+    "optional": ["head", "eyes", "eyes-closed", "legs", "food", "zzz", "lines"]
+  },
+  "views": ["front", "back"],
+  "eyes": { "range": 1.2, "anchor": { "front": [0.5, 0.35] } },
+  "moving": {
+    "up": { "slow": { "play": "flap", "view": "back" }, "fast": { "play": "soar", "view": "back" } },
+    "down": { "slow": { "play": "flutter", "view": "front" }, "fast": { "play": "dive", "view": "front" } }
+  },
+  "resting": [
+    { "after": 0, "play": "perch", "view": "front", "eyes": "follow" },
+    { "after": 3500, "every": 4000, "view": "front", "pick": [{ "play": "preen", "weight": 1 }, { "play": "look", "weight": 1 }] },
+    { "after": 12000, "play": "sleep", "view": "front" }
+  ],
+  "wake": { "fromStep": 1, "play": "startle", "view": "front", "ms": 320 },
+  "library": {
+    "flap": ["Flying up", "Turns its back to you, both wings beating"],
+    "soar": ["Soaring", "Fast, short wingbeats and speed lines"],
+    "flutter": ["Fluttering down", "Faces you, wings out, feet dangling"],
+    "dive": ["Diving", "Wings pulled in, dropping fast"],
+    "perch": ["Perched", "Faces you, watches your cursor, blinks"],
+    "preen": ["Preening", "Tidies its wing feathers"],
+    "look": ["Looking around", "Tilts its head left and right"],
+    "peck": ["Pecking", "Pecks at seeds by its feet"],
+    "sleep": ["Asleep", "Eyes closed, head drooping, Zzz"],
+    "startle": ["Startled awake", "Puffs up for a moment before taking off"]
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "schema": "scroally.category/1",
+  "id": "roller",
+  "about": "Balls, wheels, marbles, tires: plain objects that roll. Bounces up, rolls down, settles with a wobble, then sits still.",
+  "parts": {
+    "required": ["spin"],
+    "optional": ["body", "shine", "shadow", "lines"]
+  },
+  "views": ["front"],
+  "moving": {
+    "up": { "slow": { "play": "bounce" }, "fast": { "play": "spring" } },
+    "down": { "slow": { "play": "roll" }, "fast": { "play": "spin" } }
+  },
+  "resting": [
+    { "after": 0, "play": "settle" },
+    { "after": 1500, "play": "still" },
+    { "after": 5000, "every": 5000, "pick": [{ "play": "glint" }] }
+  ],
+  "wake": { "fromStep": 1, "play": "nudge", "ms": 250 },
+  "library": {
+    "bounce": ["Bouncing up", "Squashes and stretches its way up"],
+    "spring": ["Springing", "Stretched tall, speed lines below"],
+    "roll": ["Rolling down", "Turns as it rolls"],
+    "spin": ["Spinning down", "A fast spin, speed lines above"],
+    "settle": ["Settling", "Rocks back and forth, smaller each time"],
+    "still": ["Still", "Sits where it stopped"],
+    "glint": ["Glint", "Light catches its surface now and then"],
+    "nudge": ["Nudge", "A little hop before it moves"]
+  }
+}

@@ -1,0 +1,18 @@
+/* Plane colors. Override any of these on the <scro-ally> element. */
+:host {
+  --plane-hull: #F25C54;
+  --plane-wing: #F7F3E8;
+  --plane-stripe: #2F5BFF;
+  --plane-glass: #BFE3FF;
+  --plane-prop: #3A4256;
+}
+.hull { fill: var(--plane-hull); }
+.wing { fill: var(--plane-wing); }
+.stripe { stroke: var(--plane-stripe); stroke-width: 3; }
+.glass { fill: var(--plane-glass); }
+.prop, .spinner { fill: var(--plane-prop); }
+.blur { fill: var(--plane-prop); opacity: .35; }
+.shadow { fill: rgba(10, 16, 40, .18); }
+.light-l { fill: #FF4D4D; }
+.light-r { fill: #2FBF5B; }
+.p-smoke circle { fill: var(--scroally-vapor); }

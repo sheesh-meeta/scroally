@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 100">
+  <g class="p-food"><ellipse cx="23" cy="80" rx="1.7" ry="1.1"/><ellipse cx="31" cy="81.5" rx="1.7" ry="1.1"/><ellipse cx="41" cy="80.5" rx="1.7" ry="1.1"/></g>
+  <g class="p-root"><g class="p-tilt"><g class="p-move">
+    <g class="view view-front">
+      <g class="p-lines"><line x1="12" y1="14" x2="12" y2="26"/><line x1="52" y1="10" x2="52" y2="22"/><line x1="20" y1="4" x2="20" y2="14"/><line x1="44" y1="2" x2="44" y2="12"/></g>
+      <g class="p-wing-l"><path class="wing ol" d="M26 46 C16 38 6 40 2 48 C9 52 17 54 27 54 Z"/></g>
+      <g class="p-wing-r"><path class="wing ol" d="M38 46 C48 38 58 40 62 48 C55 52 47 54 37 54 Z"/></g>
+      <g class="p-legs legs"><path d="M28 64 L28 76 M28 76 L25.5 78 M28 76 L30.5 78 M36 64 L36 76 M36 76 L33.5 78 M36 76 L38.5 78"/></g>
+      <ellipse class="body ol" cx="32" cy="54" rx="12" ry="14"/>
+      <ellipse class="belly" cx="32" cy="58" rx="8" ry="9"/>
+      <g class="p-head">
+        <circle class="body ol" cx="32" cy="36" r="9"/>
+        <g class="p-eyes"><circle class="eye-white" cx="28.5" cy="35" r="2.8"/><circle class="eye-white" cx="35.5" cy="35" r="2.8"/><circle class="p-pupil" cx="28.5" cy="35.4" r="1.4"/><circle class="p-pupil" cx="35.5" cy="35.4" r="1.4"/></g>
+        <g class="p-eyes-closed"><path class="lid" d="M26 35.5 Q28.5 37.6 31 35.5 M33 35.5 Q35.5 37.6 38 35.5"/></g>
+        <path class="beak ol" d="M29.5 39 L34.5 39 L32 44 Z"/>
+        <circle class="cheek detail" cx="25.5" cy="39.5" r="1.8"/><circle class="cheek detail" cx="38.5" cy="39.5" r="1.8"/>
+      </g>
+    </g>
+    <g class="view view-back">
+      <g class="p-lines"><line x1="14" y1="62" x2="14" y2="74"/><line x1="50" y1="60" x2="50" y2="72"/><line x1="22" y1="80" x2="22" y2="90"/><line x1="42" y1="82" x2="42" y2="92"/></g>
+      <path class="wing ol" d="M27 62 L22 78 L32 82 L42 78 L37 62 Z"/>
+      <g class="p-wing-l"><path class="wing ol" d="M26 44 C16 34 6 35 1 43 C8 49 17 52 27 52 Z"/></g>
+      <g class="p-wing-r"><path class="wing ol" d="M38 44 C48 34 58 35 63 43 C56 49 47 52 37 52 Z"/></g>
+      <ellipse class="body ol" cx="32" cy="52" rx="11" ry="15"/>
+      <path class="stripe" d="M32 44 L32 60"/>
+      <circle class="body ol" cx="32" cy="35" r="8"/>
+    </g>
+  </g></g></g>
+  <g class="p-zzz"><text x="42" y="26">z</text><text x="48" y="18">z</text><text x="54" y="9">Z</text></g>
+</svg>

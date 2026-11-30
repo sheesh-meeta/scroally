@@ -1,0 +1,106 @@
+/* Scroally rig: layout of the bar, and the part names every category animates.
+   Art convention: viewBox 64×100, ally centered on (32, 52).
+   Theme it with custom properties on the element, e.g. scro-ally { --scroally-ink: #000; } */
+
+:host {
+  --scroally-ink: #1B2440;
+  --scroally-lines: #8C96AE;
+  --scroally-zzz: #5D6AF0;
+  --scroally-vapor: #CBD3E6;
+  --scroally-rail: rgba(22, 29, 49, .10);
+  --scroally-thumb: rgba(47, 91, 255, .30);
+  --scroally-shadow: drop-shadow(0 1.5px 2px rgba(10, 16, 40, .28));
+  --scroally-z: 2147483000;
+  display: contents;
+}
+@media (prefers-color-scheme: dark) {
+  :host {
+    --scroally-lines: #6E7893;
+    --scroally-zzz: #A9B4FF;
+    --scroally-vapor: #8D97B3;
+    --scroally-rail: rgba(231, 235, 246, .13);
+    --scroally-thumb: rgba(125, 152, 255, .42);
+  }
+}
+/* Printing, and Windows High Contrast (where the native scrollbar comes back). */
+@media print, (forced-colors: active) { .sb { display: none !important; } }
+
+/* ---------- The bar ---------- */
+.sb {
+  --tw: 50px; --cw: 44px; --ch: 69px; --rw: 4px;
+  position: fixed; top: 0; right: env(safe-area-inset-right, 0px); bottom: env(safe-area-inset-bottom, 0px);
+  width: var(--tw); z-index: var(--scroally-z); pointer-events: none;
+}
+.sb[data-side="left"] { right: auto; left: env(safe-area-inset-left, 0px); }
+.sb[data-mode="expand"] { pointer-events: auto; cursor: pointer; }
+.sb[data-overflow="false"] { display: none; }
+.sb-rail {
+  position: absolute; top: 0; bottom: 0; left: calc(50% - var(--rw) / 2); width: var(--rw);
+  background: var(--scroally-rail); border-radius: 99px;
+}
+.sb[data-track="off"] .sb-rail { display: none; }
+.sb-thumb { position: absolute; top: 0; left: 0; right: 0; height: 40px; background: var(--scroally-thumb); border-radius: 99px; will-change: transform; }
+.sb-char {
+  position: absolute; top: 0; left: calc(50% - var(--cw) / 2); width: var(--cw); height: var(--ch);
+  pointer-events: auto; cursor: grab; touch-action: none; will-change: transform;
+}
+/* Fingers are bigger than the art: keep the grab area at least 44px. */
+.sb-char::before { content: ""; position: absolute; left: 50%; top: 50%; width: max(100%, 44px); height: max(100%, 44px); transform: translate(-50%, -50%); }
+.sb[data-mode="expand"] .sb-char, .sb[data-mode="expand"] .sb-rail { transition: width .2s ease, height .2s ease, left .2s ease; }
+/* The page grew or shrank: glide to the new position. */
+.sb[data-easing="true"] .sb-char, .sb[data-easing="true"] .sb-thumb { transition: transform .3s ease-out, width .2s ease, height .2s ease, left .2s ease; }
+.sb[data-drag="true"] .sb-char { cursor: grabbing; }
+.sb-char svg { position: relative; width: 100%; height: 100%; display: block; overflow: visible; filter: var(--scroally-shadow); }
+/* At the small collapsed size, fine details are noise. Art marks them with class="detail". */
+.sb[data-size="compact"] .detail { display: none; }
+/* After a long rest, pause every loop to save battery. */
+.sb[data-still="true"] * { animation-play-state: paused !important; }
+
+/* ---------- Part names (classes, or ids from design tools) ---------- */
+.p-root, .p-tilt, .p-move { transform-box: view-box; transform-origin: 32px 52px; }
+.p-tilt { transition: transform .38s cubic-bezier(.3, 1.3, .5, 1); }
+.p-wing-l, .p-fin-l { transform-box: fill-box; transform-origin: right center; transition: transform .2s; }
+.p-wing-r, .p-fin-r { transform-box: fill-box; transform-origin: left center; transition: transform .2s; }
+.p-head { transform-box: fill-box; transform-origin: center bottom; transition: transform .3s; }
+.p-eyes { transform-box: fill-box; transform-origin: center; transition: opacity .3s; }
+.p-flame, .p-legs, .p-leg-l, .p-leg-r, .p-arm-l, .p-arm-r, .p-thread, .p-string { transform-box: fill-box; transform-origin: center top; }
+.p-chute, .p-gauge { transform-box: fill-box; transform-origin: center bottom; }
+.p-tail, .p-spin, .p-body, .p-prop { transform-box: fill-box; transform-origin: center; }
+.p-vapor circle, .p-smoke circle, .p-bubbles circle { transform-box: fill-box; transform-origin: center; opacity: 0; fill: var(--scroally-vapor); }
+.p-pupil { transform-box: view-box; fill: var(--scroally-ink); transform: translate(calc(var(--ex, 0) * 1px), calc(var(--ey, 0) * 1px)); transition: transform .15s ease-out; }
+.p-eyes-closed, .p-eyes-happy { opacity: 0; }
+.p-lines { opacity: 0; transition: opacity .15s; }
+.p-lines line { stroke: var(--scroally-lines); stroke-width: 1.6; stroke-linecap: round; }
+.p-lines line:nth-child(2) { animation-delay: -.12s !important; }
+.p-lines line:nth-child(3) { animation-delay: -.24s !important; }
+.p-lines line:nth-child(4) { animation-delay: -.06s !important; }
+.p-zzz { opacity: 0; transition: opacity .3s; }
+.p-zzz text { font: 800 8px system-ui, sans-serif; fill: var(--scroally-zzz); }
+.p-zzz text:nth-child(2) { font-size: 10px; }
+.p-zzz text:nth-child(3) { font-size: 12px; }
+.p-food { opacity: 0; transition: opacity .3s; }
+/* Art with several views puts each in a group with class "view view-<name>"; only the current one shows. */
+.view:not(.view-on) { display: none; }
+.sb[data-turning="true"] .p-root { animation: sa-turn .19s ease-in-out; }
+
+/* Outline styles art can use. */
+.ol { stroke: var(--scroally-ink); stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; }
+.lid { fill: none; stroke: var(--scroally-ink); stroke-width: 1.4; stroke-linecap: round; }
+
+/* ---------- Shared keyframes (sa-*) for any category ---------- */
+@keyframes sa-turn { 0%, 100% { transform: scaleX(1); } 50% { transform: scaleX(.06); } }
+@keyframes sa-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-1.6px); } }
+@keyframes sa-hover { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-1.2px); } }
+@keyframes sa-shake { 0% { transform: translate(-.6px, 0); } 25% { transform: translate(.6px, .4px); } 50% { transform: translate(-.4px, -.4px); } 75% { transform: translate(.5px, .2px); } 100% { transform: translate(-.6px, 0); } }
+@keyframes sa-sway { 0%, 100% { transform: rotate(-6deg); } 50% { transform: rotate(6deg); } }
+@keyframes sa-sway-s { 0%, 100% { transform: rotate(-4deg) translateY(0); } 50% { transform: rotate(4deg) translateY(-1px); } }
+@keyframes sa-breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.035); } }
+@keyframes sa-scan { 0%, 12% { transform: translateX(0); } 28%, 44% { transform: translateX(-1.8px); } 60%, 76% { transform: translateX(1.8px); } 92%, 100% { transform: translateX(0); } }
+@keyframes sa-streak { 0% { transform: translateY(-8px); opacity: 0; } 30% { opacity: 1; } 100% { transform: translateY(14px); opacity: 0; } }
+@keyframes sa-z { 0% { transform: translate(0, 4px); opacity: 0; } 30% { opacity: 1; } 100% { transform: translate(4px, -8px); opacity: 0; } }
+@keyframes sa-blink { 0%, 92%, 100% { transform: scaleY(1); } 96% { transform: scaleY(.1); } }
+@keyframes sa-startle { 0% { transform: scale(1); } 40% { transform: scale(1.14) translateY(-2px); } 100% { transform: scale(1); } }
+@keyframes sa-rise { 0% { transform: translateY(4px) scale(.5); opacity: 0; } 30% { opacity: .9; } 100% { transform: translateY(-14px) scale(1.2); opacity: 0; } }
+
+/* Reduced motion: keep the poses, drop every loop, turn and transition. */
+.sb[data-motion="reduce"], .sb[data-motion="reduce"] * { animation: none !important; transition: none !important; }

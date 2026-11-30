@@ -1,0 +1,13 @@
+/* Fish colors. Override any of these on the <scro-ally> element. */
+:host {
+  --fish-body: #FF8A1F;
+  --fish-fin: #F25C1F;
+  --fish-band: #FFFFFF;
+  --fish-eye: #FFFFFF;
+  --fish-bubble: #9FD4FF;
+}
+.body { fill: var(--fish-body); }
+.fin { fill: var(--fish-fin); }
+.band { fill: var(--fish-band); }
+.eye { fill: var(--fish-eye); }
+.p-bubbles circle { fill: none; stroke: var(--fish-bubble); stroke-width: 1; }

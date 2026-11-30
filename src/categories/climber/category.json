@@ -1,0 +1,32 @@
+{
+  "schema": "scroally.category/1",
+  "id": "climber",
+  "about": "Spiders, geckos, beetles, wall-crawling heroes: anything that clings to walls. Crawls up, lowers itself on a thread, rests perfectly still.",
+  "parts": {
+    "required": ["leg-l", "leg-r"],
+    "optional": ["eyes", "thread", "web", "lines"]
+  },
+  "views": ["front"],
+  "eyes": { "range": 1.1, "anchor": { "front": [0.5, 0.43] } },
+  "moving": {
+    "up": { "slow": { "play": "crawl" }, "fast": { "play": "scurry" } },
+    "down": { "slow": { "play": "abseil" }, "fast": { "play": "drop" } }
+  },
+  "resting": [
+    { "after": 0, "play": "cling", "eyes": "follow" },
+    { "after": 3500, "every": 4000, "pick": [{ "play": "weave", "weight": 1 }, { "play": "look", "weight": 1 }] },
+    { "after": 12000, "play": "still" }
+  ],
+  "wake": { "fromStep": 2, "play": "twitch", "ms": 300 },
+  "library": {
+    "crawl": ["Crawling up", "Legs step in turns"],
+    "scurry": ["Scurrying", "Legs a blur, speed lines below"],
+    "abseil": ["Lowering on a thread", "Hangs from a silk thread, legs tucked, swaying"],
+    "drop": ["Dropping", "Falls fast on its thread, legs pulled in"],
+    "cling": ["Clinging", "Holds on, watches your cursor"],
+    "weave": ["Weaving", "Spins a small web behind itself"],
+    "look": ["Looking around", "Eyes scan left and right"],
+    "still": ["Resting still", "Legs tucked, perfectly still. Spiders don't close their eyes."],
+    "twitch": ["Twitch", "A quick shiver before moving"]
+  }
+}

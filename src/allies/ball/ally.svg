@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 100">
+  <ellipse class="p-shadow shadow" cx="32" cy="72" rx="14" ry="2.6"/>
+  <g class="p-root"><g class="p-tilt"><g class="p-move">
+    <g class="p-lines"><line x1="12" y1="62" x2="12" y2="74"/><line x1="52" y1="60" x2="52" y2="72"/><line x1="20" y1="78" x2="20" y2="88"/><line x1="44" y1="80" x2="44" y2="90"/></g>
+    <g class="p-body">
+      <g class="p-spin">
+        <circle class="base" cx="32" cy="52" r="18"/>
+        <path class="seg-a" d="M32 52 L32 34 A18 18 0 0 1 47.6 43 Z"/>
+        <path class="seg-b" d="M32 52 L47.6 61 A18 18 0 0 1 32 70 Z"/>
+        <path class="seg-c" d="M32 52 L16.4 61 A18 18 0 0 1 16.4 43 Z"/>
+        <circle class="cap" cx="32" cy="52" r="3.4"/>
+      </g>
+      <circle class="ol" fill="none" cx="32" cy="52" r="18"/>
+      <ellipse class="p-shine shine" cx="25" cy="42" rx="5" ry="3" transform="rotate(-30 25 42)"/>
+    </g>
+  </g></g></g>
+</svg>

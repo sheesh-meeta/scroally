@@ -1,0 +1,10 @@
+{
+  "schema": "scroally.ally/1",
+  "id": "plane",
+  "name": "Plane",
+  "extends": "aircraft",
+  "version": "1.0.0",
+  "author": "Scroally",
+  "license": "MIT",
+  "art": { "format": "svg", "file": "ally.svg" }
+}

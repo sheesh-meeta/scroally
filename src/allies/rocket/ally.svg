@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 100">
+  <defs><clipPath id="rkNoseClip"><rect x="0" y="0" width="64" height="38"/></clipPath></defs>
+  <rect class="p-pad" x="4" y="91.5" width="56" height="2.6" rx="1.3"/>
+  <g class="p-root"><g class="p-tilt"><g class="p-move">
+    <g class="p-lines"><line x1="10" y1="40" x2="10" y2="52"/><line x1="54" y1="48" x2="54" y2="62"/><line x1="15" y1="72" x2="15" y2="82"/><line x1="49" y1="80" x2="49" y2="92"/></g>
+    <g class="p-chute">
+      <path class="cord" d="M8 18 L30.5 25 M20 18 L31 24.5 M44 18 L33 24.5 M56 18 L33.5 25"/>
+      <path class="chute ol" d="M8 18 Q32 -8 56 18 Q50 13.5 44 18 Q38 13.5 32 18 Q26 13.5 20 18 Q14 13.5 8 18 Z"/>
+    </g>
+    <g class="p-smoke"><circle cx="22" cy="90" r="4.5"/><circle cx="42" cy="90" r="4.5"/><circle cx="32" cy="94" r="5.5"/></g>
+    <g class="p-flame"><path class="fl-out" d="M27 85 Q32 106 37 85 Z"/><path class="fl-in" d="M29.5 85 Q32 98 34.5 85 Z"/></g>
+    <g class="p-legs legs"><path d="M21 70 L12 91 M8.5 91 L15.5 91"/><path d="M43 70 L52 91 M48.5 91 L55.5 91"/></g>
+    <path class="fin ol" d="M20 62 L10 76 L10 84 L20 78 Z"/>
+    <path class="fin ol" d="M44 62 L54 76 L54 84 L44 78 Z"/>
+    <path class="nozzle ol" d="M25 80 L39 80 L37 85 L27 85 Z"/>
+    <path class="hull" d="M32 24 C42 32 45 44 44 56 L44 76 Q44 80 40 80 L24 80 Q20 80 20 76 L20 56 C19 44 22 32 32 24 Z"/>
+    <path class="nose" clip-path="url(#rkNoseClip)" d="M32 24 C42 32 45 44 44 56 L20 56 C19 44 22 32 32 24 Z"/>
+    <path fill="none" class="ol" d="M32 24 C42 32 45 44 44 56 L44 76 Q44 80 40 80 L24 80 Q20 80 20 76 L20 56 C19 44 22 32 32 24 Z"/>
+    <circle class="p-beacon detail" cx="32" cy="30" r="1.8"/>
+    <circle class="win-ring ol" cx="32" cy="50" r="8.5"/>
+    <circle class="p-window" cx="32" cy="50" r="6.3"/>
+    <g class="p-eyes"><circle class="p-pupil" cx="29.4" cy="50" r="1.5"/><circle class="p-pupil" cx="34.6" cy="50" r="1.5"/></g>
+    <g class="p-eyes-happy"><path class="lid" d="M27.6 51 Q29.4 48.6 31.2 51 M32.8 51 Q34.6 48.6 36.4 51"/></g>
+    <rect class="gauge-bg detail" x="29" y="62" width="6" height="14" rx="2"/>
+    <rect class="p-gauge detail" x="29" y="62" width="6" height="14" rx="2"/>
+    <g class="p-vapor"><circle cx="17" cy="86" r="2.6"/><circle cx="47" cy="86" r="2.6"/><circle cx="20" cy="82" r="2"/></g>
+  </g></g></g>
+</svg>

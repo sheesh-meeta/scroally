@@ -1,0 +1,14 @@
+/* Cat colors. Override any of these on the <scro-ally> element. */
+:host {
+  --cat-fur: #F4A340;
+  --cat-belly: #FFE6C2;
+  --cat-ear: #FF9BB0;
+  --cat-eye: #A7E36B;
+  --cat-nose: #E56A8A;
+}
+.fur, .tail { fill: var(--cat-fur); }
+.belly { fill: var(--cat-belly); }
+.ear { fill: var(--cat-ear); }
+.eye { fill: var(--cat-eye); }
+.nose { fill: var(--cat-nose); }
+.whisker { fill: none; stroke: var(--scroally-ink); stroke-width: .8; stroke-linecap: round; opacity: .6; }

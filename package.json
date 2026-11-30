@@ -1,0 +1,77 @@
+{
+  "name": "scroally",
+  "version": "1.0.0",
+  "description": "A scrollbar with an ally in it: an animated character that climbs, dives, rests and naps as you scroll.",
+  "keywords": [
+    "scrollbar",
+    "custom-scrollbar",
+    "scroll",
+    "mascot",
+    "character",
+    "animation",
+    "web-component"
+  ],
+  "license": "MIT",
+  "author": "sheesh-meeta",
+  "homepage": "https://github.com/sheesh-meeta/scroally#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sheesh-meeta/scroally.git"
+  },
+  "bugs": {
+    "url": "https://github.com/sheesh-meeta/scroally/issues"
+  },
+  "type": "module",
+  "module": "./dist/index.js",
+  "types": "./dist/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/types/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./core": {
+      "types": "./dist/types/core.d.ts",
+      "default": "./dist/core.js"
+    },
+    "./react": {
+      "types": "./dist/types/react.d.ts",
+      "default": "./dist/react.js"
+    },
+    "./allies/*": {
+      "types": "./dist/types/allies/*/index.d.ts",
+      "default": "./dist/allies/*.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": true,
+  "peerDependencies": {
+    "react": ">=18"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
+  },
+  "scripts": {
+    "dev": "vite demo",
+    "build": "vite build && tsc -p tsconfig.build.json",
+    "build:site": "vite build demo --config vite.site.config.ts",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "typecheck": "tsc --noEmit",
+    "check": "npm run typecheck && npm test && npm run build"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.63.0",
+    "@types/node": "^22.10.2",
+    "@types/react": "18.3.12",
+    "esbuild": "^0.21.5",
+    "jsdom": "25.0.1",
+    "react": "18.3.1",
+    "typescript": "5.6.3",
+    "vite": "5.4.11",
+    "vitest": "2.1.8"
+  }
+}

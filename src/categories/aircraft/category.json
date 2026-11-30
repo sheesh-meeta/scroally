@@ -1,0 +1,35 @@
+{
+  "schema": "scroally.category/1",
+  "id": "aircraft",
+  "about": "Planes, helicopters, paper planes, drones. Points where it flies, circles while waiting, then lands and parks. The pilot may nap; the plane doesn't.",
+  "parts": {
+    "required": ["prop"],
+    "optional": ["prop-blur", "lights", "shadow", "smoke", "eyes", "eyes-closed", "zzz", "lines"]
+  },
+  "views": ["top"],
+  "eyes": { "range": 0.9, "anchor": { "top": [0.5, 0.35] } },
+  "moving": {
+    "up": { "slow": { "play": "climb" }, "fast": { "play": "full-throttle" } },
+    "down": { "slow": { "play": "glide" }, "fast": { "play": "dive" } }
+  },
+  "resting": [
+    { "after": 0, "play": "circle", "eyes": "follow" },
+    { "after": 2500, "play": "landed", "eyes": "follow" },
+    { "after": 6000, "every": 4000, "pick": [{ "play": "lights-check", "weight": 1 }, { "play": "look", "weight": 1 }] },
+    { "after": 12000, "play": "parked" }
+  ],
+  "wake": { "fromStep": 1, "play": "prop-start", "ms": 500 },
+  "edges": { "bottom": { "play": "landed", "replaces": 1 } },
+  "library": {
+    "climb": ["Climbing", "Nose up, propeller turning"],
+    "full-throttle": ["Full throttle", "Propeller a blur, speed lines behind"],
+    "glide": ["Gliding down", "Turns nose-down and glides, propeller slow"],
+    "dive": ["Diving", "Nose-down at full speed"],
+    "circle": ["Circling", "Banks gently left and right while it waits"],
+    "landed": ["Landed", "On the ground, propeller winding down, wingtip lights blink"],
+    "lights-check": ["Lights check", "Wingtip lights flash; the pilot checks around"],
+    "look": ["Looking around", "The pilot looks left and right"],
+    "parked": ["Parked", "Engine off, lights off; the pilot naps"],
+    "prop-start": ["Engine start", "A puff of smoke and the propeller sputters to life"]
+  }
+}

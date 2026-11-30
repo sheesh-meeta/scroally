@@ -1,0 +1,10 @@
+{
+  "schema": "scroally.ally/1",
+  "id": "rocket",
+  "name": "Rocket",
+  "extends": "thruster",
+  "version": "0.1.0",
+  "author": "Scroally",
+  "license": "MIT",
+  "art": { "format": "svg", "file": "ally.svg" }
+}

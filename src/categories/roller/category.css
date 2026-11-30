@@ -1,0 +1,27 @@
+/* Category: roller (balls, wheels, marbles). Front view.
+   Parts: p-spin (required: the part that turns), p-body (squash and stretch), p-shine, p-shadow, p-lines. */
+@keyframes rl-turn { to { transform: rotate(360deg); } }
+@keyframes rl-bounce { 0%, 100% { transform: translateY(0) scale(1.08, .9); } 45% { transform: translateY(-6px) scale(.94, 1.06); } }
+@keyframes rl-settle { 0% { transform: rotate(-14deg); } 30% { transform: rotate(9deg); } 55% { transform: rotate(-5deg); } 80% { transform: rotate(2deg); } 100% { transform: rotate(0); } }
+@keyframes rl-glint { 0%, 70%, 100% { opacity: 0; } 80% { opacity: 1; } }
+@keyframes rl-nudge { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+
+.sb[data-cat~="roller"] .p-body { transform-origin: center bottom; }
+.sb[data-cat~="roller"] .p-shine { opacity: .55; }
+
+/* Moving */
+.sb[data-anim="bounce"] .p-body { animation: rl-bounce .5s ease-in-out infinite; }
+.sb[data-anim="spring"] .p-body { transform: scale(.88, 1.14); }
+.sb[data-anim="spring"] .p-lines, .sb[data-anim="spin"] .p-lines { opacity: 1; }
+.sb[data-anim="spring"] .p-lines line { animation: sa-streak .3s linear infinite; }
+.sb[data-anim="roll"] .p-spin { animation: rl-turn 1.2s linear infinite; }
+.sb[data-anim="spin"] .p-spin { animation: rl-turn .3s linear infinite; }
+.sb[data-anim="spin"] .p-lines line { animation: sa-streak .3s linear infinite reverse; }
+
+/* Resting */
+.sb[data-anim="settle"] .p-spin { animation: rl-settle 1.2s ease-out 1 both; }
+.sb[data-anim="still"] .p-spin { transform: rotate(0); }
+.sb[data-anim="glint"] .p-shine { animation: rl-glint 2.5s ease-in-out infinite; }
+
+/* Waking */
+.sb[data-anim="nudge"] .p-body { animation: rl-nudge .25s ease-out; }

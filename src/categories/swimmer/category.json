@@ -1,0 +1,32 @@
+{
+  "schema": "scroally.category/1",
+  "id": "swimmer",
+  "about": "Fish, tadpoles, submarines, seals. Swims up tail first, sinks gently, rests by hovering with slow fins. Fish have no eyelids, so no closed eyes.",
+  "parts": {
+    "required": ["tail"],
+    "optional": ["fin-l", "fin-r", "eyes", "bubbles", "lines"]
+  },
+  "views": ["top"],
+  "eyes": { "range": 1, "anchor": { "top": [0.5, 0.32] } },
+  "moving": {
+    "up": { "slow": { "play": "swim" }, "fast": { "play": "dart" } },
+    "down": { "slow": { "play": "sink" }, "fast": { "play": "plunge" } }
+  },
+  "resting": [
+    { "after": 0, "play": "hover", "eyes": "follow" },
+    { "after": 3500, "every": 4000, "pick": [{ "play": "bubbles", "weight": 2 }, { "play": "look", "weight": 1 }] },
+    { "after": 12000, "play": "rest" }
+  ],
+  "wake": { "fromStep": 2, "play": "flick", "ms": 300 },
+  "library": {
+    "swim": ["Swimming up", "Tail sweeps side to side"],
+    "dart": ["Darting", "Fast tail beats, speed lines behind"],
+    "sink": ["Sinking", "Lets itself sink, fins fluttering, bubbles rising"],
+    "plunge": ["Plunging", "Turns head-down and races"],
+    "hover": ["Hovering", "Fins flutter to hold still; watches your cursor"],
+    "bubbles": ["Blowing bubbles", "A few bubbles float up"],
+    "look": ["Looking around", "Eyes swivel left and right"],
+    "rest": ["Resting", "Barely moving, fins slow, colors a little dimmer"],
+    "flick": ["Tail flick", "A quick flick before swimming off"]
+  }
+}

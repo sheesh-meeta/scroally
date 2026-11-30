@@ -1,0 +1,18 @@
+/* Bird colors. Override any of these on the <scro-ally> element. */
+:host {
+  --bird-body: #3D8BFF;
+  --bird-wing: #2363D9;
+  --bird-belly: #FFE08A;
+  --bird-beak: #FF9F1C;
+  --bird-cheek: #FF8FA3;
+  --bird-seed: #B07A3B;
+}
+.body { fill: var(--bird-body); }
+.wing { fill: var(--bird-wing); }
+.stripe { stroke: var(--bird-wing); stroke-width: 3; stroke-linecap: round; fill: none; }
+.belly { fill: var(--bird-belly); }
+.beak { fill: var(--bird-beak); }
+.cheek { fill: var(--bird-cheek); opacity: .8; }
+.eye-white { fill: #FFFFFF; }
+.legs path { fill: none; stroke: var(--bird-beak); stroke-width: 1.6; stroke-linecap: round; }
+.p-food ellipse { fill: var(--bird-seed); }

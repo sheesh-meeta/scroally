@@ -1,0 +1,25 @@
+/* Rocket colors. Override any of these on the <scro-ally> element. */
+:host {
+  --rocket-hull: #FFFFFF;
+  --rocket-accent: #2F5BFF;
+  --rocket-window: #BFE3FF;
+  --rocket-metal: #8A94AD;
+  --rocket-flame: #FF8A1F;
+  --rocket-flame-core: #FFD23F;
+  --rocket-chute: #FF5D73;
+  --rocket-gauge: #2FBF5B;
+  --rocket-gauge-bg: #DCE3F2;
+  --rocket-beacon: #FF4D4D;
+}
+.hull { fill: var(--rocket-hull); }
+.nose, .fin, .win-ring { fill: var(--rocket-accent); }
+.nozzle, .p-pad { fill: var(--rocket-metal); }
+.p-window { fill: var(--rocket-window); transition: fill .5s; }
+.gauge-bg { fill: var(--rocket-gauge-bg); }
+.p-gauge { fill: var(--rocket-gauge); }
+.p-beacon { fill: var(--rocket-beacon); }
+.legs path { fill: none; stroke: var(--scroally-ink); stroke-width: 2; stroke-linecap: round; }
+.fl-out { fill: var(--rocket-flame); }
+.fl-in { fill: var(--rocket-flame-core); }
+.chute { fill: var(--rocket-chute); }
+.cord { fill: none; stroke: var(--scroally-ink); stroke-width: .8; }

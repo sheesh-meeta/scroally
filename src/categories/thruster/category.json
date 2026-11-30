@@ -1,0 +1,136 @@
+{
+  "schema": "scroally.category/1",
+  "id": "thruster",
+  "about": "Rockets, jetpacks, spaceships: anything held up by an engine. Objects don't sleep; they land and power down.",
+  "parts": {
+    "required": [
+      "flame"
+    ],
+    "optional": [
+      "legs",
+      "chute",
+      "pad",
+      "beacon",
+      "window",
+      "gauge",
+      "vapor",
+      "smoke",
+      "eyes",
+      "eyes-happy",
+      "lines"
+    ]
+  },
+  "views": [
+    "side"
+  ],
+  "eyes": {
+    "range": 1.6,
+    "anchor": {
+      "side": [
+        0.5,
+        0.5
+      ]
+    }
+  },
+  "moving": {
+    "up": {
+      "slow": {
+        "play": "thrust"
+      },
+      "fast": {
+        "play": "boost"
+      }
+    },
+    "down": {
+      "slow": {
+        "play": "parachute"
+      },
+      "fast": {
+        "play": "retro-burn"
+      }
+    }
+  },
+  "resting": [
+    {
+      "after": 0,
+      "play": "hover",
+      "eyes": "follow"
+    },
+    {
+      "after": 1200,
+      "play": "landed",
+      "eyes": "follow"
+    },
+    {
+      "after": 4500,
+      "every": 4000,
+      "pick": [
+        {
+          "play": "refuel",
+          "weight": 2
+        },
+        {
+          "play": "systems-check",
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "after": 12000,
+      "play": "powered-down"
+    }
+  ],
+  "wake": {
+    "fromStep": 1,
+    "play": "ignition",
+    "ms": 450
+  },
+  "edges": {
+    "bottom": {
+      "play": "landed",
+      "replaces": 1
+    }
+  },
+  "library": {
+    "thrust": [
+      "Climbing",
+      "Engine on a steady flame, gentle bob"
+    ],
+    "boost": [
+      "Boosting",
+      "Full thrust, shaking, speed lines trail below"
+    ],
+    "parachute": [
+      "Parachute descent",
+      "Engine off, drifts down under a parachute; legs come out on the final approach"
+    ],
+    "retro-burn": [
+      "Retro-burn",
+      "Stays upright and fires its engine to brake; legs come out on the final approach"
+    ],
+    "hover": [
+      "Hovering",
+      "A small flame holds it in place; landing legs unfold"
+    ],
+    "landed": [
+      "Landed",
+      "Engine off on a landing pad, vents vapor, beacon blinks"
+    ],
+    "refuel": [
+      "Refueling",
+      "Fuel gauge fills; the pilot looks happy"
+    ],
+    "systems-check": [
+      "Systems check",
+      "Beacon flashes fast; the pilot scans the instruments"
+    ],
+    "powered-down": [
+      "Powered down",
+      "Cabin dark, no vapor, beacon off"
+    ],
+    "ignition": [
+      "Ignition",
+      "Smoke puff and engine light-up before it moves"
+    ]
+  }
+}

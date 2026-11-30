@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 100">
+  <g class="p-bubbles"><circle cx="40" cy="22" r="2.2"/><circle cx="35" cy="16" r="1.6"/><circle cx="42" cy="12" r="1.2"/></g>
+  <g class="p-root"><g class="p-tilt"><g class="p-move">
+    <g class="p-lines"><line x1="14" y1="70" x2="14" y2="82"/><line x1="50" y1="68" x2="50" y2="80"/><line x1="22" y1="88" x2="22" y2="98"/><line x1="42" y1="90" x2="42" y2="100"/></g>
+    <path class="p-tail fin ol" d="M32 68 L21 88 Q32 83 43 88 Z"/>
+    <path class="p-fin-l fin ol" d="M23 44 L11 53 L22.5 55 Z"/>
+    <path class="p-fin-r fin ol" d="M41 44 L53 53 L41.5 55 Z"/>
+    <path class="body ol" d="M32 20 C42 24 44 40 42 54 C40.5 63 36.5 70 32 72 C27.5 70 23.5 63 22 54 C20 40 22 24 32 20 Z"/>
+    <path class="band detail" d="M23.5 46 Q32 50 40.5 46 L40.8 52 Q32 56 23.2 52 Z"/>
+    <path class="band detail" d="M25 60 Q32 63 39 60 L38 64.5 Q32 67 26 64.5 Z"/>
+    <g class="p-eyes"><circle class="eye" cx="26.5" cy="32" r="3.2"/><circle class="eye" cx="37.5" cy="32" r="3.2"/><circle class="p-pupil" cx="26.5" cy="32.2" r="1.6"/><circle class="p-pupil" cx="37.5" cy="32.2" r="1.6"/></g>
+  </g></g></g>
+</svg>

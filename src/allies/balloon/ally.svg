@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 100">
+  <g class="p-root"><g class="p-tilt"><g class="p-move">
+    <g class="p-lines"><line x1="12" y1="56" x2="12" y2="68"/><line x1="52" y1="54" x2="52" y2="66"/><line x1="18" y1="72" x2="18" y2="82"/><line x1="46" y1="74" x2="46" y2="84"/></g>
+    <path class="p-string string" d="M32 53 Q28 62 33 70 Q37 78 31 90"/>
+    <g class="p-body">
+      <path class="balloon ol" d="M32 8 C46 8 51 20 50 30 C49 42 39 50 32 52 C25 50 15 42 14 30 C13 20 18 8 32 8 Z"/>
+      <path class="balloon ol" d="M29.5 52 L34.5 52 L33.5 55.5 L30.5 55.5 Z"/>
+      <ellipse class="p-shine shine" cx="24" cy="21" rx="4.5" ry="7" transform="rotate(20 24 21)"/>
+    </g>
+  </g></g></g>
+</svg>

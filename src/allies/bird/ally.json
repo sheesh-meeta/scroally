@@ -1,0 +1,15 @@
+{
+  "schema": "scroally.ally/1",
+  "id": "bird",
+  "name": "Bird",
+  "extends": "winged",
+  "version": "0.1.0",
+  "author": "Scroally",
+  "license": "MIT",
+  "art": { "format": "svg", "file": "ally.svg" },
+  "override": {
+    "resting": {
+      "1": { "pick": [{ "play": "peck", "weight": 2 }, { "play": "preen", "weight": 1 }, { "play": "look", "weight": 1 }] }
+    }
+  }
+}

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 100">
+  <ellipse class="p-shadow shadow" cx="34" cy="86" rx="22" ry="3.5"/>
+  <g class="p-root"><g class="p-tilt"><g class="p-move">
+    <g class="p-lines"><line x1="10" y1="68" x2="10" y2="80"/><line x1="54" y1="66" x2="54" y2="78"/><line x1="20" y1="84" x2="20" y2="94"/><line x1="44" y1="86" x2="44" y2="96"/></g>
+    <g class="p-smoke"><circle cx="24" cy="22" r="4"/><circle cx="40" cy="22" r="4"/></g>
+    <path class="wing ol" d="M26 45 L3 54 L3 60 L26 56 Z"/>
+    <path class="wing ol" d="M38 45 L61 54 L61 60 L38 56 Z"/>
+    <path class="wing ol" d="M28 70 L18 76 L18 79.5 L29 76.5 Z"/>
+    <path class="wing ol" d="M36 70 L46 76 L46 79.5 L35 76.5 Z"/>
+    <path class="hull ol" d="M32 22 C37 24 38.5 34 38.5 44 L37 72 Q32 79 27 72 L25.5 44 C25.5 34 27 24 32 22 Z"/>
+    <path class="stripe" d="M26 52 L38 52"/>
+    <ellipse class="glass ol" cx="32" cy="36" rx="4.4" ry="6.4"/>
+    <g class="p-eyes"><circle class="p-pupil" cx="30.4" cy="35" r="1.1"/><circle class="p-pupil" cx="33.6" cy="35" r="1.1"/></g>
+    <g class="p-eyes-closed"><path class="lid" d="M29.2 35.4 Q30.4 36.6 31.6 35.4 M32.4 35.4 Q33.6 36.6 34.8 35.4"/></g>
+    <g class="p-lights detail"><circle class="light-l" cx="5.5" cy="57" r="1.6"/><circle class="light-r" cx="58.5" cy="57" r="1.6"/></g>
+    <ellipse class="p-prop-blur blur" cx="32" cy="20.5" rx="10" ry="1.8"/>
+    <rect class="p-prop prop" x="23" y="19.3" width="18" height="2.4" rx="1.2"/>
+    <circle class="spinner ol" cx="32" cy="21.5" r="2.2"/>
+  </g></g></g>
+  <g class="p-zzz"><text x="40" y="30">z</text><text x="46" y="22">z</text><text x="52" y="13">Z</text></g>
+</svg>

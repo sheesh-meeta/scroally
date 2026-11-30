@@ -1,0 +1,14 @@
+/* Ball colors. Override any of these on the <scro-ally> element. */
+:host {
+  --ball-base: #FFFFFF;
+  --ball-a: #FF5D73;
+  --ball-b: #2F5BFF;
+  --ball-c: #FFC93C;
+}
+.base { fill: var(--ball-base); }
+.seg-a { fill: var(--ball-a); }
+.seg-b { fill: var(--ball-b); }
+.seg-c { fill: var(--ball-c); }
+.cap { fill: var(--ball-base); stroke: var(--scroally-ink); stroke-width: 1; }
+.shine { fill: #FFFFFF; }
+.shadow { fill: rgba(10, 16, 40, .18); }

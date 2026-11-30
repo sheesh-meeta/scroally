@@ -1,0 +1,10 @@
+{
+  "schema": "scroally.ally/1",
+  "id": "balloon",
+  "name": "Balloon",
+  "extends": "floater",
+  "version": "1.0.0",
+  "author": "Scroally",
+  "license": "MIT",
+  "art": { "format": "svg", "file": "ally.svg" }
+}

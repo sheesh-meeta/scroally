@@ -1,0 +1,32 @@
+{
+  "schema": "scroally.category/1",
+  "id": "walker",
+  "about": "Cats, dogs, mice, hikers, heroes: anything with arms and legs. Climbs up, creeps down, sits, grooms and naps.",
+  "parts": {
+    "required": ["arm-l", "arm-r"],
+    "optional": ["head", "eyes", "eyes-closed", "leg-l", "leg-r", "tail", "lines", "zzz"]
+  },
+  "views": ["front"],
+  "eyes": { "range": 1.2, "anchor": { "front": [0.5, 0.4] } },
+  "moving": {
+    "up": { "slow": { "play": "climb" }, "fast": { "play": "leap" } },
+    "down": { "slow": { "play": "creep" }, "fast": { "play": "scramble" } }
+  },
+  "resting": [
+    { "after": 0, "play": "sit", "eyes": "follow" },
+    { "after": 3500, "every": 4000, "pick": [{ "play": "groom", "weight": 1 }, { "play": "look", "weight": 1 }] },
+    { "after": 12000, "play": "nap" }
+  ],
+  "wake": { "fromStep": 2, "play": "stretch", "ms": 500 },
+  "library": {
+    "climb": ["Climbing", "Reaches up one arm after the other"],
+    "leap": ["Leaping", "Stretches out, arms up, speed lines below"],
+    "creep": ["Creeping down", "Crouches low and steps carefully, eyes wide"],
+    "scramble": ["Scrambling down", "Arms and legs going fast"],
+    "sit": ["Sitting", "Sits up, swishes its tail, watches your cursor"],
+    "groom": ["Grooming", "Licks a paw and wipes its face"],
+    "look": ["Looking around", "Tilts its head left and right"],
+    "nap": ["Napping", "Eyes closed, head drooping, Zzz"],
+    "stretch": ["Stretching", "A big stretch before moving"]
+  }
+}

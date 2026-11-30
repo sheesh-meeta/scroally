@@ -1,0 +1,11 @@
+name: New ally or category idea
+description: Suggest a character or a family of characters
+labels: [ally]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: Which character, and how should it move and rest?
+      description: Think about what the real thing does. Objects don't sleep; animals do.
+    validations:
+      required: true

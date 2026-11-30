@@ -1,0 +1,45 @@
+/* Category: aircraft (planes, helicopters, drones). Seen from above ("top" view), nose up.
+   Parts: p-prop (required), p-prop-blur, p-lights, p-shadow, p-smoke, p-eyes, p-eyes-closed, p-zzz, p-lines. */
+@keyframes ac-spin { 0%, 100% { transform: scaleX(1); } 50% { transform: scaleX(.08); } }
+@keyframes ac-bank { 0%, 100% { transform: rotate(-12deg) scaleX(.92); } 50% { transform: rotate(12deg) scaleX(.92); } }
+@keyframes ac-blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: .2; } }
+@keyframes ac-puff { 0% { transform: scale(.3); opacity: .95; } 100% { transform: scale(1.8); opacity: 0; } }
+@keyframes ac-sputter { 0%, 30%, 60% { transform: scaleX(1); } 15%, 45% { transform: scaleX(.3); } 80%, 100% { transform: scaleX(.08); } }
+
+.sb[data-cat~="aircraft"] .p-prop-blur, .sb[data-cat~="aircraft"] .p-shadow { opacity: 0; transition: opacity .3s; }
+.sb[data-cat~="aircraft"] .p-lights circle { opacity: .25; }
+
+/* Moving (the tilt group turns the plane to point where it goes; lines inside it trail behind) */
+.sb[data-anim="climb"] .p-prop { animation: ac-spin .09s linear infinite; }
+.sb[data-anim="climb"] .p-move { animation: sa-bob .8s ease-in-out infinite; }
+.sb[data-anim="full-throttle"] .p-prop, .sb[data-anim="dive"] .p-prop { opacity: 0; }
+.sb[data-anim="full-throttle"] .p-prop-blur, .sb[data-anim="dive"] .p-prop-blur { opacity: 1; }
+.sb[data-anim="full-throttle"] .p-move, .sb[data-anim="dive"] .p-move { animation: sa-shake .12s linear infinite; }
+.sb[data-anim="full-throttle"] .p-lines, .sb[data-anim="dive"] .p-lines { opacity: 1; }
+.sb[data-anim="full-throttle"] .p-lines line, .sb[data-anim="dive"] .p-lines line { animation: sa-streak .3s linear infinite; }
+.sb[data-anim="glide"] .p-tilt, .sb[data-anim="dive"] .p-tilt { transform: rotate(180deg); }
+.sb[data-anim="glide"] .p-prop { animation: ac-spin .3s linear infinite; }
+.sb[data-anim="glide"] .p-move { animation: sa-sway-s 2s ease-in-out infinite; }
+
+/* Resting */
+.sb[data-anim="circle"] .p-prop { animation: ac-spin .09s linear infinite; }
+.sb[data-anim="circle"] .p-move { animation: ac-bank 3s ease-in-out infinite; }
+.sb[data-anim="landed"] .p-shadow, .sb[data-anim="lights-check"] .p-shadow,
+.sb[data-anim="look"] .p-shadow, .sb[data-anim="parked"] .p-shadow { opacity: 1; }
+.sb[data-anim="landed"] .p-prop { animation: ac-spin .5s linear infinite; }
+.sb[data-anim="landed"] .p-lights circle { animation: ac-blink 1.6s infinite; }
+.sb[data-anim="lights-check"] .p-lights circle { animation: ac-blink .35s infinite; }
+.sb[data-anim="lights-check"] .p-pupil, .sb[data-anim="look"] .p-pupil { animation: sa-scan 2.4s ease-in-out infinite; }
+.sb[data-anim="parked"] .p-lights circle { opacity: .1; }
+.sb[data-anim="parked"] .p-eyes { opacity: 0; }
+.sb[data-anim="parked"] .p-eyes-closed { opacity: 1; }
+.sb[data-anim="parked"] .p-zzz { opacity: 1; }
+.sb[data-anim="parked"] .p-zzz text { animation: sa-z 2.4s ease-out infinite; }
+.sb[data-anim="parked"] .p-zzz text:nth-child(2) { animation-delay: .8s; }
+.sb[data-anim="parked"] .p-zzz text:nth-child(3) { animation-delay: 1.6s; }
+
+/* Waking */
+.sb[data-anim="prop-start"] .p-prop { animation: ac-sputter .5s ease-out; }
+.sb[data-anim="prop-start"] .p-smoke circle { animation: ac-puff .5s ease-out forwards; }
+.sb[data-anim="prop-start"] .p-smoke circle:nth-child(2) { animation-delay: .08s; }
+.sb[data-anim="prop-start"] .p-move { animation: sa-shake .1s linear infinite; }

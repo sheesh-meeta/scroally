@@ -1,0 +1,8 @@
+/* Balloon colors. Override any of these on the <scro-ally> element. */
+:host {
+  --balloon-color: #FF5D73;
+  --balloon-string: #8A94AD;
+}
+.balloon { fill: var(--balloon-color); }
+.shine { fill: #FFFFFF; opacity: .45; }
+.string { fill: none; stroke: var(--balloon-string); stroke-width: 1; stroke-linecap: round; }

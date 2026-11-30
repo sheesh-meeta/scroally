@@ -1,0 +1,13 @@
+/* Spider colors. Override any of these on the <scro-ally> element. */
+:host {
+  --spider-body: #6C4BD8;
+  --spider-mark: #FFC93C;
+  --spider-eye: #FFFFFF;
+  --spider-silk: #A9B2C8;
+}
+.body { fill: var(--spider-body); }
+.mark { fill: var(--spider-mark); }
+.eye { fill: var(--spider-eye); }
+.leg path { fill: none; stroke: var(--scroally-ink); stroke-width: 2.4; stroke-linecap: round; }
+.thread { stroke: var(--spider-silk); stroke-width: .8; }
+.web path, .web circle { fill: none; stroke: var(--spider-silk); stroke-width: .6; }

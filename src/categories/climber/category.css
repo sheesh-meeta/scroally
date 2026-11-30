@@ -1,0 +1,35 @@
+/* Category: climber (spiders, geckos, beetles). Front view, seen from above.
+   Parts: p-leg-l, p-leg-r (required: each side's legs as one group), p-eyes, p-thread, p-web, p-lines. */
+@keyframes cl-step-l { 0%, 100% { transform: rotate(-7deg); } 50% { transform: rotate(7deg); } }
+@keyframes cl-step-r { 0%, 100% { transform: rotate(7deg); } 50% { transform: rotate(-7deg); } }
+@keyframes cl-sway { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
+
+.sb[data-cat~="climber"] .p-leg-l { transform-origin: right center; transition: transform .25s; }
+.sb[data-cat~="climber"] .p-leg-r { transform-origin: left center; transition: transform .25s; }
+.sb[data-cat~="climber"] .p-move { transform-origin: 32px 0; }
+.sb[data-cat~="climber"] .p-thread { opacity: 0; transition: opacity .2s; }
+.sb[data-cat~="climber"] .p-web { opacity: 0; transition: opacity .6s; }
+
+/* Moving */
+.sb[data-anim="crawl"] .p-leg-l { animation: cl-step-l .5s ease-in-out infinite; }
+.sb[data-anim="crawl"] .p-leg-r { animation: cl-step-r .5s ease-in-out infinite; }
+.sb[data-anim="scurry"] .p-leg-l { animation: cl-step-l .14s linear infinite; }
+.sb[data-anim="scurry"] .p-leg-r { animation: cl-step-r .14s linear infinite; }
+.sb[data-anim="scurry"] .p-lines, .sb[data-anim="drop"] .p-lines { opacity: 1; }
+.sb[data-anim="scurry"] .p-lines line { animation: sa-streak .3s linear infinite; }
+.sb[data-anim="abseil"] .p-thread, .sb[data-anim="drop"] .p-thread { opacity: 1; }
+.sb[data-anim="abseil"] .p-leg-l, .sb[data-anim="abseil"] .p-leg-r { transform: scale(.82); }
+.sb[data-anim="abseil"] .p-move { animation: cl-sway 1.8s ease-in-out infinite; }
+.sb[data-anim="drop"] .p-leg-l, .sb[data-anim="drop"] .p-leg-r { transform: scale(.7); }
+.sb[data-anim="drop"] .p-lines line { animation: sa-streak .3s linear infinite reverse; }
+
+/* Resting */
+.sb[data-anim="cling"] .p-move { animation: sa-breathe 2.6s ease-in-out infinite; }
+.sb[data-anim="weave"] .p-web { opacity: 1; }
+.sb[data-anim="weave"] .p-leg-l { animation: cl-step-l 1.2s ease-in-out infinite; }
+.sb[data-anim="weave"] .p-leg-r { animation: cl-step-r 1.2s ease-in-out infinite; }
+.sb[data-anim="look"] .p-pupil { animation: sa-scan 2.6s ease-in-out infinite; }
+.sb[data-anim="still"] .p-leg-l, .sb[data-anim="still"] .p-leg-r { transform: scale(.88); }
+
+/* Waking */
+.sb[data-anim="twitch"] .p-move { animation: sa-shake .1s linear 3; }

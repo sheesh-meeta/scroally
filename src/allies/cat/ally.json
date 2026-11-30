@@ -1,0 +1,10 @@
+{
+  "schema": "scroally.ally/1",
+  "id": "cat",
+  "name": "Cat",
+  "extends": "walker",
+  "version": "1.0.0",
+  "author": "Scroally",
+  "license": "MIT",
+  "art": { "format": "svg", "file": "ally.svg" }
+}

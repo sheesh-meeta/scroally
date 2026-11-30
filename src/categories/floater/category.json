@@ -1,0 +1,31 @@
+{
+  "schema": "scroally.category/1",
+  "id": "floater",
+  "about": "Balloons, bubbles, leaves, ghosts: light things that float. Rises easily, drifts down swaying, bobs while it waits, and presses against the top of the page like a ceiling.",
+  "parts": {
+    "required": ["body"],
+    "optional": ["string", "shine", "lines"]
+  },
+  "views": ["front"],
+  "moving": {
+    "up": { "slow": { "play": "rise" }, "fast": { "play": "zoom" } },
+    "down": { "slow": { "play": "drift" }, "fast": { "play": "tumble" } }
+  },
+  "resting": [
+    { "after": 0, "play": "bob" },
+    { "after": 4000, "every": 5000, "pick": [{ "play": "sway" }, { "play": "turn" }] },
+    { "after": 12000, "play": "hang" }
+  ],
+  "edges": { "top": { "play": "ceiling", "replaces": 3 } },
+  "library": {
+    "rise": ["Rising", "Floats up, string swaying behind"],
+    "zoom": ["Zooming up", "Shoots up, string pulled straight"],
+    "drift": ["Drifting down", "Sways gently on the way down"],
+    "tumble": ["Tumbling", "Wobbles as it falls fast"],
+    "bob": ["Bobbing", "Bobs up and down in place"],
+    "sway": ["Swaying", "Leans slowly from side to side"],
+    "turn": ["Turning", "Slowly turns on its string"],
+    "hang": ["Hanging", "Barely moving"],
+    "ceiling": ["Against the ceiling", "Pressed against the top of the page, squished a little"]
+  }
+}
