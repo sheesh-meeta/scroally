@@ -4,10 +4,11 @@
   --spider-mark: #FFC93C;
   --spider-eye: #FFFFFF;
   --spider-silk: #A9B2C8;
+  --spider-legs: var(--scroally-ink);
 }
 .body { fill: var(--spider-body); }
 .mark { fill: var(--spider-mark); }
 .eye { fill: var(--spider-eye); }
-.leg path { fill: none; stroke: var(--scroally-ink); stroke-width: 2.4; stroke-linecap: round; }
+.leg path { fill: none; stroke: var(--spider-legs); stroke-width: 2.4; stroke-linecap: round; }
 :host { --scroally-tether: var(--spider-silk); }
 .web path, .web circle { fill: none; stroke: var(--spider-silk); stroke-width: .6; }

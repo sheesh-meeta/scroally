@@ -9,6 +9,8 @@ test("replaces the native scrollbar and starts resting", async ({ page }) => {
 
 test("reacts to direction and speed", async ({ page }) => {
   await open(page);
+  // Keep the demo's section ally out of this test.
+  await page.evaluate(() => document.querySelectorAll("[data-scroally-ally]").forEach((el) => el.removeAttribute("data-scroally-ally")));
   await wheel(page, 40, 6, 60);
   await expect.poll(async () => (await bar(page)).anim).toBe("parachute");
   await wheel(page, 400, 8, 30);
@@ -37,10 +39,10 @@ test("works like a scrollbar: drag and expand", async ({ page }) => {
 
 test("every ally can play every animation", async ({ page }) => {
   await open(page);
-  const allies = await page.$$eval("#ally option", (opts) => opts.map((o) => (o as HTMLOptionElement).value));
+  const allies = await page.$$eval("#allies-pick [data-ally]", (buttons) => buttons.map((b) => (b as HTMLElement).dataset.ally!));
   expect(allies).toHaveLength(9);
   for (const ally of allies) {
-    await page.selectOption("#ally", ally);
+    await page.click(`#allies-pick [data-ally="${ally}"]`);
     const plays = await page.evaluate(() => document.querySelector<HTMLElementTagNameMap["scro-ally"]>("#scroally")!.preview(null));
     expect(plays.length, ally).toBeGreaterThan(6);
     for (const play of plays) {
@@ -49,11 +51,12 @@ test("every ally can play every animation", async ({ page }) => {
     }
     await page.evaluate(() => document.querySelector<HTMLElementTagNameMap["scro-ally"]>("#scroally")!.preview(null));
     // The art is really drawn: its shapes have a size on screen.
-    const drawn = await page.evaluate(() => {
-      const shapes = document.querySelector<HTMLElementTagNameMap["scro-ally"]>("#scroally")!.shadowRoot!.querySelectorAll(".p-root path, .p-root circle, .p-root ellipse");
-      return [...shapes].filter((s) => s.getBoundingClientRect().width > 1).length;
-    });
-    expect(drawn, ally).toBeGreaterThan(2);
+    const drawn = () =>
+      page.evaluate(() => {
+        const shapes = document.querySelector("#scroally")!.shadowRoot!.querySelectorAll(".p-root path, .p-root circle, .p-root ellipse");
+        return [...shapes].filter((s) => s.getBoundingClientRect().width > 1).length;
+      });
+    await expect.poll(drawn, { message: ally }).toBeGreaterThan(2);
   }
 });
 
@@ -61,8 +64,8 @@ test("ally studio loads pasted art", async ({ page }) => {
   await open(page);
   await page.selectOption("#cat", "walker");
   await page.click("#template");
-  await page.click("#try");
-  await expect(page.locator("#report")).toContainText("Looks good");
+  await page.click("#try-art");
+  await expect(page.locator("#msgs")).toContainText("Looks good");
   expect(await bar(page)).toMatchObject({ ally: "my-ally", cat: "walker" });
 });
 

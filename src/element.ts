@@ -211,6 +211,8 @@ export class ScroallyElement extends Base {
       on(vv, "resize", pinch);
       on(vv, "scroll", pinch);
     }
+    // Speed is measured per scroller, so swapping allies (e.g. entering a section) doesn't make it forget it's moving.
+    this.tracker.reset(scroller.pos());
     this.load();
   }
 
@@ -259,7 +261,6 @@ export class ScroallyElement extends Base {
 
     const riders = this.riders();
     this.styles.textContent = [rigCss, ...riders.map((r) => cssFor(r.ally!, r.behavior!.chain))].join("\n");
-    this.tracker.reset(this.scroller.pos());
     this.applyOptions();
     for (const r of riders) {
       r.setData("phase", "rest");
