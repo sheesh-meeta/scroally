@@ -1,6 +1,6 @@
 {
   "name": "scroally",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "A scrollbar with an ally in it: an animated character that climbs, dives, rests and naps as you scroll.",
   "keywords": [
     "scrollbar",

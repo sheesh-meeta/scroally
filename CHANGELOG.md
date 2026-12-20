@@ -2,11 +2,10 @@
 
 All notable changes are listed here. This project follows [Semantic Versioning](https://semver.org).
 
-## Unreleased
+## 1.0.1
 
 - Swapping allies mid-scroll (e.g. entering a `data-scroally-ally` section) no longer resets the speed, so a fast scroll stays fast.
 - The spider's legs have their own color setting, `--spider-legs`, so they stay visible on dark sites.
-- New demo site: a live hero window, a configurator that writes the code, all nine allies side by side, and a drag-and-drop ally studio.
 
 ## 1.0.0
 
