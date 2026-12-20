@@ -6,22 +6,22 @@
 @keyframes rl-glint { 0%, 70%, 100% { opacity: 0; } 80% { opacity: 1; } }
 @keyframes rl-nudge { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
 
-.sa[data-cat~="roller"] .p-body { transform-origin: center bottom; }
-.sa[data-cat~="roller"] .p-shine { opacity: .55; }
+.sa-ally[data-cat~="roller"] .p-body { transform-origin: center bottom; }
+.sa-ally[data-cat~="roller"] .p-shine { opacity: .55; }
 
 /* Moving */
-.sa[data-anim="bounce"] .p-body { animation: rl-bounce .5s ease-in-out infinite; }
-.sa[data-anim="spring"] .p-body { transform: scale(.88, 1.14); }
-.sa[data-anim="spring"] .p-lines, .sa[data-anim="spin"] .p-lines { opacity: 1; }
-.sa[data-anim="spring"] .p-lines line { animation: sa-streak .3s linear infinite; }
-.sa[data-anim="roll"] .p-spin { animation: rl-turn 1.2s linear infinite; }
-.sa[data-anim="spin"] .p-spin { animation: rl-turn .3s linear infinite; }
-.sa[data-anim="spin"] .p-lines line { animation: sa-streak .3s linear infinite reverse; }
+.sa-ally[data-anim="bounce"] .p-body { animation: rl-bounce .5s ease-in-out infinite; }
+.sa-ally[data-anim="spring"] .p-body { transform: scale(.88, 1.14); }
+.sa-ally[data-anim="spring"] .p-lines, .sa-ally[data-anim="spin"] .p-lines { opacity: 1; }
+.sa-ally[data-anim="spring"] .p-lines line { animation: sa-streak .3s linear infinite; }
+.sa-ally[data-anim="roll"] .p-spin { animation: rl-turn 1.2s linear infinite; }
+.sa-ally[data-anim="spin"] .p-spin { animation: rl-turn .3s linear infinite; }
+.sa-ally[data-anim="spin"] .p-lines line { animation: sa-streak .3s linear infinite reverse; }
 
 /* Resting */
-.sa[data-anim="settle"] .p-spin { animation: rl-settle 1.2s ease-out 1 both; }
-.sa[data-anim="still"] .p-spin { transform: rotate(0); }
-.sa[data-anim="glint"] .p-shine { animation: rl-glint 2.5s ease-in-out infinite; }
+.sa-ally[data-anim="settle"] .p-spin { animation: rl-settle 1.2s ease-out 1 both; }
+.sa-ally[data-anim="still"] .p-spin { transform: rotate(0); }
+.sa-ally[data-anim="glint"] .p-shine { animation: rl-glint 2.5s ease-in-out infinite; }
 
 /* Waking */
-.sa[data-anim="nudge"] .p-body { animation: rl-nudge .25s ease-out; }
+.sa-ally[data-anim="nudge"] .p-body { animation: rl-nudge .25s ease-out; }

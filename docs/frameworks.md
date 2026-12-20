@@ -4,7 +4,7 @@
 
 ## React
 
-React 19 can use `<scro-ally>` directly. For React 18, or for typed props, use the wrapper:
+Use the wrapper for typed props and events (React 18 and 19):
 
 ```jsx
 import "scroally";
@@ -14,11 +14,13 @@ export default function Layout({ children }) {
   return (
     <>
       {children}
-      <Scroally ally="bird" insetTop="#header" onChange={(c) => console.log(c.label)} />
+      <Scroally ally="bird" insetTop="#header" toggle onChange={(c) => console.log(c.label)} onEnd={() => {}} />
     </>
   );
 }
 ```
+
+Props match the attributes in the README (`insetTop` for `inset-top`). Events: `onChange`, `onEnd`, `onToggle`. A `ref` gives you the element, for example `ref.current.preview("dive")`.
 
 With Next.js, render it in a client component (`"use client"`). Importing Scroally during server rendering is safe; it does nothing until it reaches the browser.
 

@@ -27,10 +27,24 @@ export interface AllyCheck {
 export function checkAlly(ally: Ally, category: ResolvedCategory): AllyCheck {
   const problems: string[] = [];
   const notes: string[] = [];
-  const parts = partsInSvg(ally.svg);
   const name = ally.file.name || ally.file.id;
+  const art = ally.file.art ?? {};
+  const format = art.format ?? "svg";
 
-  if (!/<svg[\s>]/i.test(ally.svg)) problems.push(`${name}: the art is not an SVG.`);
+  if (format !== "svg") {
+    if (!art.src && !art.data) problems.push(`${name}: ${format} art needs "src" (a URL) or, for Lottie, "data".`);
+    const names = format === "lottie" ? Object.keys(art.segments ?? {}).map((k) => k.split(":")[0]) : null;
+    if (names) {
+      const missing = Object.keys(category.library).filter((play) => !names.includes(play));
+      if (missing.length) notes.push(`${name}: no Lottie segment for ${missing.join(", ")}; those moments keep the previous animation.`);
+    }
+    return { problems, notes };
+  }
+
+  const svg = ally.svg?.trim() ?? "";
+  if (!svg) return { problems: [`${name}: there is no art yet. Paste or load an SVG.`], notes };
+  if (!/<svg[\s>]/i.test(svg)) return { problems: [`${name}: the art is not an SVG. It should start with <svg.`], notes };
+  const parts = partsInSvg(svg);
   for (const part of category.parts?.required ?? []) {
     if (!parts.has(`p-${part}`)) problems.push(`${name}: the art has no part named "p-${part}", which the "${category.id}" category needs.`);
   }

@@ -12,45 +12,45 @@
 @keyframes wg-headturn { 0%, 100% { transform: rotate(0); } 30% { transform: rotate(-12deg); } 65% { transform: rotate(10deg); } }
 
 /* Resting pose: facing you, wings folded against the body */
-.sa[data-cat~="winged"] .view-front .p-wing-l { transform: rotate(-65deg) scale(.7); }
-.sa[data-cat~="winged"] .view-front .p-wing-r { transform: rotate(65deg) scale(.7); }
+.sa-ally[data-cat~="winged"] .view-front .p-wing-l { transform: rotate(-65deg) scale(.7); }
+.sa-ally[data-cat~="winged"] .view-front .p-wing-r { transform: rotate(65deg) scale(.7); }
 
 /* Flying up: back view, both wings beating */
-.sa[data-anim="flap"] .p-wing-l { transform: rotate(10deg); animation: wg-l-slow .36s ease-in-out infinite alternate; }
-.sa[data-anim="flap"] .p-wing-r { transform: rotate(-10deg); animation: wg-r-slow .36s ease-in-out infinite alternate; }
-.sa[data-anim="flap"] .p-move { animation: sa-bob .72s ease-in-out infinite; }
-.sa[data-anim="soar"] .p-wing-l { transform: rotate(4deg); animation: wg-l-fast .1s linear infinite alternate; }
-.sa[data-anim="soar"] .p-wing-r { transform: rotate(-4deg); animation: wg-r-fast .1s linear infinite alternate; }
-.sa[data-anim="soar"] .p-lines, .sa[data-anim="dive"] .p-lines { opacity: 1; }
-.sa[data-anim="soar"] .p-lines line { animation: sa-streak .3s linear infinite; }
+.sa-ally[data-anim="flap"] .p-wing-l { transform: rotate(10deg); animation: wg-l-slow .36s ease-in-out infinite alternate; }
+.sa-ally[data-anim="flap"] .p-wing-r { transform: rotate(-10deg); animation: wg-r-slow .36s ease-in-out infinite alternate; }
+.sa-ally[data-anim="flap"] .p-move { animation: sa-bob .72s ease-in-out infinite; }
+.sa-ally[data-anim="soar"] .p-wing-l { transform: rotate(4deg); animation: wg-l-fast .1s linear infinite alternate; }
+.sa-ally[data-anim="soar"] .p-wing-r { transform: rotate(-4deg); animation: wg-r-fast .1s linear infinite alternate; }
+.sa-ally[data-anim="soar"] .p-lines, .sa-ally[data-anim="dive"] .p-lines { opacity: 1; }
+.sa-ally[data-anim="soar"] .p-lines line { animation: sa-streak .3s linear infinite; }
 
 /* Going down: still facing you */
-.sa[data-anim="flutter"] .view-front .p-wing-l { animation: wg-l-glide .5s ease-in-out infinite alternate; }
-.sa[data-anim="flutter"] .view-front .p-wing-r { animation: wg-r-glide .5s ease-in-out infinite alternate; }
-.sa[data-anim="flutter"] .p-move { animation: sa-sway-s 1.6s ease-in-out infinite; }
-.sa[data-anim="dive"] .view-front .p-wing-l { transform: rotate(72deg) scale(.8); }
-.sa[data-anim="dive"] .view-front .p-wing-r { transform: rotate(-72deg) scale(.8); }
-.sa[data-anim="dive"] .p-lines line { animation: sa-streak .3s linear infinite reverse; }
-.sa[data-anim="dive"] .p-legs { opacity: 0; }
-.sa[data-anim="dive"] .p-move { animation: sa-shake .14s linear infinite; }
+.sa-ally[data-anim="flutter"] .view-front .p-wing-l { animation: wg-l-glide .5s ease-in-out infinite alternate; }
+.sa-ally[data-anim="flutter"] .view-front .p-wing-r { animation: wg-r-glide .5s ease-in-out infinite alternate; }
+.sa-ally[data-anim="flutter"] .p-move { animation: sa-sway-s 1.6s ease-in-out infinite; }
+.sa-ally[data-anim="dive"] .view-front .p-wing-l { transform: rotate(72deg) scale(.8); }
+.sa-ally[data-anim="dive"] .view-front .p-wing-r { transform: rotate(-72deg) scale(.8); }
+.sa-ally[data-anim="dive"] .p-lines line { animation: sa-streak .3s linear infinite reverse; }
+.sa-ally[data-anim="dive"] .p-legs { opacity: 0; }
+.sa-ally[data-anim="dive"] .p-move { animation: sa-shake .14s linear infinite; }
 
 /* Resting */
-.sa[data-anim="perch"] .p-eyes { animation: sa-blink 4s ease-in-out infinite; }
-.sa[data-anim="perch"] .p-move { animation: sa-hover 2.8s ease-in-out infinite; }
-.sa[data-anim="peck"] .p-head { animation: wg-peck 1.3s ease-in-out infinite; }
-.sa[data-anim="peck"] .p-food { opacity: 1; }
-.sa[data-anim="preen"] .p-head { transform: translate(-3px, 3px) rotate(-30deg); }
-.sa[data-anim="preen"] .view-front .p-wing-l { animation: wg-ruffle .22s ease-in-out infinite alternate; }
-.sa[data-anim="look"] .p-head { animation: wg-headturn 2.6s ease-in-out infinite; }
-.sa[data-anim="look"] .p-pupil { animation: sa-scan 2.6s ease-in-out infinite; }
-.sa[data-anim="sleep"] .p-eyes { opacity: 0; }
-.sa[data-anim="sleep"] .p-eyes-closed { opacity: 1; }
-.sa[data-anim="sleep"] .p-zzz { opacity: 1; }
-.sa[data-anim="sleep"] .p-zzz text { animation: sa-z 2.4s ease-out infinite; }
-.sa[data-anim="sleep"] .p-zzz text:nth-child(2) { animation-delay: .8s; }
-.sa[data-anim="sleep"] .p-zzz text:nth-child(3) { animation-delay: 1.6s; }
-.sa[data-anim="sleep"] .p-move { animation: sa-breathe 3s ease-in-out infinite; }
-.sa[data-anim="sleep"] .p-head { transform: translateY(3px) rotate(10deg); }
+.sa-ally[data-anim="perch"] .p-eyes { animation: sa-blink 4s ease-in-out infinite; }
+.sa-ally[data-anim="perch"] .p-move { animation: sa-hover 2.8s ease-in-out infinite; }
+.sa-ally[data-anim="peck"] .p-head { animation: wg-peck 1.3s ease-in-out infinite; }
+.sa-ally[data-anim="peck"] .p-food { opacity: 1; }
+.sa-ally[data-anim="preen"] .p-head { transform: translate(-3px, 3px) rotate(-30deg); }
+.sa-ally[data-anim="preen"] .view-front .p-wing-l { animation: wg-ruffle .22s ease-in-out infinite alternate; }
+.sa-ally[data-anim="look"] .p-head { animation: wg-headturn 2.6s ease-in-out infinite; }
+.sa-ally[data-anim="look"] .p-pupil { animation: sa-scan 2.6s ease-in-out infinite; }
+.sa-ally[data-anim="sleep"] .p-eyes { opacity: 0; }
+.sa-ally[data-anim="sleep"] .p-eyes-closed { opacity: 1; }
+.sa-ally[data-anim="sleep"] .p-zzz { opacity: 1; }
+.sa-ally[data-anim="sleep"] .p-zzz text { animation: sa-z 2.4s ease-out infinite; }
+.sa-ally[data-anim="sleep"] .p-zzz text:nth-child(2) { animation-delay: .8s; }
+.sa-ally[data-anim="sleep"] .p-zzz text:nth-child(3) { animation-delay: 1.6s; }
+.sa-ally[data-anim="sleep"] .p-move { animation: sa-breathe 3s ease-in-out infinite; }
+.sa-ally[data-anim="sleep"] .p-head { transform: translateY(3px) rotate(10deg); }
 
 /* Waking */
-.sa[data-anim="startle"] .p-move { animation: sa-startle .32s ease-out; }
+.sa-ally[data-anim="startle"] .p-move { animation: sa-startle .32s ease-out; }

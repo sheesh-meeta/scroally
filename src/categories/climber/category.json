@@ -4,7 +4,7 @@
   "about": "Spiders, geckos, beetles, wall-crawling heroes: anything that clings to walls. Crawls up, lowers itself on a thread, rests perfectly still.",
   "parts": {
     "required": ["leg-l", "leg-r"],
-    "optional": ["eyes", "thread", "web", "lines"]
+    "optional": ["eyes", "web", "lines"]
   },
   "views": ["front"],
   "eyes": { "range": 1.1, "anchor": { "front": [0.5, 0.43] } },

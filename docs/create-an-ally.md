@@ -9,11 +9,12 @@ You don't write any animation code to make an ally. You draw the art, name a few
 | `winged` | birds, bats, bees, butterflies | `p-wing-l`, `p-wing-r` · optional `p-head`, `p-eyes`, `p-eyes-closed`, `p-legs`, `p-food` |
 | `thruster` | rockets, jetpacks, UFOs | `p-flame` · optional `p-legs`, `p-chute`, `p-pad`, `p-beacon`, `p-window`, `p-eyes` |
 | `walker` | cats, dogs, mice, hikers | `p-arm-l`, `p-arm-r` · optional `p-leg-l`, `p-leg-r`, `p-head`, `p-eyes`, `p-tail` |
-| `climber` | spiders, geckos, beetles | `p-leg-l`, `p-leg-r` (all legs on each side as one group) · optional `p-eyes`, `p-thread`, `p-web` |
+| `climber` | spiders, geckos, beetles | `p-leg-l`, `p-leg-r` (all legs on each side as one group) · optional `p-eyes`, `p-web` (the thread is drawn for you, from the top of the track) |
 | `aircraft` | planes, helicopters, drones | `p-prop` · optional `p-prop-blur`, `p-lights`, `p-shadow`, `p-eyes` |
 | `swimmer` | fish, tadpoles, submarines | `p-tail` · optional `p-fin-l`, `p-fin-r`, `p-eyes`, `p-bubbles` |
 | `roller` | balls, wheels, marbles | `p-spin` (the part that turns) · optional `p-body`, `p-shine`, `p-shadow` |
 | `floater` | balloons, leaves, ghosts | `p-body` · optional `p-string`, `p-shine` |
+| `canopy` | parachutists, paragliders, dandelion seeds | `p-canopy` · optional `p-cords`, `p-pack`, `p-arm-l`, `p-arm-r`, `p-leg-l`, `p-leg-r`, `p-head`, `p-eyes`, `p-shadow` |
 
 Each category's full behavior is in `src/categories/<name>/category.json`. The behavior table on the [demo page](https://sheesh-meeta.github.io/scroally/) shows it in plain words.
 
@@ -74,10 +75,18 @@ If a category is almost right, change only the part that isn't. A bat sleeps han
 `"2"` means the third rest step; only that step changes. To add a new animation like `hang`, give the ally CSS for it:
 
 ```css
-.sa[data-anim="hang"] .p-root { transform: rotate(180deg); }
+.sa-ally[data-anim="hang"] .p-root { transform: rotate(180deg); }
 ```
 
 See [format.md](format.md) for every field, and [CONTRIBUTING.md](../CONTRIBUTING.md) to add your ally to Scroally itself.
+
+## Animating it yourself with Lottie or Rive
+
+If you'd rather animate in After Effects (Lottie) or Rive, you can. Export one animation per moment (or one Rive state machine), and point the ally file at it. Scroally decides *when* each plays; your file decides how it looks. See [format.md](format.md#lottie-and-rive).
+
+## Share it
+
+Add your ally to the [gallery](gallery.md) so others can use it.
 
 ## Characters you don't own
 

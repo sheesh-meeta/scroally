@@ -1,0 +1,38 @@
+name: Share your ally
+description: Add an ally you made to the gallery
+labels: [gallery]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Ally name
+    validations:
+      required: true
+  - type: input
+    id: category
+    attributes:
+      label: Category it builds on
+      placeholder: winged, walker, thruster…
+    validations:
+      required: true
+  - type: input
+    id: link
+    attributes:
+      label: Where are its files?
+      description: A link to a repository, gist or folder with ally.json and its art.
+    validations:
+      required: true
+  - type: input
+    id: license
+    attributes:
+      label: License
+      placeholder: MIT, CC BY 4.0…
+    validations:
+      required: true
+  - type: checkboxes
+    id: original
+    attributes:
+      label: Originality
+      options:
+        - label: This is my own original work, not a character from a film, game, cartoon or brand.
+          required: true

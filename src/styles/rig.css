@@ -11,6 +11,10 @@
   --scroally-thumb: rgba(47, 91, 255, .30);
   --scroally-shadow: drop-shadow(0 1.5px 2px rgba(10, 16, 40, .28));
   --scroally-z: 2147483000;
+  --scroally-ui-bg: #FFFFFF;
+  --scroally-ui-fg: #161D31;
+  --scroally-ui-line: rgba(22, 29, 49, .18);
+  --scroally-ui-focus: #2F5BFF;
   display: contents;
 }
 @media (prefers-color-scheme: dark) {
@@ -20,41 +24,104 @@
     --scroally-vapor: #8D97B3;
     --scroally-rail: rgba(231, 235, 246, .13);
     --scroally-thumb: rgba(125, 152, 255, .42);
+    --scroally-ui-bg: #161D31;
+    --scroally-ui-fg: #E7EBF6;
+    --scroally-ui-line: rgba(231, 235, 246, .2);
+    --scroally-ui-focus: #7D98FF;
   }
 }
 /* Printing, and Windows High Contrast (where the native scrollbar comes back). */
-@media print, (forced-colors: active) { .sa { display: none !important; } }
+@media print, (forced-colors: active) { .sa, .sa-toast { display: none !important; } }
 
-/* ---------- The bar ---------- */
+/* ---------- The bar ----------
+   Page bars are placed here; bars for scroll boxes get their position from script. */
 .sa {
   --tw: 50px; --cw: 44px; --ch: 69px; --rw: 4px;
-  position: fixed; top: 0; right: env(safe-area-inset-right, 0px); bottom: env(safe-area-inset-bottom, 0px);
-  width: var(--tw); z-index: var(--scroally-z); pointer-events: none;
+  position: fixed; z-index: var(--scroally-z); pointer-events: none;
 }
-.sa[data-side="left"] { right: auto; left: env(safe-area-inset-left, 0px); }
+.sa[data-scope="page"][data-axis="y"] { top: 0; right: env(safe-area-inset-right, 0px); bottom: env(safe-area-inset-bottom, 0px); width: var(--tw); }
+.sa[data-scope="page"][data-axis="y"][data-side="left"] { right: auto; left: env(safe-area-inset-left, 0px); }
+.sa[data-scope="page"][data-axis="x"] { left: 0; right: 0; bottom: env(safe-area-inset-bottom, 0px); height: var(--tw); }
 .sa[data-mode="expand"] { pointer-events: auto; cursor: pointer; }
-.sa[data-overflow="false"] { display: none; }
-.sa-track {
-  position: absolute; top: 0; bottom: 0; left: calc(50% - var(--rw) / 2); width: var(--rw);
-  background: var(--scroally-rail); border-radius: 99px;
-}
+.sa[data-overflow="false"], .sa[data-off="true"] { display: none; }
+/* Pinch zoom moves fixed elements around: step aside until it's undone. */
+.sa[data-pinched="true"] { visibility: hidden; }
+
+.sa-track { position: absolute; background: var(--scroally-rail); border-radius: 99px; }
+.sa[data-axis="y"] .sa-track { top: 0; bottom: 0; left: calc(50% - var(--rw) / 2); width: var(--rw); }
+.sa[data-axis="x"] .sa-track { left: 0; right: 0; top: calc(50% - var(--rw) / 2); height: var(--rw); }
 .sa[data-track="off"] .sa-track { display: none; }
-.sa-thumb { position: absolute; top: 0; left: 0; right: 0; height: 40px; background: var(--scroally-thumb); border-radius: 99px; will-change: transform; }
+.sa-thumb { position: absolute; background: var(--scroally-thumb); border-radius: 99px; will-change: transform; }
+.sa[data-axis="y"] .sa-thumb { top: 0; left: 0; right: 0; }
+.sa[data-axis="x"] .sa-thumb { top: 0; bottom: 0; left: 0; }
+
+/* ---------- Allies on the bar ---------- */
 .sa-ally {
-  position: absolute; top: 0; left: calc(50% - var(--cw) / 2); width: var(--cw); height: var(--ch);
+  position: absolute; width: var(--cw); height: var(--ch);
   pointer-events: auto; cursor: grab; touch-action: none; will-change: transform;
 }
+.sa[data-axis="y"] .sa-ally { top: 0; left: calc(50% - var(--cw) / 2); }
+.sa[data-axis="x"] .sa-ally { left: 0; top: calc(50% - var(--ch) / 2); }
 /* Fingers are bigger than the art: keep the grab area at least 44px. */
 .sa-ally::before { content: ""; position: absolute; left: 50%; top: 50%; width: max(100%, 44px); height: max(100%, 44px); transform: translate(-50%, -50%); }
-.sa[data-mode="expand"] .sa-ally, .sa[data-mode="expand"] .sa-track { transition: width .2s ease, height .2s ease, left .2s ease; }
-/* The page grew or shrank: glide to the new position. */
+/* A companion is a little smaller, follows the leader, and can't be grabbed. */
+.sa-ally.companion { width: calc(var(--cw) * .75); height: calc(var(--ch) * .75); pointer-events: none; }
+.sa-ally.companion::before { content: none; }
+.sa[data-axis="y"] .sa-ally.companion { left: calc(50% - var(--cw) * .375); }
+.sa[data-axis="x"] .sa-ally.companion { top: calc(50% - var(--ch) * .375); }
+.sa[data-mode="expand"] .sa-ally, .sa[data-mode="expand"] .sa-track { transition: width .2s ease, height .2s ease, left .2s ease, top .2s ease; }
+/* The content grew or shrank: glide to the new position. */
 .sa[data-easing="true"] .sa-ally, .sa[data-easing="true"] .sa-thumb { transition: transform .3s ease-out, width .2s ease, height .2s ease, left .2s ease; }
 .sa[data-drag="true"] .sa-ally { cursor: grabbing; }
-.sa-ally svg { position: relative; width: 100%; height: 100%; display: block; overflow: visible; filter: var(--scroally-shadow); }
+
+.sa-art { position: relative; width: 100%; height: 100%; transition: transform .25s ease, filter .6s; }
+.sa-art > * { width: 100%; height: 100%; display: block; }
+.sa-art svg { overflow: visible; filter: var(--scroally-shadow); }
+/* Horizontal tracks: while moving, the ally turns to travel along the track; it stands up again at rest. */
+.sa[data-axis="x"] .sa-ally[data-phase="moving"][data-heading="start"] .sa-art { transform: rotate(-90deg); }
+.sa[data-axis="x"] .sa-ally[data-phase="moving"][data-heading="end"] .sa-art { transform: rotate(90deg); }
+/* Night mood: a little dimmer. */
+.sa[data-mood="night"] .sa-art { filter: brightness(.82) saturate(.8); }
+/* Jumps (Home, End, links): a quick warp. */
+.sa-ally[data-jump="true"] .sa-art { animation: sa-warp .45s ease-out; }
 /* At the small collapsed size, fine details are noise. Art marks them with class="detail". */
 .sa[data-size="compact"] .detail { display: none; }
 /* After a long rest, pause every loop to save battery. */
 .sa[data-still="true"] * { animation-play-state: paused !important; }
+
+/* A tether from the start of the track down to the ally (a spider's thread, a balloon's string).
+   Hidden unless a category shows it; --tether-y is where it attaches, from the top of the ally. */
+.sa-tether {
+  position: absolute; left: calc(50% - .5px); width: 1px; pointer-events: none;
+  bottom: calc(100% - var(--tether-y, 40%)); height: calc(var(--pos, 0px) + var(--tether-y, 40%));
+  background: var(--scroally-tether, var(--scroally-lines)); opacity: 0; transition: opacity .2s;
+}
+.sa[data-axis="x"] .sa-tether { display: none; }
+
+/* End of the page: confetti, when `celebrate` is set. */
+.sa-confetti { position: absolute; left: 50%; top: 35%; width: 0; height: 0; pointer-events: none; }
+.sa-confetti i { position: absolute; width: 5px; height: 8px; margin: -4px 0 0 -2.5px; border-radius: 1px; background: var(--c); opacity: 0; }
+.sa-ally[data-celebrate="true"] .sa-confetti i { animation: sa-confetti 1.2s cubic-bezier(.2, .7, .3, 1) forwards; }
+
+/* ---------- Visitor on/off switch (`toggle`) ---------- */
+.sa-close {
+  position: absolute; width: 22px; height: 22px; padding: 0; border-radius: 50%;
+  border: 1px solid var(--scroally-ui-line); background: var(--scroally-ui-bg); color: var(--scroally-ui-fg);
+  font: 600 14px/1 system-ui, sans-serif; cursor: pointer; opacity: 0; pointer-events: none; transition: opacity .2s;
+}
+/* Just outside the bar, toward the page, so it never covers the ally. */
+.sa[data-axis="y"] .sa-close { bottom: 6px; right: calc(100% + 2px); }
+.sa[data-axis="y"][data-side="left"] .sa-close { right: auto; left: calc(100% + 2px); }
+.sa[data-axis="x"] .sa-close { right: 6px; bottom: calc(100% + 2px); }
+.sa[data-toggle="on"][data-expanded="true"] .sa-close, .sa[data-toggle="on"][data-mode="overlay"] .sa-close, .sa-close:focus-visible { opacity: 1; pointer-events: auto; }
+.sa-close:focus-visible, .sa-toast button:focus-visible { outline: 2px solid var(--scroally-ui-focus); outline-offset: 2px; }
+.sa-toast {
+  position: fixed; z-index: var(--scroally-z); left: 50%; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%);
+  display: none; align-items: center; gap: 12px; padding: 8px 10px 8px 14px; border-radius: 10px;
+  background: var(--scroally-ui-fg); color: var(--scroally-ui-bg); font: 14px/1.3 system-ui, sans-serif; box-shadow: 0 6px 20px rgba(0, 0, 0, .2);
+}
+.sa-toast[data-show="true"] { display: flex; }
+.sa-toast button { border: 0; border-radius: 6px; padding: 6px 10px; background: var(--scroally-ui-bg); color: var(--scroally-ui-fg); font: inherit; font-weight: 600; cursor: pointer; }
 
 /* ---------- Part names (classes, or ids from design tools) ---------- */
 .p-root, .p-tilt, .p-move { transform-box: view-box; transform-origin: 32px 52px; }
@@ -63,7 +130,7 @@
 .p-wing-r, .p-fin-r { transform-box: fill-box; transform-origin: left center; transition: transform .2s; }
 .p-head { transform-box: fill-box; transform-origin: center bottom; transition: transform .3s; }
 .p-eyes { transform-box: fill-box; transform-origin: center; transition: opacity .3s; }
-.p-flame, .p-legs, .p-leg-l, .p-leg-r, .p-arm-l, .p-arm-r, .p-thread, .p-string { transform-box: fill-box; transform-origin: center top; }
+.p-flame, .p-legs, .p-leg-l, .p-leg-r, .p-arm-l, .p-arm-r, .p-string { transform-box: fill-box; transform-origin: center top; }
 .p-chute, .p-gauge { transform-box: fill-box; transform-origin: center bottom; }
 .p-tail, .p-spin, .p-body, .p-prop { transform-box: fill-box; transform-origin: center; }
 .p-vapor circle, .p-smoke circle, .p-bubbles circle { transform-box: fill-box; transform-origin: center; opacity: 0; fill: var(--scroally-vapor); }
@@ -81,7 +148,7 @@
 .p-food { opacity: 0; transition: opacity .3s; }
 /* Art with several views puts each in a group with class "view view-<name>"; only the current one shows. */
 .view:not(.view-on) { display: none; }
-.sa[data-turning="true"] .p-root { animation: sa-turn .19s ease-in-out; }
+.sa-ally[data-turning="true"] .p-root { animation: sa-turn .19s ease-in-out; }
 
 /* Outline styles art can use. */
 .ol { stroke: var(--scroally-ink); stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; }
@@ -100,6 +167,8 @@
 @keyframes sa-z { 0% { transform: translate(0, 4px); opacity: 0; } 30% { opacity: 1; } 100% { transform: translate(4px, -8px); opacity: 0; } }
 @keyframes sa-blink { 0%, 92%, 100% { transform: scaleY(1); } 96% { transform: scaleY(.1); } }
 @keyframes sa-startle { 0% { transform: scale(1); } 40% { transform: scale(1.14) translateY(-2px); } 100% { transform: scale(1); } }
+@keyframes sa-warp { 0% { transform: scale(1); opacity: 1; } 30% { transform: scale(.55, 1.5); opacity: .3; } 65% { transform: scale(1.15, .88); opacity: 1; } 100% { transform: scale(1); } }
+@keyframes sa-confetti { 0% { transform: translate(0, 0) rotate(0); opacity: 1; } 100% { transform: translate(var(--x), var(--y)) rotate(var(--r)); opacity: 0; } }
 @keyframes sa-rise { 0% { transform: translateY(4px) scale(.5); opacity: 0; } 30% { opacity: .9; } 100% { transform: translateY(-14px) scale(1.2); opacity: 0; } }
 
 /* Reduced motion: keep the poses, drop every loop, turn and transition. */

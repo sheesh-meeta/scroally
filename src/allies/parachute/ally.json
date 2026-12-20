@@ -1,0 +1,10 @@
+{
+  "schema": "scroally.ally/1",
+  "id": "parachute",
+  "name": "Parachute",
+  "extends": "canopy",
+  "version": "1.0.0",
+  "author": "Scroally",
+  "license": "MIT",
+  "art": { "format": "svg", "file": "ally.svg" }
+}

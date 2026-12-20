@@ -18,6 +18,8 @@ export class Director {
   lastMove: number;
   wakeUntil = 0;
   current: Shown | null = null;
+  /** Multiplies rest-step times: below 1 rests sooner (e.g. sleepier at night). */
+  restScale = 1;
   private picked: Entry | null = null;
   private pickedAt = 0;
 
@@ -49,7 +51,7 @@ export class Director {
     const steps = this.ally.resting;
     const quiet = t - this.lastMove;
     let i = 0;
-    while (i + 1 < steps.length && quiet >= steps[i + 1].after) i++;
+    while (i + 1 < steps.length && quiet >= steps[i + 1].after * this.restScale) i++;
     this.step = i;
 
     const edgeRest = edge ? this.ally.edges?.[edge] : undefined;
@@ -70,7 +72,7 @@ export class Director {
   nextStepIn(t: number): { ms: number; label?: string } | null {
     const next = this.phase === "rest" ? this.ally.resting[this.step + 1] : undefined;
     if (!next) return null;
-    return { ms: Math.max(0, next.after - (t - this.lastMove)), label: next.label ?? next.pick?.map((p) => p.label).join(" or ") };
+    return { ms: Math.max(0, next.after * this.restScale - (t - this.lastMove)), label: next.label ?? next.pick?.map((p) => p.label).join(" or ") };
   }
 
   private set(key: string, entry: Entry, force = false): Shown | null {

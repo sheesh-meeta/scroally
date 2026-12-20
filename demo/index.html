@@ -15,6 +15,7 @@
   body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; }
   header { position: sticky; top: 0; z-index: 10; background: var(--surface); border-bottom: 1px solid var(--line); padding: 10px 16px; display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; }
   header b { font-size: 18px; margin-right: auto; }
+  @media (max-width: 640px) { header { position: static; } }
   select, button, textarea, input { font: inherit; font-size: 14px; color: inherit; }
   select, input[type="text"] { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 6px 8px; }
   label { font-size: 14px; display: inline-flex; gap: 6px; align-items: center; }
@@ -34,6 +35,13 @@
   .hud { position: fixed; left: 16px; bottom: 16px; z-index: 5; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; font-size: 13px; font-variant-numeric: tabular-nums; box-shadow: 0 6px 20px rgba(0, 0, 0, .12); max-width: calc(100vw - 96px); }
   .hud strong { font-size: 15px; }
   .hud span { color: var(--muted); }
+  .box { height: 220px; overflow: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); padding: 12px 16px; }
+  .box p { margin: 0 0 10px; }
+  .strip { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); padding: 16px 16px 64px; }
+  .strip > div { display: flex; gap: 12px; width: max-content; }
+  .strip span { flex: none; width: 160px; height: 100px; border-radius: 10px; background: var(--code); display: grid; place-items: center; color: var(--muted); }
+  .ocean { margin: 56px -16px 0; padding: 32px 16px 400px; border-radius: 16px; background: linear-gradient(#bfe3ff, #3d8bff); color: #0b2447; }
+  .ocean h2 { margin-top: 0; }
 </style>
 </head>
 <body>
@@ -41,7 +49,11 @@
   <b>Scroally</b>
   <label>Ally <select id="ally"></select></label>
   <label>Layout <select id="mode"><option value="expand">Expand on hover</option><option value="overlay">Overlay</option></select></label>
+  <label>Companion <select id="companion"><option value="">None</option></select></label>
+  <label>Mood <select id="mood"><option value="">Off</option><option value="auto">By the clock</option><option value="night">Night</option><option value="day">Day</option></select></label>
   <label><input type="checkbox" id="track"> Track</label>
+  <label><input type="checkbox" id="toggle" checked> Hide button</label>
+  <label><input type="checkbox" id="celebrate" checked> Celebrate at the end</label>
 </header>
 
 <main>
@@ -51,7 +63,7 @@
   <h2>Use it</h2>
 <pre><code>&lt;script type="module" src="https://cdn.jsdelivr.net/npm/scroally@1/dist/index.js"&gt;&lt;/script&gt;
 &lt;scro-ally ally="rocket"&gt;&lt;/scro-ally&gt;</code></pre>
-  <p>Allies: rocket, bird, cat, spider, plane, fish, ball and balloon. See the <a href="https://github.com/sheesh-meeta/scroally#readme">README</a> for every option.</p>
+  <p>Allies: rocket, bird, cat, spider, plane, fish, ball, balloon and parachute. See the <a href="https://github.com/sheesh-meeta/scroally#readme">README</a> for every option.</p>
 
   <h2>Every animation</h2>
   <p>Hold any animation of the current ally on screen. Press “Back to normal” to let it react to scrolling again.</p>
@@ -73,15 +85,41 @@
 // Rockets on this site land sooner and power down after 6 s instead of 12.
 customizeCategory("thruster", { resting: { "1": { after: 600 }, "3": { after: 6000 } } });</code></pre>
 
+  <h2>Scroll boxes</h2>
+  <p>Point <code>for</code> at any scrolling element. This box has a fish:</p>
+  <div class="box" id="chat">
+    <p>Chat panes, side menus, dialogs and code samples scroll on their own.</p>
+    <p>Each can have its own ally, sized to fit the box.</p>
+    <p>Scroll inside this box and watch the fish.</p>
+    <p>It swims up, sinks down, and hovers when you stop.</p>
+    <p>The page’s own ally doesn’t move while you scroll in here.</p>
+    <p>Keep going…</p>
+    <p>…the box has its own end, too.</p>
+    <p>That’s the bottom of the box.</p>
+  </div>
+  <scro-ally for="#chat" ally="fish" mode="overlay"></scro-ally>
+
+  <h2>Horizontal scrollbars</h2>
+  <p>Add <code>axis="x"</code> for sideways scrolling. The plane turns to fly along the track, and points up again when it stops.</p>
+  <div class="strip" id="strip"><div>
+    <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span>
+  </div></div>
+  <scro-ally for="#strip" axis="x" ally="plane" mode="overlay"></scro-ally>
+
+  <section class="ocean" data-scroally-ally="fish">
+    <h2>A section with its own ally</h2>
+    <p>This section has <code>data-scroally-ally="fish"</code>. While it’s in the middle of the screen, the page’s ally becomes a fish. Scroll past it and the usual ally comes back.</p>
+  </section>
+
   <h2>Keep scrolling</h2>
-  <p>The rocket unfolds its landing legs on the final approach to the bottom. The balloon presses against the top of the page. The plane lands at the bottom. The spider lowers itself on a thread when you scroll down slowly.</p>
-  <div style="height: 1600px"></div>
-  <p>The bottom of the page.</p>
+  <p>The rocket unfolds its landing legs on the final approach to the bottom. The balloon presses against the top of the page. The spider lowers itself on a thread when you scroll down slowly. Press <kbd>Home</kbd> or <kbd>End</kbd> to see a warp.</p>
+  <div style="height: 1200px"></div>
+  <p>The bottom of the page. With “Celebrate at the end” on, your ally just threw confetti.</p>
 </main>
 
 <div class="hud" aria-live="off"><strong id="label">…</strong> <span id="key"></span><br><span id="speed">0 px/s</span> <span id="next"></span></div>
 
-<scro-ally id="scroally" ally="rocket" inset-top="#bar"></scro-ally>
+<scro-ally id="scroally" ally="rocket" inset-top="#bar" toggle celebrate></scro-ally>
 
 <script type="module">
   import { checkAlly, getAlly, listAllies, listCategories, registerAlly } from "../src/index.ts";
@@ -92,6 +130,7 @@ customizeCategory("thruster", { resting: { "1": { after: 600 }, "3": { after: 60
 
   const option = (value, text = value) => Object.assign(document.createElement("option"), { value, text });
   $("#ally").append(...listAllies().map((id) => option(id, getAlly(id).file.name)));
+  $("#companion").append(...listAllies().map((id) => option(id, getAlly(id).file.name)));
   $("#cat").append(...listCategories().map((id) => option(id)));
 
   function renderPlays() {
@@ -111,6 +150,11 @@ customizeCategory("thruster", { resting: { "1": { after: 600 }, "3": { after: 60
   $("#ally").onchange = (e) => { el.setAttribute("ally", e.target.value); renderPlays(); };
   $("#mode").onchange = (e) => el.setAttribute("mode", e.target.value);
   $("#track").onchange = (e) => el.toggleAttribute("track", e.target.checked);
+  $("#companion").onchange = (e) => (e.target.value ? el.setAttribute("companion", e.target.value) : el.removeAttribute("companion"));
+  $("#mood").onchange = (e) => (e.target.value ? el.setAttribute("mood", e.target.value) : el.removeAttribute("mood"));
+  $("#toggle").onchange = (e) => el.toggleAttribute("toggle", e.target.checked);
+  $("#celebrate").onchange = (e) => el.toggleAttribute("celebrate", e.target.checked);
+  el.addEventListener("scroally:end", () => ($("#next").textContent = "· reached the end"));
 
   el.addEventListener("scroally:change", (e) => {
     $("#label").textContent = e.detail.label ?? e.detail.play;

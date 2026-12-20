@@ -1,0 +1,19 @@
+/* Parachute colors. Override any of these on the <scro-ally> element. */
+:host {
+  --parachute-canopy: #FF8A1F;
+  --parachute-stripe: #FFFFFF;
+  --parachute-suit: #2F5BFF;
+  --parachute-helmet: #F25C54;
+  --parachute-skin: #F6C9A0;
+  --parachute-pack: #4B5A78;
+}
+.canopy { fill: var(--parachute-canopy); }
+.stripe { fill: var(--parachute-stripe); opacity: .9; }
+.cords { fill: none; stroke: var(--scroally-ink); stroke-width: .6; opacity: .7; }
+.suit { fill: var(--parachute-suit); }
+.helmet { fill: var(--parachute-helmet); }
+.skin { fill: var(--parachute-skin); }
+.pack { fill: var(--parachute-pack); }
+.boot { fill: var(--scroally-ink); }
+.harness { fill: none; stroke: var(--scroally-ink); stroke-width: 1; opacity: .6; }
+.shadow { fill: rgba(10, 16, 40, .18); }

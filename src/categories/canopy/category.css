@@ -1,0 +1,69 @@
+/* Category: canopy (parachutists, paragliders, dandelion seeds). Front view.
+   Parts: p-canopy (required, pivots at its center), p-cords, p-pack, p-head, p-eyes, p-eyes-closed,
+   p-arm-l / p-arm-r (hands up on the risers; pivot at the shoulder, their lower inner corner),
+   p-leg-l / p-leg-r, p-shadow, p-zzz, p-lines. */
+@keyframes cn-sway { 0%, 100% { transform: rotate(-5deg); } 50% { transform: rotate(5deg); } }
+@keyframes cn-wave { 0%, 100% { transform: rotate(-10deg); } 50% { transform: rotate(25deg); } }
+@keyframes cn-fold { 0% { transform: translate(18px, 66px) rotate(90deg) scale(.5); } 100% { transform: translate(18px, 70px) rotate(90deg) scale(.12); } }
+@keyframes cn-pop { 0% { transform: scale(.2); } 70% { transform: scale(1.08); } 100% { transform: scale(1); } }
+@keyframes cn-kick { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(6deg); } }
+
+.sa-ally[data-cat~="canopy"] .p-move { transform-origin: 32px 6px; }
+.sa-ally[data-cat~="canopy"] .p-canopy { transform-box: fill-box; transform-origin: center; transition: transform .35s ease, opacity .25s; }
+.sa-ally[data-cat~="canopy"] .p-cords { transition: opacity .2s; }
+.sa-ally[data-cat~="canopy"] .p-pack { opacity: 0; transition: opacity .2s; }
+.sa-ally[data-cat~="canopy"] .p-shadow { opacity: 0; transition: opacity .3s; }
+.sa-ally[data-cat~="canopy"] .p-arm-l { transform-box: fill-box; transform-origin: right bottom; transition: transform .25s; }
+.sa-ally[data-cat~="canopy"] .p-arm-r { transform-box: fill-box; transform-origin: left bottom; transition: transform .25s; }
+.sa-ally[data-cat~="canopy"] .p-leg-l, .sa-ally[data-cat~="canopy"] .p-leg-r { transition: transform .25s; }
+
+/* Moving */
+.sa-ally[data-anim="updraft"] .p-canopy { transform: scale(1.04, 1.1); }
+.sa-ally[data-anim="updraft"] .p-move { animation: sa-bob 1.4s ease-in-out infinite; }
+.sa-ally[data-anim="thermal"] .p-canopy { transform: scale(1.06, 1.14); }
+.sa-ally[data-anim="thermal"] .p-arm-l { transform: rotate(-12deg); }
+.sa-ally[data-anim="thermal"] .p-arm-r { transform: rotate(12deg); }
+.sa-ally[data-anim="thermal"] .p-lines, .sa-ally[data-anim="freefall"] .p-lines { opacity: 1; }
+.sa-ally[data-anim="thermal"] .p-lines line { animation: sa-streak .3s linear infinite; }
+.sa-ally[data-anim="drift"] .p-move { animation: cn-sway 2.6s ease-in-out infinite; }
+.sa-ally[data-anim="drift"] .p-leg-l { animation: cn-kick 1.3s ease-in-out infinite; }
+.sa-ally[data-anim="drift"] .p-leg-r { animation: cn-kick 1.3s ease-in-out infinite -.65s; }
+/* Free fall: the canopy is packed, so arms and legs spread out. */
+.sa-ally[data-anim="freefall"] .p-canopy { transform: translateY(30px) scale(.1); opacity: 0; }
+.sa-ally[data-anim="freefall"] .p-cords { opacity: 0; }
+.sa-ally[data-anim="freefall"] .p-pack { opacity: 1; }
+.sa-ally[data-anim="freefall"] .p-arm-l { transform: rotate(-60deg); }
+.sa-ally[data-anim="freefall"] .p-arm-r { transform: rotate(60deg); }
+.sa-ally[data-anim="freefall"] .p-leg-l { transform: rotate(22deg); }
+.sa-ally[data-anim="freefall"] .p-leg-r { transform: rotate(-22deg); }
+.sa-ally[data-anim="freefall"] .p-lines line { animation: sa-streak .3s linear infinite reverse; }
+.sa-ally[data-anim="freefall"] .p-move { animation: sa-shake .14s linear infinite; }
+
+/* Resting */
+.sa-ally[data-anim="hang"] .p-move { animation: cn-sway 4s ease-in-out infinite; }
+.sa-ally[data-anim="hang"] .p-eyes { animation: sa-blink 4s ease-in-out infinite; }
+/* On the ground: the canopy lies beside them, arms come down. */
+.sa-ally[data-anim="touchdown"] .p-canopy, .sa-ally[data-anim="wave"] .p-canopy { transform: translate(18px, 66px) rotate(90deg) scale(.5); }
+.sa-ally[data-anim="touchdown"] .p-cords, .sa-ally[data-anim="wave"] .p-cords,
+.sa-ally[data-anim="pack-up"] .p-cords, .sa-ally[data-anim="sit"] .p-cords { opacity: 0; }
+.sa-ally[data-anim="touchdown"] .p-shadow, .sa-ally[data-anim="wave"] .p-shadow,
+.sa-ally[data-anim="pack-up"] .p-shadow, .sa-ally[data-anim="sit"] .p-shadow { opacity: 1; }
+.sa-ally[data-anim="touchdown"] .p-arm-l, .sa-ally[data-anim="pack-up"] .p-arm-l,
+.sa-ally[data-anim="wave"] .p-arm-l, .sa-ally[data-anim="sit"] .p-arm-l { transform: rotate(-160deg); }
+.sa-ally[data-anim="touchdown"] .p-arm-r, .sa-ally[data-anim="pack-up"] .p-arm-r, .sa-ally[data-anim="sit"] .p-arm-r { transform: rotate(160deg); }
+.sa-ally[data-anim="pack-up"] .p-canopy { animation: cn-fold 2s ease-in-out infinite alternate; }
+.sa-ally[data-anim="wave"] .p-arm-r { animation: cn-wave .5s ease-in-out infinite; }
+.sa-ally[data-anim="sit"] .p-canopy { transform: translate(18px, 70px) rotate(90deg) scale(.12); }
+.sa-ally[data-anim="sit"] .p-pack { opacity: 1; }
+.sa-ally[data-anim="sit"] .p-body { transform: translateY(5px); }
+.sa-ally[data-anim="sit"] .p-leg-l, .sa-ally[data-anim="sit"] .p-leg-r { transform: scaleY(.55); }
+.sa-ally[data-anim="sit"] .p-eyes { opacity: 0; }
+.sa-ally[data-anim="sit"] .p-eyes-closed { opacity: 1; }
+.sa-ally[data-anim="sit"] .p-zzz { opacity: 1; }
+.sa-ally[data-anim="sit"] .p-zzz text { animation: sa-z 2.4s ease-out infinite; }
+.sa-ally[data-anim="sit"] .p-zzz text:nth-child(2) { animation-delay: .8s; }
+.sa-ally[data-anim="sit"] .p-zzz text:nth-child(3) { animation-delay: 1.6s; }
+
+/* Waking */
+.sa-ally[data-anim="launch"] .p-canopy { animation: cn-pop .45s ease-out; }
+.sa-ally[data-anim="launch"] .p-move { animation: sa-startle .45s ease-out; }

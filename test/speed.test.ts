@@ -24,10 +24,15 @@ describe("SpeedTracker", () => {
     expect(scroll(tr, b.y, 10, 40, b.t).s.speed).toBe("slow"); // 625 px/s
   });
 
-  it("ignores jumps of more than 1.5 screens in one frame", () => {
+  it("ignores jumps of more than 1.5 screens in one frame, but reports them as a warp", () => {
     const tr = new SpeedTracker();
     tr.sample(0, 0, VH);
-    expect(tr.sample(5000, 16, VH).moving).toBe(false);
+    expect(tr.sample(5000, 16, VH)).toMatchObject({ moving: false, warp: true });
+  });
+
+  it("reports a warp for extreme speed, like a smooth-scrolled End key", () => {
+    expect(scroll(new SpeedTracker(), 0, 120, 30).s.warp).toBe(true); // 7500 px/s, over 6 screens per second
+    expect(scroll(new SpeedTracker(), 0, 40, 30).s.warp).toBe(false); // 2500 px/s: just fast
   });
 
   it("counts the first frame after the loop restarts", () => {

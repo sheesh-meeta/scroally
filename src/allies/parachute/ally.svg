@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 100">
+  <ellipse class="p-shadow shadow" cx="32" cy="93" rx="16" ry="2.8"/>
+  <g class="p-root"><g class="p-tilt"><g class="p-move">
+    <g class="p-lines"><line x1="10" y1="62" x2="10" y2="74"/><line x1="54" y1="60" x2="54" y2="72"/><line x1="16" y1="80" x2="16" y2="90"/><line x1="48" y1="82" x2="48" y2="92"/></g>
+    <g class="p-canopy">
+      <path class="canopy ol" d="M5 26 C5 10 18 3 32 3 C46 3 59 10 59 26 Q52.5 22 46 26 Q39 22 32 26 Q25 22 18 26 Q11.5 22 5 26 Z"/>
+      <path class="stripe" d="M18 26 C18 14 24 5 32 3 C26 9 25 17 25.5 23.5 Q21.5 22.5 18 26 Z"/>
+      <path class="stripe" d="M46 26 C46 14 40 5 32 3 C38 9 39 17 38.5 23.5 Q42.5 22.5 46 26 Z"/>
+    </g>
+    <path class="p-cords cords" d="M5.5 26 L28 52 M18 26 L29 51 M46 26 L35 51 M58.5 26 L36 52"/>
+    <g class="p-body">
+      <path class="p-arm-l suit ol" d="M27.2 59.5 L22 48.5 L24.6 47.4 L30 58 Z"/>
+      <path class="p-arm-r suit ol" d="M36.8 59.5 L42 48.5 L39.4 47.4 L34 58 Z"/>
+      <path class="p-leg-l suit ol" d="M27.5 71 L27 84 L31 84 L31.5 71 Z"/>
+      <path class="p-leg-r suit ol" d="M32.5 71 L33 84 L37 84 L36.5 71 Z"/>
+      <rect class="boot" x="26" y="83" width="5.5" height="3.2" rx="1.4"/>
+      <rect class="boot" x="32.5" y="83" width="5.5" height="3.2" rx="1.4"/>
+      <rect class="p-pack pack ol" x="24.5" y="58" width="15" height="10" rx="3"/>
+      <rect class="suit ol" x="26.5" y="56.5" width="11" height="16" rx="4"/>
+      <path class="harness" d="M27 60 L37 66 M37 60 L27 66"/>
+      <g class="p-head">
+        <circle class="skin ol" cx="32" cy="50.5" r="6"/>
+        <path class="helmet ol" d="M25.6 50 C25.6 43 38.4 43 38.4 50 Z"/>
+        <g class="p-eyes"><circle class="p-pupil" cx="29.8" cy="51.8" r="1.1"/><circle class="p-pupil" cx="34.2" cy="51.8" r="1.1"/></g>
+        <g class="p-eyes-closed"><path class="lid" d="M28.6 52 Q29.8 53.2 31 52 M33 52 Q34.2 53.2 35.4 52"/></g>
+      </g>
+    </g>
+  </g></g></g>
+  <g class="p-zzz"><text x="40" y="44">z</text><text x="46" y="36">z</text><text x="52" y="27">Z</text></g>
+</svg>

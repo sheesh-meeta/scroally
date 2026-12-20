@@ -23,7 +23,7 @@ export default defineConfig({
   build: {
     target: "es2020",
     lib: {
-      entry: { index: resolve(src, "index.ts"), core: resolve(src, "core.ts"), react: resolve(src, "react.ts"), ...allies },
+      entry: { index: resolve(src, "index.ts"), core: resolve(src, "core.ts"), react: resolve(src, "react.ts"), lottie: resolve(src, "lottie.ts"), rive: resolve(src, "rive.ts"), ...allies },
       formats: ["es"],
     },
     rollupOptions: {

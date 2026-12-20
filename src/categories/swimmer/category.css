@@ -5,29 +5,29 @@
 @keyframes sw-fin-r { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(18deg); } }
 @keyframes sw-body { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
 
-.sa[data-cat~="swimmer"] .p-tail { transform-origin: center top; }
-.sa[data-cat~="swimmer"] .p-move { transition: opacity .6s; }
+.sa-ally[data-cat~="swimmer"] .p-tail { transform-origin: center top; }
+.sa-ally[data-cat~="swimmer"] .p-move { transition: opacity .6s; }
 
 /* Moving */
-.sa[data-anim="swim"] .p-tail { animation: sw-wag .45s ease-in-out infinite; }
-.sa[data-anim="swim"] .p-move { animation: sw-body .45s ease-in-out infinite; }
-.sa[data-anim="dart"] .p-tail, .sa[data-anim="plunge"] .p-tail { animation: sw-wag .14s linear infinite; }
-.sa[data-anim="dart"] .p-lines, .sa[data-anim="plunge"] .p-lines { opacity: 1; }
-.sa[data-anim="dart"] .p-lines line, .sa[data-anim="plunge"] .p-lines line { animation: sa-streak .3s linear infinite; }
-.sa[data-anim="plunge"] .p-tilt { transform: rotate(180deg); }
-.sa[data-anim="sink"] .p-fin-l, .sa[data-anim="hover"] .p-fin-l { animation: sw-fin-l .5s ease-in-out infinite; }
-.sa[data-anim="sink"] .p-fin-r, .sa[data-anim="hover"] .p-fin-r { animation: sw-fin-r .5s ease-in-out infinite; }
-.sa[data-anim="sink"] .p-tail { animation: sw-wag 1.6s ease-in-out infinite; }
-.sa[data-anim="sink"] .p-bubbles circle, .sa[data-anim="bubbles"] .p-bubbles circle { animation: sa-rise 1.8s ease-out infinite; }
-.sa[data-anim="sink"] .p-bubbles circle:nth-child(2), .sa[data-anim="bubbles"] .p-bubbles circle:nth-child(2) { animation-delay: .6s; }
-.sa[data-anim="sink"] .p-bubbles circle:nth-child(3), .sa[data-anim="bubbles"] .p-bubbles circle:nth-child(3) { animation-delay: 1.2s; }
+.sa-ally[data-anim="swim"] .p-tail { animation: sw-wag .45s ease-in-out infinite; }
+.sa-ally[data-anim="swim"] .p-move { animation: sw-body .45s ease-in-out infinite; }
+.sa-ally[data-anim="dart"] .p-tail, .sa-ally[data-anim="plunge"] .p-tail { animation: sw-wag .14s linear infinite; }
+.sa-ally[data-anim="dart"] .p-lines, .sa-ally[data-anim="plunge"] .p-lines { opacity: 1; }
+.sa-ally[data-anim="dart"] .p-lines line, .sa-ally[data-anim="plunge"] .p-lines line { animation: sa-streak .3s linear infinite; }
+.sa-ally[data-anim="plunge"] .p-tilt { transform: rotate(180deg); }
+.sa-ally[data-anim="sink"] .p-fin-l, .sa-ally[data-anim="hover"] .p-fin-l { animation: sw-fin-l .5s ease-in-out infinite; }
+.sa-ally[data-anim="sink"] .p-fin-r, .sa-ally[data-anim="hover"] .p-fin-r { animation: sw-fin-r .5s ease-in-out infinite; }
+.sa-ally[data-anim="sink"] .p-tail { animation: sw-wag 1.6s ease-in-out infinite; }
+.sa-ally[data-anim="sink"] .p-bubbles circle, .sa-ally[data-anim="bubbles"] .p-bubbles circle { animation: sa-rise 1.8s ease-out infinite; }
+.sa-ally[data-anim="sink"] .p-bubbles circle:nth-child(2), .sa-ally[data-anim="bubbles"] .p-bubbles circle:nth-child(2) { animation-delay: .6s; }
+.sa-ally[data-anim="sink"] .p-bubbles circle:nth-child(3), .sa-ally[data-anim="bubbles"] .p-bubbles circle:nth-child(3) { animation-delay: 1.2s; }
 
 /* Resting */
-.sa[data-anim="hover"] .p-tail, .sa[data-anim="bubbles"] .p-tail { animation: sw-wag 2.4s ease-in-out infinite; }
-.sa[data-anim="look"] .p-pupil { animation: sa-scan 2.6s ease-in-out infinite; }
-.sa[data-anim="rest"] .p-fin-l { animation: sw-fin-l 2.4s ease-in-out infinite; }
-.sa[data-anim="rest"] .p-fin-r { animation: sw-fin-r 2.4s ease-in-out infinite; }
-.sa[data-anim="rest"] .p-move { opacity: .8; }
+.sa-ally[data-anim="hover"] .p-tail, .sa-ally[data-anim="bubbles"] .p-tail { animation: sw-wag 2.4s ease-in-out infinite; }
+.sa-ally[data-anim="look"] .p-pupil { animation: sa-scan 2.6s ease-in-out infinite; }
+.sa-ally[data-anim="rest"] .p-fin-l { animation: sw-fin-l 2.4s ease-in-out infinite; }
+.sa-ally[data-anim="rest"] .p-fin-r { animation: sw-fin-r 2.4s ease-in-out infinite; }
+.sa-ally[data-anim="rest"] .p-move { opacity: .8; }
 
 /* Waking */
-.sa[data-anim="flick"] .p-tail { animation: sw-wag .1s linear 3; }
+.sa-ally[data-anim="flick"] .p-tail { animation: sw-wag .1s linear 3; }

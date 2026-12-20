@@ -6,40 +6,40 @@
 @keyframes ac-puff { 0% { transform: scale(.3); opacity: .95; } 100% { transform: scale(1.8); opacity: 0; } }
 @keyframes ac-sputter { 0%, 30%, 60% { transform: scaleX(1); } 15%, 45% { transform: scaleX(.3); } 80%, 100% { transform: scaleX(.08); } }
 
-.sa[data-cat~="aircraft"] .p-prop-blur, .sa[data-cat~="aircraft"] .p-shadow { opacity: 0; transition: opacity .3s; }
-.sa[data-cat~="aircraft"] .p-lights circle { opacity: .25; }
+.sa-ally[data-cat~="aircraft"] .p-prop-blur, .sa-ally[data-cat~="aircraft"] .p-shadow { opacity: 0; transition: opacity .3s; }
+.sa-ally[data-cat~="aircraft"] .p-lights circle { opacity: .25; }
 
 /* Moving (the tilt group turns the plane to point where it goes; lines inside it trail behind) */
-.sa[data-anim="climb"] .p-prop { animation: ac-spin .09s linear infinite; }
-.sa[data-anim="climb"] .p-move { animation: sa-bob .8s ease-in-out infinite; }
-.sa[data-anim="full-throttle"] .p-prop, .sa[data-anim="dive"] .p-prop { opacity: 0; }
-.sa[data-anim="full-throttle"] .p-prop-blur, .sa[data-anim="dive"] .p-prop-blur { opacity: 1; }
-.sa[data-anim="full-throttle"] .p-move, .sa[data-anim="dive"] .p-move { animation: sa-shake .12s linear infinite; }
-.sa[data-anim="full-throttle"] .p-lines, .sa[data-anim="dive"] .p-lines { opacity: 1; }
-.sa[data-anim="full-throttle"] .p-lines line, .sa[data-anim="dive"] .p-lines line { animation: sa-streak .3s linear infinite; }
-.sa[data-anim="glide"] .p-tilt, .sa[data-anim="dive"] .p-tilt { transform: rotate(180deg); }
-.sa[data-anim="glide"] .p-prop { animation: ac-spin .3s linear infinite; }
-.sa[data-anim="glide"] .p-move { animation: sa-sway-s 2s ease-in-out infinite; }
+.sa-ally[data-anim="climb"] .p-prop { animation: ac-spin .09s linear infinite; }
+.sa-ally[data-anim="climb"] .p-move { animation: sa-bob .8s ease-in-out infinite; }
+.sa-ally[data-anim="full-throttle"] .p-prop, .sa-ally[data-anim="dive"] .p-prop { opacity: 0; }
+.sa-ally[data-anim="full-throttle"] .p-prop-blur, .sa-ally[data-anim="dive"] .p-prop-blur { opacity: 1; }
+.sa-ally[data-anim="full-throttle"] .p-move, .sa-ally[data-anim="dive"] .p-move { animation: sa-shake .12s linear infinite; }
+.sa-ally[data-anim="full-throttle"] .p-lines, .sa-ally[data-anim="dive"] .p-lines { opacity: 1; }
+.sa-ally[data-anim="full-throttle"] .p-lines line, .sa-ally[data-anim="dive"] .p-lines line { animation: sa-streak .3s linear infinite; }
+.sa-ally[data-anim="glide"] .p-tilt, .sa-ally[data-anim="dive"] .p-tilt { transform: rotate(180deg); }
+.sa-ally[data-anim="glide"] .p-prop { animation: ac-spin .3s linear infinite; }
+.sa-ally[data-anim="glide"] .p-move { animation: sa-sway-s 2s ease-in-out infinite; }
 
 /* Resting */
-.sa[data-anim="circle"] .p-prop { animation: ac-spin .09s linear infinite; }
-.sa[data-anim="circle"] .p-move { animation: ac-bank 3s ease-in-out infinite; }
-.sa[data-anim="landed"] .p-shadow, .sa[data-anim="lights-check"] .p-shadow,
-.sa[data-anim="look"] .p-shadow, .sa[data-anim="parked"] .p-shadow { opacity: 1; }
-.sa[data-anim="landed"] .p-prop { animation: ac-spin .5s linear infinite; }
-.sa[data-anim="landed"] .p-lights circle { animation: ac-blink 1.6s infinite; }
-.sa[data-anim="lights-check"] .p-lights circle { animation: ac-blink .35s infinite; }
-.sa[data-anim="lights-check"] .p-pupil, .sa[data-anim="look"] .p-pupil { animation: sa-scan 2.4s ease-in-out infinite; }
-.sa[data-anim="parked"] .p-lights circle { opacity: .1; }
-.sa[data-anim="parked"] .p-eyes { opacity: 0; }
-.sa[data-anim="parked"] .p-eyes-closed { opacity: 1; }
-.sa[data-anim="parked"] .p-zzz { opacity: 1; }
-.sa[data-anim="parked"] .p-zzz text { animation: sa-z 2.4s ease-out infinite; }
-.sa[data-anim="parked"] .p-zzz text:nth-child(2) { animation-delay: .8s; }
-.sa[data-anim="parked"] .p-zzz text:nth-child(3) { animation-delay: 1.6s; }
+.sa-ally[data-anim="circle"] .p-prop { animation: ac-spin .09s linear infinite; }
+.sa-ally[data-anim="circle"] .p-move { animation: ac-bank 3s ease-in-out infinite; }
+.sa-ally[data-anim="landed"] .p-shadow, .sa-ally[data-anim="lights-check"] .p-shadow,
+.sa-ally[data-anim="look"] .p-shadow, .sa-ally[data-anim="parked"] .p-shadow { opacity: 1; }
+.sa-ally[data-anim="landed"] .p-prop { animation: ac-spin .5s linear infinite; }
+.sa-ally[data-anim="landed"] .p-lights circle { animation: ac-blink 1.6s infinite; }
+.sa-ally[data-anim="lights-check"] .p-lights circle { animation: ac-blink .35s infinite; }
+.sa-ally[data-anim="lights-check"] .p-pupil, .sa-ally[data-anim="look"] .p-pupil { animation: sa-scan 2.4s ease-in-out infinite; }
+.sa-ally[data-anim="parked"] .p-lights circle { opacity: .1; }
+.sa-ally[data-anim="parked"] .p-eyes { opacity: 0; }
+.sa-ally[data-anim="parked"] .p-eyes-closed { opacity: 1; }
+.sa-ally[data-anim="parked"] .p-zzz { opacity: 1; }
+.sa-ally[data-anim="parked"] .p-zzz text { animation: sa-z 2.4s ease-out infinite; }
+.sa-ally[data-anim="parked"] .p-zzz text:nth-child(2) { animation-delay: .8s; }
+.sa-ally[data-anim="parked"] .p-zzz text:nth-child(3) { animation-delay: 1.6s; }
 
 /* Waking */
-.sa[data-anim="prop-start"] .p-prop { animation: ac-sputter .5s ease-out; }
-.sa[data-anim="prop-start"] .p-smoke circle { animation: ac-puff .5s ease-out forwards; }
-.sa[data-anim="prop-start"] .p-smoke circle:nth-child(2) { animation-delay: .08s; }
-.sa[data-anim="prop-start"] .p-move { animation: sa-shake .1s linear infinite; }
+.sa-ally[data-anim="prop-start"] .p-prop { animation: ac-sputter .5s ease-out; }
+.sa-ally[data-anim="prop-start"] .p-smoke circle { animation: ac-puff .5s ease-out forwards; }
+.sa-ally[data-anim="prop-start"] .p-smoke circle:nth-child(2) { animation-delay: .08s; }
+.sa-ally[data-anim="prop-start"] .p-move { animation: sa-shake .1s linear infinite; }

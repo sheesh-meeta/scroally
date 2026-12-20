@@ -22,18 +22,20 @@ CI runs the same commands.
 
 ```
 src/
-  element.ts          the <scro-ally> element: layout, input, rendering
+  element.ts          the <scro-ally> element: options, layout, input, the motion loop
   core.ts             public API without allies
   index.ts            core plus every built-in ally
   react.ts            React wrapper
+  lottie.ts, rive.ts  add-ons for Lottie and Rive art
   engine/             logic with no DOM: speed, decisions, merging, SVG checks
+  dom/                scroller (page or box, x or y), rider (one ally on screen), renderers
   styles/rig.css      bar layout, part names, shared keyframes
   categories/<id>/    category.json (behavior) + category.css (animations)
   allies/<id>/        ally.json + ally.svg + ally.css (colors)
 test/                 unit tests (Vitest)
 e2e/                  browser tests (Playwright)
-demo/                 demo page and ally studio
-docs/                 guides
+demo/                 demo page, ally studio, Lottie example
+docs/                 guides and gallery
 ```
 
 ## Adding an ally
@@ -60,6 +62,10 @@ Allies must be original work. Don't submit characters from films, games, cartoon
 
 ## Releasing
 
+One-time setup: create an npm access token (npmjs.com → Access Tokens → Generate, type "Automation") and add it to the repository as the secret `NPM_TOKEN` (Settings → Secrets and variables → Actions).
+
+For each release:
+
 1. Update `version` in `package.json` and add a section to `CHANGELOG.md`.
-2. Tag the commit `vX.Y.Z` and push the tag.
-3. Run `npm publish`.
+2. Commit, then tag the commit `vX.Y.Z` (the same version) and push the tag.
+3. The Release workflow checks everything, publishes to npm and creates a GitHub release.

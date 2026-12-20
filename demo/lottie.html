@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Scroally with Lottie art</title>
+</head>
+<body style="margin:0;font:16px system-ui">
+<p style="padding:16px">A Lottie ally (a simple shape that changes color per animation). Scroll to see it move.</p>
+<div style="height:3000px"></div>
+<scro-ally id="ally" ally="dot" mode="overlay"></scro-ally>
+<script type="module">
+  import lottie from "lottie-web";
+  import { registerAlly } from "../src/core.ts";
+  import { useLottie } from "../src/lottie.ts";
+  import "../src/categories/floater";
+
+  // A tiny animation: frames 0-29 a red dot, 30-59 a blue dot.
+  const dot = (color) => ({ ty: "fl", c: { a: 0, k: color }, o: { a: 0, k: 100 } });
+  const layer = (color, ip, op) => ({
+    ty: 4, nm: "dot", ip, op, st: 0,
+    ks: { o: { a: 0, k: 100 }, r: { a: 0, k: 0 }, p: { a: 0, k: [32, 52, 0] }, a: { a: 0, k: [0, 0, 0] }, s: { a: 0, k: [100, 100, 100] } },
+    shapes: [{ ty: "el", p: { a: 0, k: [0, 0] }, s: { a: 0, k: [36, 36] } }, dot(color)],
+  });
+  const data = { v: "5.7.4", fr: 30, ip: 0, op: 60, w: 64, h: 100, layers: [layer([1, .36, .45, 1], 0, 30), layer([.18, .36, 1, 1], 30, 60)] };
+
+  useLottie(lottie);
+  registerAlly({
+    file: {
+      schema: "scroally.ally/1", id: "dot", name: "Dot", extends: "floater",
+      art: { format: "lottie", data, segments: { bob: [0, 29], rise: [30, 59], drift: [30, 59], zoom: [30, 59], tumble: [30, 59] } },
+    },
+  });
+</script>
+</body>
+</html>

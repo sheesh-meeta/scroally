@@ -9,5 +9,5 @@
 .mark { fill: var(--spider-mark); }
 .eye { fill: var(--spider-eye); }
 .leg path { fill: none; stroke: var(--scroally-ink); stroke-width: 2.4; stroke-linecap: round; }
-.thread { stroke: var(--spider-silk); stroke-width: .8; }
+:host { --scroally-tether: var(--spider-silk); }
 .web path, .web circle { fill: none; stroke: var(--spider-silk); stroke-width: .6; }

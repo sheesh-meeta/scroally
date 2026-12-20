@@ -1,0 +1,35 @@
+{
+  "schema": "scroally.category/1",
+  "id": "canopy",
+  "about": "Parachutists, paragliders, dandelion seeds: anything that hangs under a canopy. Drifts down, free-falls with the canopy packed, rides updrafts, lands and packs up.",
+  "parts": {
+    "required": ["canopy"],
+    "optional": ["cords", "pack", "head", "eyes", "eyes-closed", "arm-l", "arm-r", "leg-l", "leg-r", "shadow", "zzz", "lines"]
+  },
+  "views": ["front"],
+  "eyes": { "range": 1, "anchor": { "front": [0.5, 0.52] } },
+  "moving": {
+    "up": { "slow": { "play": "updraft" }, "fast": { "play": "thermal" } },
+    "down": { "slow": { "play": "drift" }, "fast": { "play": "freefall" } }
+  },
+  "resting": [
+    { "after": 0, "play": "hang", "eyes": "follow" },
+    { "after": 1500, "play": "touchdown", "eyes": "follow" },
+    { "after": 4500, "every": 4000, "pick": [{ "play": "pack-up", "weight": 1 }, { "play": "wave", "weight": 1 }] },
+    { "after": 12000, "play": "sit" }
+  ],
+  "wake": { "fromStep": 1, "play": "launch", "ms": 450 },
+  "edges": { "bottom": { "play": "touchdown", "replaces": 1 } },
+  "library": {
+    "updraft": ["Riding an updraft", "Canopy full of air, rising gently"],
+    "thermal": ["Riding a thermal", "Canopy taut, rising fast, speed lines below"],
+    "drift": ["Drifting down", "Canopy open, swaying gently on the way down"],
+    "freefall": ["Free fall", "Canopy packed away, arms and legs spread, falling fast"],
+    "hang": ["Hanging", "Hangs under the open canopy, watching your cursor"],
+    "touchdown": ["Touchdown", "Lands on its feet; the canopy settles on the ground"],
+    "pack-up": ["Packing up", "Folds the canopy away"],
+    "wave": ["Waving", "Waves from the ground"],
+    "sit": ["Resting", "Sits on the packed canopy and dozes off"],
+    "launch": ["Launch", "The canopy snaps open again before it moves"]
+  }
+}

@@ -14,7 +14,7 @@ export default defineConfig({
     launchOptions: process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {},
   },
   projects: [
-    { name: "desktop", use: { ...devices["Desktop Chrome"] }, testMatch: /desktop\.spec\.ts/ },
+    { name: "desktop", use: { ...devices["Desktop Chrome"] }, testMatch: /(desktop|lottie|features)\.spec\.ts/ },
     { name: "phone", use: { ...devices["Pixel 7"] }, testMatch: /phone\.spec\.ts/ },
   ],
   webServer: { command: `npx vite demo --port ${port} --strictPort`, port, reuseExistingServer: !process.env.CI },

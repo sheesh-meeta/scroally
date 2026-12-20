@@ -89,16 +89,36 @@ export interface AllyFile {
   version?: string;
   author?: string;
   license?: string;
-  art?: { format?: "svg"; file?: string; viewBox?: [number, number] };
+  art?: Art;
   /** Width in CSS pixels: full size, and the small size used before it expands. */
   size?: { full?: number; compact?: number };
   override?: Override;
 }
 
-/** A complete ally: its file, its SVG art, and optional CSS for its colors. */
+/**
+ * Where an ally's art comes from. SVG is built in; "lottie" and "rive" work after
+ * calling useLottie() or useRive() from "scroally/lottie" and "scroally/rive".
+ */
+export interface Art {
+  format?: "svg" | "lottie" | "rive" | (string & {});
+  /** Source file name, for reference. */
+  file?: string;
+  /** Size of the art. Default [64, 100]. */
+  viewBox?: [number, number];
+  /** Lottie or Rive: URL of the animation file. */
+  src?: string;
+  /** Lottie: the animation JSON itself, instead of `src`. */
+  data?: unknown;
+  /** Lottie: frames for each animation name, as [first, last]. Use "name:view" for a view-specific segment. */
+  segments?: Record<string, [number, number]>;
+  /** Rive: the state machine whose inputs are named after the animations. Without it, Rive plays animations by name. */
+  stateMachine?: string;
+}
+
+/** A complete ally: its file, its art (SVG text for SVG allies), and optional CSS for its colors. */
 export interface Ally {
   file: AllyFile;
-  svg: string;
+  svg?: string;
   css?: string;
 }
 

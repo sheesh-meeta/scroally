@@ -6,6 +6,8 @@ export const FAST_ENTER = 1.8;
 export const FAST_EXIT = 1.2;
 /** Below this many px/s the reader counts as stopped. */
 export const MOVE_MIN = 30;
+/** Above this many window heights per second, it counts as a warp (smooth-scrolled Home, End or links). */
+export const WARP_SPEED = 6;
 /** Smoothing time constant in ms. */
 const SMOOTH_MS = 90;
 
@@ -15,6 +17,8 @@ export interface Sample {
   moving: boolean;
   dir: Direction;
   speed: Speed;
+  /** True for a jump of more than 1.5 screens in one frame, or a speed above WARP_SPEED (Home, End, links). */
+  warp: boolean;
 }
 
 /** Turns scroll positions into a smoothed speed. Jumps (Home, End, links) don't count as speed. */
@@ -29,7 +33,8 @@ export class SpeedTracker {
     this.lastY ??= y;
     this.lastT ??= t - 16;
     const dt = Math.min(100, Math.max(4, t - this.lastT));
-    const dy = Math.abs(y - this.lastY) > vh * 1.5 ? 0 : y - this.lastY;
+    const jumped = Math.abs(y - this.lastY) > vh * 1.5;
+    const dy = jumped ? 0 : y - this.lastY;
     this.v += ((dy / dt) * 1000 - this.v) * (1 - Math.exp(-dt / SMOOTH_MS));
     this.lastY = y;
     this.lastT = t;
@@ -37,7 +42,7 @@ export class SpeedTracker {
     const sp = Math.abs(this.v);
     const moving = sp > MOVE_MIN;
     this.fast = moving && (this.fast ? sp > FAST_EXIT * vh : sp > FAST_ENTER * vh);
-    return { v: this.v, moving, dir: this.v < 0 ? "up" : "down", speed: this.fast ? "fast" : "slow" };
+    return { v: this.v, moving, dir: this.v < 0 ? "up" : "down", speed: this.fast ? "fast" : "slow", warp: jumped || sp > WARP_SPEED * vh };
   }
 
   /** The loop is pausing: forget the frame time and speed, keep the position. */

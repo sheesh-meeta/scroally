@@ -37,6 +37,14 @@
       "types": "./dist/types/react.d.ts",
       "default": "./dist/react.js"
     },
+    "./lottie": {
+      "types": "./dist/types/lottie.d.ts",
+      "default": "./dist/lottie.js"
+    },
+    "./rive": {
+      "types": "./dist/types/rive.d.ts",
+      "default": "./dist/rive.js"
+    },
     "./allies/*": {
       "types": "./dist/types/allies/*/index.d.ts",
       "default": "./dist/allies/*.js"
@@ -67,9 +75,12 @@
     "@playwright/test": "1.63.0",
     "@types/node": "^22.10.2",
     "@types/react": "18.3.12",
+    "@types/react-dom": "^18.3.1",
     "esbuild": "^0.21.5",
     "jsdom": "25.0.1",
+    "lottie-web": "^5.12.2",
     "react": "18.3.1",
+    "react-dom": "^18.3.1",
     "typescript": "5.6.3",
     "vite": "5.4.11",
     "vitest": "2.1.8"

@@ -18,6 +18,7 @@ export {
   resolveAlly,
 } from "./engine/registry";
 export { merge } from "./engine/resolve";
+export { registerRenderer, type Renderer, type RenderInstance, type RenderTarget } from "./dom/renderers";
 export type * from "./types";
 
 if (typeof window !== "undefined" && window.customElements && !customElements.get("scro-ally")) {

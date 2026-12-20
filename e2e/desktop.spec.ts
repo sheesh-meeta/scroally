@@ -25,7 +25,7 @@ test("works like a scrollbar: drag and expand", async ({ page }) => {
   await expect.poll(async () => (await bar(page)).expanded).toBe("true");
 
   const box = await page.evaluate(() => {
-    const r = document.querySelector("scro-ally")!.shadowRoot!.querySelector(".sa-ally")!.getBoundingClientRect();
+    const r = document.querySelector<HTMLElementTagNameMap["scro-ally"]>("#scroally")!.shadowRoot!.querySelector(".sa-ally:not(.companion)")!.getBoundingClientRect();
     return { x: r.x + r.width / 2, y: r.y + r.height / 2 };
   });
   await page.mouse.move(box.x, box.y);
@@ -38,19 +38,19 @@ test("works like a scrollbar: drag and expand", async ({ page }) => {
 test("every ally can play every animation", async ({ page }) => {
   await open(page);
   const allies = await page.$$eval("#ally option", (opts) => opts.map((o) => (o as HTMLOptionElement).value));
-  expect(allies).toHaveLength(8);
+  expect(allies).toHaveLength(9);
   for (const ally of allies) {
     await page.selectOption("#ally", ally);
-    const plays = await page.evaluate(() => document.querySelector("scro-ally")!.preview(null));
+    const plays = await page.evaluate(() => document.querySelector<HTMLElementTagNameMap["scro-ally"]>("#scroally")!.preview(null));
     expect(plays.length, ally).toBeGreaterThan(6);
     for (const play of plays) {
-      await page.evaluate((p) => document.querySelector("scro-ally")!.preview(p), play);
+      await page.evaluate((p) => document.querySelector<HTMLElementTagNameMap["scro-ally"]>("#scroally")!.preview(p), play);
       expect((await bar(page)).anim).toBe(play);
     }
-    await page.evaluate(() => document.querySelector("scro-ally")!.preview(null));
+    await page.evaluate(() => document.querySelector<HTMLElementTagNameMap["scro-ally"]>("#scroally")!.preview(null));
     // The art is really drawn: its shapes have a size on screen.
     const drawn = await page.evaluate(() => {
-      const shapes = document.querySelector("scro-ally")!.shadowRoot!.querySelectorAll(".p-root path, .p-root circle, .p-root ellipse");
+      const shapes = document.querySelector<HTMLElementTagNameMap["scro-ally"]>("#scroally")!.shadowRoot!.querySelectorAll(".p-root path, .p-root circle, .p-root ellipse");
       return [...shapes].filter((s) => s.getBoundingClientRect().width > 1).length;
     });
     expect(drawn, ally).toBeGreaterThan(2);
@@ -72,8 +72,8 @@ test("respects reduced motion and right-to-left pages", async ({ page }) => {
   expect((await bar(page)).motion).toBe("reduce");
   await page.evaluate(() => {
     document.documentElement.dir = "rtl";
-    document.querySelector("scro-ally")!.setAttribute("side", "auto");
-    document.querySelector("scro-ally")!.setAttribute("mode", "overlay");
+    document.querySelector<HTMLElementTagNameMap["scro-ally"]>("#scroally")!.setAttribute("side", "auto");
+    document.querySelector<HTMLElementTagNameMap["scro-ally"]>("#scroally")!.setAttribute("mode", "overlay");
   });
   expect((await bar(page)).side).toBe("left");
 });

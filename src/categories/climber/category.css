@@ -1,35 +1,36 @@
 /* Category: climber (spiders, geckos, beetles). Front view, seen from above.
-   Parts: p-leg-l, p-leg-r (required: each side's legs as one group), p-eyes, p-thread, p-web, p-lines. */
+   Parts: p-leg-l, p-leg-r (required: each side's legs as one group), p-eyes, p-web, p-lines.
+   The thread is the rig's tether, drawn from the top of the track; --tether-y sets where it meets the ally. */
 @keyframes cl-step-l { 0%, 100% { transform: rotate(-7deg); } 50% { transform: rotate(7deg); } }
 @keyframes cl-step-r { 0%, 100% { transform: rotate(7deg); } 50% { transform: rotate(-7deg); } }
-@keyframes cl-sway { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
+@keyframes cl-sway { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(2deg); } }
 
-.sa[data-cat~="climber"] .p-leg-l { transform-origin: right center; transition: transform .25s; }
-.sa[data-cat~="climber"] .p-leg-r { transform-origin: left center; transition: transform .25s; }
-.sa[data-cat~="climber"] .p-move { transform-origin: 32px 0; }
-.sa[data-cat~="climber"] .p-thread { opacity: 0; transition: opacity .2s; }
-.sa[data-cat~="climber"] .p-web { opacity: 0; transition: opacity .6s; }
+.sa-ally[data-cat~="climber"] .p-leg-l { transform-origin: right center; transition: transform .25s; }
+.sa-ally[data-cat~="climber"] .p-leg-r { transform-origin: left center; transition: transform .25s; }
+.sa-ally[data-cat~="climber"] .p-move { transform-origin: 32px 0; }
+.sa-ally[data-cat~="climber"] { --tether-y: 38%; }
+.sa-ally[data-cat~="climber"] .p-web { opacity: 0; transition: opacity .6s; }
 
 /* Moving */
-.sa[data-anim="crawl"] .p-leg-l { animation: cl-step-l .5s ease-in-out infinite; }
-.sa[data-anim="crawl"] .p-leg-r { animation: cl-step-r .5s ease-in-out infinite; }
-.sa[data-anim="scurry"] .p-leg-l { animation: cl-step-l .14s linear infinite; }
-.sa[data-anim="scurry"] .p-leg-r { animation: cl-step-r .14s linear infinite; }
-.sa[data-anim="scurry"] .p-lines, .sa[data-anim="drop"] .p-lines { opacity: 1; }
-.sa[data-anim="scurry"] .p-lines line { animation: sa-streak .3s linear infinite; }
-.sa[data-anim="abseil"] .p-thread, .sa[data-anim="drop"] .p-thread { opacity: 1; }
-.sa[data-anim="abseil"] .p-leg-l, .sa[data-anim="abseil"] .p-leg-r { transform: scale(.82); }
-.sa[data-anim="abseil"] .p-move { animation: cl-sway 1.8s ease-in-out infinite; }
-.sa[data-anim="drop"] .p-leg-l, .sa[data-anim="drop"] .p-leg-r { transform: scale(.7); }
-.sa[data-anim="drop"] .p-lines line { animation: sa-streak .3s linear infinite reverse; }
+.sa-ally[data-anim="crawl"] .p-leg-l { animation: cl-step-l .5s ease-in-out infinite; }
+.sa-ally[data-anim="crawl"] .p-leg-r { animation: cl-step-r .5s ease-in-out infinite; }
+.sa-ally[data-anim="scurry"] .p-leg-l { animation: cl-step-l .14s linear infinite; }
+.sa-ally[data-anim="scurry"] .p-leg-r { animation: cl-step-r .14s linear infinite; }
+.sa-ally[data-anim="scurry"] .p-lines, .sa-ally[data-anim="drop"] .p-lines { opacity: 1; }
+.sa-ally[data-anim="scurry"] .p-lines line { animation: sa-streak .3s linear infinite; }
+.sa-ally[data-anim="abseil"] .sa-tether, .sa-ally[data-anim="drop"] .sa-tether { opacity: 1; }
+.sa-ally[data-anim="abseil"] .p-leg-l, .sa-ally[data-anim="abseil"] .p-leg-r { transform: scale(.82); }
+.sa-ally[data-anim="abseil"] .p-move { animation: cl-sway 1.8s ease-in-out infinite; }
+.sa-ally[data-anim="drop"] .p-leg-l, .sa-ally[data-anim="drop"] .p-leg-r { transform: scale(.7); }
+.sa-ally[data-anim="drop"] .p-lines line { animation: sa-streak .3s linear infinite reverse; }
 
 /* Resting */
-.sa[data-anim="cling"] .p-move { animation: sa-breathe 2.6s ease-in-out infinite; }
-.sa[data-anim="weave"] .p-web { opacity: 1; }
-.sa[data-anim="weave"] .p-leg-l { animation: cl-step-l 1.2s ease-in-out infinite; }
-.sa[data-anim="weave"] .p-leg-r { animation: cl-step-r 1.2s ease-in-out infinite; }
-.sa[data-anim="look"] .p-pupil { animation: sa-scan 2.6s ease-in-out infinite; }
-.sa[data-anim="still"] .p-leg-l, .sa[data-anim="still"] .p-leg-r { transform: scale(.88); }
+.sa-ally[data-anim="cling"] .p-move { animation: sa-breathe 2.6s ease-in-out infinite; }
+.sa-ally[data-anim="weave"] .p-web { opacity: 1; }
+.sa-ally[data-anim="weave"] .p-leg-l { animation: cl-step-l 1.2s ease-in-out infinite; }
+.sa-ally[data-anim="weave"] .p-leg-r { animation: cl-step-r 1.2s ease-in-out infinite; }
+.sa-ally[data-anim="look"] .p-pupil { animation: sa-scan 2.6s ease-in-out infinite; }
+.sa-ally[data-anim="still"] .p-leg-l, .sa-ally[data-anim="still"] .p-leg-r { transform: scale(.88); }
 
 /* Waking */
-.sa[data-anim="twitch"] .p-move { animation: sa-shake .1s linear 3; }
+.sa-ally[data-anim="twitch"] .p-move { animation: sa-shake .1s linear 3; }

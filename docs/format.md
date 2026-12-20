@@ -46,27 +46,43 @@ Speed: "fast" starts above 1.8 window heights per second and ends below 1.2, so 
 | `id`, `name` | Identifier and display name. |
 | `extends` | Category id. |
 | `version`, `author`, `license` | Metadata. Shared allies should have a license. |
-| `art` | `{ "format": "svg", "file"?: "ally.svg", "viewBox"?: [64, 100] }` |
+| `art` | `{ "format": "svg", "file"?: "ally.svg", "viewBox"?: [64, 100] }`, or Lottie / Rive fields (below) |
 | `size` | `{ "full": 44, "compact": 16 }`: width in CSS px at full size and before it expands. |
 | `override` | Changes to the category, using the merge rules. |
 
 In code, an ally is `{ file, svg, css? }`: the JSON above, the SVG text, and optional CSS for its colors.
 
+## Lottie and Rive
+
+Call `useLottie(lottie)` from `scroally/lottie` or `useRive(rive)` from `scroally/rive` first.
+
+| Field in `art` | Meaning |
+|---|---|
+| `format` | `"lottie"` or `"rive"` |
+| `src` | URL of the animation file. Lottie can take `data` (the JSON itself) instead. |
+| `segments` | Lottie: `{ "flap": [0, 24], "flap:back": [25, 49] }`, frames per animation, optionally per view. Missing animations keep the previous segment playing. |
+| `stateMachine` | Rive: a state machine with a boolean or trigger input named after each animation. The playing one is set to true (or fired). Without it, Rive plays the animation with that name. |
+
+Category CSS doesn't apply to Lottie or Rive art; the animation file does the drawing. `registerRenderer(format, renderer)` adds other formats the same way.
+
 ## Writing category CSS
 
-Animations are plain CSS rules on the element's internal bar, keyed by attributes the engine sets:
+Animations are plain CSS rules on each ally's element (`.sa-ally`), keyed by attributes the engine sets:
 
-| Attribute on `.sa` | Value |
+| Attribute on `.sa-ally` | Value |
 |---|---|
 | `data-anim` | The animation playing now. |
 | `data-cat` | The category chain, space-separated. Match with `[data-cat~="winged"]`. |
 | `data-view` | The side showing now. |
 | `data-edge` | `top` or `bottom` within 12% of either end of the page. |
-| `data-size` | `compact` (small, before it expands) or `full`. |
-| `data-motion` | `reduce` when the reader prefers less motion. Loops are switched off for you. |
+| `data-phase` | `moving` or `rest`. |
+
+On the bar (`.sa`): `data-size` (`compact` or `full`), `data-motion` (`reduce` switches loops off for you), `data-mood` (`night` or `day`), `data-axis` (`y` or `x`).
 
 ```css
-.sa[data-anim="flap"] .p-wing-l { animation: my-flap .36s ease-in-out infinite alternate; }
+.sa-ally[data-anim="flap"] .p-wing-l { animation: my-flap .36s ease-in-out infinite alternate; }
 ```
 
-Shared keyframes you can use: `sa-bob`, `sa-hover`, `sa-shake`, `sa-sway`, `sa-sway-s`, `sa-breathe`, `sa-scan`, `sa-streak`, `sa-z`, `sa-blink`, `sa-startle`, `sa-rise`. They are defined in `src/styles/rig.css`.
+Every ally also has a **tether** (`.sa-tether`): a line from the start of the track down to the ally, hidden until a category shows it (`opacity: 1`). Set where it meets the ally with `--tether-y` (default `40%` of the ally's height) and its color with `--scroally-tether`. The climber category uses it for the spider's thread.
+
+Shared keyframes you can use: `sa-warp`, `sa-bob`, `sa-hover`, `sa-shake`, `sa-sway`, `sa-sway-s`, `sa-breathe`, `sa-scan`, `sa-streak`, `sa-z`, `sa-blink`, `sa-startle`, `sa-rise`. They are defined in `src/styles/rig.css`.

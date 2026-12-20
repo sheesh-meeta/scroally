@@ -33,3 +33,15 @@ describe("prepareSvg", () => {
     expect(() => prepareSvg("<div>hi</div>")).toThrow(/not valid SVG/);
   });
 });
+
+describe("checkAlly messages", () => {
+  it("gives one clear message for missing or non-SVG art", async () => {
+    const { checkAlly } = await import("../src/engine/svg");
+    const { resolveCategory } = await import("../src/engine/resolve");
+    const { lookup } = await import("./helpers");
+    const cat = resolveCategory("winged", lookup);
+    const ally = (svg: string) => ({ file: { schema: "scroally.ally/1" as const, id: "x", name: "X", extends: "winged" }, svg });
+    expect(checkAlly(ally(""), cat).problems).toEqual(["X: there is no art yet. Paste or load an SVG."]);
+    expect(checkAlly(ally("<div>hi</div>"), cat).problems).toHaveLength(1);
+  });
+});

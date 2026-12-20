@@ -10,53 +10,53 @@
 @keyframes th-puff { 0% { transform: scale(.3); opacity: .95; } 100% { transform: scale(1.7); opacity: 0; } }
 @keyframes th-flash { 0%, 49% { opacity: 1; } 50%, 100% { opacity: .3; } }
 
-.sa[data-cat~="thruster"] .p-move { transform-origin: 32px 6px; }
-.sa[data-cat~="thruster"] .p-flame { transform: scale(0); transition: transform .2s; }
-.sa[data-cat~="thruster"] .p-legs { transform: scaleY(.2); opacity: 0; transition: transform .35s ease-out, opacity .2s; }
-.sa[data-cat~="thruster"] .p-chute { transform: scale(.2); opacity: 0; transition: transform .3s cubic-bezier(.3, 1.5, .5, 1), opacity .2s; }
-.sa[data-cat~="thruster"] .p-pad { opacity: 0; transition: opacity .3s; }
-.sa[data-cat~="thruster"] .p-beacon { opacity: .25; }
-.sa[data-cat~="thruster"] .p-gauge { transform: scaleY(.35); }
+.sa-ally[data-cat~="thruster"] .p-move { transform-origin: 32px 6px; }
+.sa-ally[data-cat~="thruster"] .p-flame { transform: scale(0); transition: transform .2s; }
+.sa-ally[data-cat~="thruster"] .p-legs { transform: scaleY(.2); opacity: 0; transition: transform .35s ease-out, opacity .2s; }
+.sa-ally[data-cat~="thruster"] .p-chute { transform: scale(.2); opacity: 0; transition: transform .3s cubic-bezier(.3, 1.5, .5, 1), opacity .2s; }
+.sa-ally[data-cat~="thruster"] .p-pad { opacity: 0; transition: opacity .3s; }
+.sa-ally[data-cat~="thruster"] .p-beacon { opacity: .25; }
+.sa-ally[data-cat~="thruster"] .p-gauge { transform: scaleY(.35); }
 
 /* Moving */
-.sa[data-anim="thrust"] .p-flame { transform: scale(1, .8); animation: th-flick-mid .12s ease-in-out infinite alternate; }
-.sa[data-anim="thrust"] .p-move { animation: sa-bob .6s ease-in-out infinite; }
-.sa[data-anim="boost"] .p-flame, .sa[data-anim="retro-burn"] .p-flame { transform: scale(1.2, 1.5); animation: th-flick-big .08s linear infinite alternate; }
-.sa[data-anim="boost"] .p-move, .sa[data-anim="retro-burn"] .p-move { animation: sa-shake .12s linear infinite; }
-.sa[data-anim="boost"] .p-lines, .sa[data-anim="retro-burn"] .p-lines { opacity: 1; }
-.sa[data-anim="boost"] .p-lines line { animation: sa-streak .36s linear infinite; }
-.sa[data-anim="retro-burn"] .p-lines line { animation: sa-streak .36s linear infinite reverse; }
-.sa[data-anim="parachute"] .p-chute { opacity: 1; transform: scale(1); }
-.sa[data-anim="parachute"] .p-move { animation: sa-sway 2.2s ease-in-out infinite; }
+.sa-ally[data-anim="thrust"] .p-flame { transform: scale(1, .8); animation: th-flick-mid .12s ease-in-out infinite alternate; }
+.sa-ally[data-anim="thrust"] .p-move { animation: sa-bob .6s ease-in-out infinite; }
+.sa-ally[data-anim="boost"] .p-flame, .sa-ally[data-anim="retro-burn"] .p-flame { transform: scale(1.2, 1.5); animation: th-flick-big .08s linear infinite alternate; }
+.sa-ally[data-anim="boost"] .p-move, .sa-ally[data-anim="retro-burn"] .p-move { animation: sa-shake .12s linear infinite; }
+.sa-ally[data-anim="boost"] .p-lines, .sa-ally[data-anim="retro-burn"] .p-lines { opacity: 1; }
+.sa-ally[data-anim="boost"] .p-lines line { animation: sa-streak .36s linear infinite; }
+.sa-ally[data-anim="retro-burn"] .p-lines line { animation: sa-streak .36s linear infinite reverse; }
+.sa-ally[data-anim="parachute"] .p-chute { opacity: 1; transform: scale(1); }
+.sa-ally[data-anim="parachute"] .p-move { animation: sa-sway 2.2s ease-in-out infinite; }
 /* Final approach: landing legs come out only near the bottom of the page. */
-.sa[data-edge="bottom"][data-anim="retro-burn"] .p-legs,
-.sa[data-edge="bottom"][data-anim="parachute"] .p-legs { transform: scaleY(1); opacity: 1; }
+.sa-ally[data-edge="bottom"][data-anim="retro-burn"] .p-legs,
+.sa-ally[data-edge="bottom"][data-anim="parachute"] .p-legs { transform: scaleY(1); opacity: 1; }
 
 /* Resting */
-.sa[data-anim="hover"] .p-flame { transform: scale(.55, .42); animation: th-flick-low .14s ease-in-out infinite alternate; }
-.sa[data-anim="hover"] .p-move { animation: sa-hover 1.8s ease-in-out infinite; }
-.sa[data-anim="hover"] .p-legs, .sa[data-anim="landed"] .p-legs, .sa[data-anim="refuel"] .p-legs,
-.sa[data-anim="systems-check"] .p-legs, .sa[data-anim="powered-down"] .p-legs { transform: scaleY(1); opacity: 1; }
-.sa[data-anim="landed"] .p-pad, .sa[data-anim="refuel"] .p-pad,
-.sa[data-anim="systems-check"] .p-pad, .sa[data-anim="powered-down"] .p-pad { opacity: 1; }
-.sa[data-anim="landed"] .p-vapor circle:nth-child(odd), .sa[data-anim="refuel"] .p-vapor circle:nth-child(odd) { animation: th-vapor-l 2.4s ease-out infinite; }
-.sa[data-anim="landed"] .p-vapor circle:nth-child(even), .sa[data-anim="refuel"] .p-vapor circle:nth-child(even) { animation: th-vapor-r 2.4s ease-out infinite .9s; }
-.sa[data-anim="landed"] .p-vapor circle:nth-child(3), .sa[data-anim="refuel"] .p-vapor circle:nth-child(3) { animation-delay: 1.5s; }
-.sa[data-anim="landed"] .p-beacon, .sa[data-anim="refuel"] .p-beacon { opacity: 1; animation: th-beacon 1.6s infinite; }
-.sa[data-anim="systems-check"] .p-beacon { opacity: 1; animation: th-beacon .36s infinite; }
-.sa[data-anim="systems-check"] .p-pupil { animation: sa-scan 2.2s ease-in-out infinite; }
-.sa[data-anim="systems-check"] .p-gauge { transform: scaleY(1); animation: th-flash .5s infinite; }
-.sa[data-anim="refuel"] .p-gauge { transform: scaleY(.7); animation: th-fill 2.6s ease-in-out infinite; }
-.sa[data-anim="refuel"] .p-eyes { opacity: 0; }
-.sa[data-anim="refuel"] .p-eyes-happy { opacity: 1; }
-.sa[data-anim="powered-down"] .p-window { fill: var(--scroally-window-off, #34405F); }
-.sa[data-anim="powered-down"] .p-eyes { opacity: 0; }
-.sa[data-anim="powered-down"] .p-beacon { opacity: .12; }
+.sa-ally[data-anim="hover"] .p-flame { transform: scale(.55, .42); animation: th-flick-low .14s ease-in-out infinite alternate; }
+.sa-ally[data-anim="hover"] .p-move { animation: sa-hover 1.8s ease-in-out infinite; }
+.sa-ally[data-anim="hover"] .p-legs, .sa-ally[data-anim="landed"] .p-legs, .sa-ally[data-anim="refuel"] .p-legs,
+.sa-ally[data-anim="systems-check"] .p-legs, .sa-ally[data-anim="powered-down"] .p-legs { transform: scaleY(1); opacity: 1; }
+.sa-ally[data-anim="landed"] .p-pad, .sa-ally[data-anim="refuel"] .p-pad,
+.sa-ally[data-anim="systems-check"] .p-pad, .sa-ally[data-anim="powered-down"] .p-pad { opacity: 1; }
+.sa-ally[data-anim="landed"] .p-vapor circle:nth-child(odd), .sa-ally[data-anim="refuel"] .p-vapor circle:nth-child(odd) { animation: th-vapor-l 2.4s ease-out infinite; }
+.sa-ally[data-anim="landed"] .p-vapor circle:nth-child(even), .sa-ally[data-anim="refuel"] .p-vapor circle:nth-child(even) { animation: th-vapor-r 2.4s ease-out infinite .9s; }
+.sa-ally[data-anim="landed"] .p-vapor circle:nth-child(3), .sa-ally[data-anim="refuel"] .p-vapor circle:nth-child(3) { animation-delay: 1.5s; }
+.sa-ally[data-anim="landed"] .p-beacon, .sa-ally[data-anim="refuel"] .p-beacon { opacity: 1; animation: th-beacon 1.6s infinite; }
+.sa-ally[data-anim="systems-check"] .p-beacon { opacity: 1; animation: th-beacon .36s infinite; }
+.sa-ally[data-anim="systems-check"] .p-pupil { animation: sa-scan 2.2s ease-in-out infinite; }
+.sa-ally[data-anim="systems-check"] .p-gauge { transform: scaleY(1); animation: th-flash .5s infinite; }
+.sa-ally[data-anim="refuel"] .p-gauge { transform: scaleY(.7); animation: th-fill 2.6s ease-in-out infinite; }
+.sa-ally[data-anim="refuel"] .p-eyes { opacity: 0; }
+.sa-ally[data-anim="refuel"] .p-eyes-happy { opacity: 1; }
+.sa-ally[data-anim="powered-down"] .p-window { fill: var(--scroally-window-off, #34405F); }
+.sa-ally[data-anim="powered-down"] .p-eyes { opacity: 0; }
+.sa-ally[data-anim="powered-down"] .p-beacon { opacity: .12; }
 
 /* Waking */
-.sa[data-anim="ignition"] .p-smoke circle { animation: th-puff .45s ease-out forwards; }
-.sa[data-anim="ignition"] .p-smoke circle:nth-child(2) { animation-delay: .05s; }
-.sa[data-anim="ignition"] .p-smoke circle:nth-child(3) { animation-delay: .1s; }
-.sa[data-anim="ignition"] .p-flame { transform: scale(.9, 1.1); animation: th-flick-big .08s linear infinite alternate; }
-.sa[data-anim="ignition"] .p-move { animation: sa-shake .1s linear infinite; }
-.sa[data-anim="ignition"] .p-beacon { opacity: 1; }
+.sa-ally[data-anim="ignition"] .p-smoke circle { animation: th-puff .45s ease-out forwards; }
+.sa-ally[data-anim="ignition"] .p-smoke circle:nth-child(2) { animation-delay: .05s; }
+.sa-ally[data-anim="ignition"] .p-smoke circle:nth-child(3) { animation-delay: .1s; }
+.sa-ally[data-anim="ignition"] .p-flame { transform: scale(.9, 1.1); animation: th-flick-big .08s linear infinite alternate; }
+.sa-ally[data-anim="ignition"] .p-move { animation: sa-shake .1s linear infinite; }
+.sa-ally[data-anim="ignition"] .p-beacon { opacity: 1; }
