@@ -67,5 +67,6 @@ One-time setup: create an npm access token (npmjs.com → Access Tokens → Gene
 For each release:
 
 1. Update `version` in `package.json` and add a section to `CHANGELOG.md`.
-2. Commit, then tag the commit `vX.Y.Z` (the same version) and push the tag.
-3. The Release workflow checks everything, publishes to npm and creates a GitHub release.
+2. Commit and push to `main`.
+3. In the Actions tab, open **Release** and click **Run workflow** (or push a tag `vX.Y.Z` with the same version).
+4. The workflow checks everything, publishes to npm and creates the GitHub release and its tag.

@@ -1,8 +1,10 @@
 name: Release
 
-# Pushing a tag like v1.0.0 publishes that version to npm and creates a GitHub release.
+# Publishes the version in package.json to npm and creates a GitHub release with a matching vX.Y.Z tag.
+# Start it from the Actions tab ("Run workflow"), or by pushing a tag like v1.0.0.
 # One-time setup: add an npm access token as the repository secret NPM_TOKEN.
 on:
+  workflow_dispatch:
   push:
     tags: ["v*"]
 
@@ -21,12 +23,20 @@ jobs:
           cache: npm
           registry-url: https://registry.npmjs.org
       - run: npm ci
-      - name: Check that the tag matches package.json
-        run: test "v$(node -p "require('./package.json').version")" = "$GITHUB_REF_NAME"
+      - name: Read the version
+        id: version
+        run: echo "tag=v$(node -p "require('./package.json').version")" >> "$GITHUB_OUTPUT"
+      - name: Check that a pushed tag matches package.json
+        if: github.ref_type == 'tag'
+        run: test "${{ steps.version.outputs.tag }}" = "$GITHUB_REF_NAME"
       - run: npm run check
       - run: npm publish --provenance --access public
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
-      - run: gh release create "$GITHUB_REF_NAME" --title "$GITHUB_REF_NAME" --notes "See CHANGELOG.md for what changed."
+      - name: Create the GitHub release (and its tag) if it doesn't exist yet
+        run: |
+          gh release view "$TAG" >/dev/null 2>&1 || \
+            gh release create "$TAG" --target "$GITHUB_SHA" --title "$TAG" --notes "See CHANGELOG.md for what changed."
         env:
+          TAG: ${{ steps.version.outputs.tag }}
           GH_TOKEN: ${{ github.token }}
