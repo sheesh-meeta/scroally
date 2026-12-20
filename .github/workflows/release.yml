@@ -2,7 +2,8 @@ name: Release
 
 # Publishes the version in package.json to npm and creates a GitHub release with a matching vX.Y.Z tag.
 # Start it from the Actions tab ("Run workflow"), or by pushing a tag like v1.0.0.
-# One-time setup: add an npm access token as the repository secret NPM_TOKEN.
+# Publishing uses npm trusted publishing: no token. npm knows this workflow is allowed to publish
+# (package settings → Trusted Publisher → GitHub Actions, sheesh-meeta/scroally, release.yml).
 on:
   workflow_dispatch:
   push:
@@ -22,6 +23,8 @@ jobs:
           node-version: 22
           cache: npm
           registry-url: https://registry.npmjs.org
+      # Trusted publishing needs npm 11.5.1 or later; Node 22 comes with npm 10.
+      - run: npm install -g npm@11.6.2
       - run: npm ci
       - name: Read the version
         id: version
@@ -31,8 +34,6 @@ jobs:
         run: test "${{ steps.version.outputs.tag }}" = "$GITHUB_REF_NAME"
       - run: npm run check
       - run: npm publish --provenance --access public
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
       - name: Create the GitHub release (and its tag) if it doesn't exist yet
         run: |
           gh release view "$TAG" >/dev/null 2>&1 || \

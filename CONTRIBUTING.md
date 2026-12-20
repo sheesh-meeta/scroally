@@ -62,7 +62,7 @@ Allies must be original work. Don't submit characters from films, games, cartoon
 
 ## Releasing
 
-One-time setup: create an npm access token (npmjs.com → Access Tokens → Generate, type "Automation") and add it to the repository as the secret `NPM_TOKEN` (Settings → Secrets and variables → Actions).
+Releases use npm trusted publishing, so there is no token to manage: on npmjs.com, the package's settings list this repository's `release.yml` workflow as its trusted publisher.
 
 For each release:
 
