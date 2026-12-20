@@ -29,6 +29,15 @@ jobs:
       - name: Read the version
         id: version
         run: echo "tag=v$(node -p "require('./package.json').version")" >> "$GITHUB_OUTPUT"
+      - name: Stop if this version is already on npm
+        run: |
+          VERSION="${TAG#v}"
+          if npm view "scroally@$VERSION" version >/dev/null 2>&1; then
+            echo "::error::scroally $VERSION is already on npm. Raise the version in package.json (and CHANGELOG.md) first."
+            exit 1
+          fi
+        env:
+          TAG: ${{ steps.version.outputs.tag }}
       - name: Check that a pushed tag matches package.json
         if: github.ref_type == 'tag'
         run: test "${{ steps.version.outputs.tag }}" = "$GITHUB_REF_NAME"
