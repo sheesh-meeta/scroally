@@ -88,7 +88,7 @@ pre .k{color:var(--muted)}
 
 /* Header */
 /* Header and tab row stick together, so both stay in reach after jumping to a section. */
-.topbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;margin-bottom:-44px}
+.topbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;margin-bottom:-60px}
 header{position:relative;display:flex;align-items:center;gap:24px;height:64px;
   background:rgba(11,11,11,.85);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:41}
@@ -101,17 +101,26 @@ header nav a:hover{color:var(--ink);background:var(--raised)}
 
 /* Slips: a ribbon of the five section colors under the header, with each section's tab hanging from its own stretch,
    like bookmarks from a diary's thread. The hanging strip is see-through; only the ribbon and tabs take clicks. */
-.slips{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));height:44px;pointer-events:none;
+.slips{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));height:60px;pointer-events:none;
   background:linear-gradient(90deg,var(--c1) 0 20%,var(--c2) 20% 40%,var(--c3) 40% 60%,var(--c4) 60% 80%,var(--c5) 80%) top/100% 3px no-repeat}
 /* A friendly hand-drawn face, upright so it stays easy to read. */
-.slips a{pointer-events:auto;justify-self:center;align-self:start;margin-top:3px;padding:7px 16px 9px;border-radius:0 0 10px 10px;
+/* Each tab is a little tag on a twisted twine cord; --drop is the cord's length. */
+.slips a{--drop:12px;position:relative;pointer-events:auto;justify-self:center;align-self:start;margin-top:calc(3px + var(--drop));padding:11px 14px 8px;border-radius:8px;
   font:500 15px/1 "Shantell Sans","Comic Neue",system-ui,sans-serif;letter-spacing:.01em;text-decoration:none;white-space:nowrap;
-  color:#141414;background:color-mix(in srgb,var(--tone) 72%,#111);box-shadow:0 4px 12px rgba(0,0,0,.35);transition:padding .2s,background-color .15s}
-.slips a:hover{background:color-mix(in srgb,var(--tone) 88%,#111);padding-bottom:12px}
-/* The current section's tab hangs lower and brighter. */
-.slips a[aria-current=true]{background:var(--tone);font-weight:600;padding-bottom:15px}
-@media(max-width:520px){.slips a{padding:7px 10px 9px;font-size:14px}}
-@media(max-width:359px){.slips a{padding:6px 7px 8px;font-size:13px}}
+  color:#141414;background:color-mix(in srgb,var(--tone) 72%,#111);box-shadow:0 4px 12px rgba(0,0,0,.35);
+  transform-origin:50% calc(-1 * var(--drop));transition:margin-top .25s,background-color .15s}
+/* The cord: two strands twisting round each other. */
+.slips a::before{content:"";position:absolute;left:50%;bottom:calc(100% - 4px);width:3px;height:calc(var(--drop) + 4px);margin-left:-1.5px;border-radius:2px;
+  background:repeating-linear-gradient(-55deg,#7a6650 0 2px,#d9c6a5 2px 3.5px);transition:height .25s}
+/* The eyelet the cord is tied through. */
+.slips a::after{content:"";position:absolute;left:50%;top:3px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:#141414;opacity:.55}
+.slips a:hover{background:color-mix(in srgb,var(--tone) 88%,#111);animation:sway 1.2s ease-in-out}
+/* The current section's tab hangs on a longer cord, and brighter. */
+.slips a[aria-current=true]{--drop:22px;background:var(--tone);font-weight:600}
+@keyframes sway{0%,100%{rotate:0deg}25%{rotate:4deg}60%{rotate:-3deg}85%{rotate:1deg}}
+@media(prefers-reduced-motion:reduce){.slips a:hover{animation:none}}
+@media(max-width:520px){.slips a{padding:11px 9px 8px;font-size:14px}}
+@media(max-width:359px){.slips a{padding:10px 7px 7px;font-size:13px}}
 
 /* Hero */
 .hero{border-top:0}
