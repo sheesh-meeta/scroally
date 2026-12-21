@@ -40,9 +40,12 @@ code,pre,textarea{font-family:var(--mono);font-size:var(--t-xs)}
 /* Layout: full-width bands split by a fine line, alternating two blacks */
 .band,header,footer{padding-left:max(var(--gutter),env(safe-area-inset-left,0px));padding-right:max(var(--gutter),env(safe-area-inset-right,0px))}
 .band{padding-block:clamp(64px,8vw,112px);border-top:1px solid var(--line)}
-/* Paper: the slips are off-white paper tabs, and the sections take a faint warm tint of the same paper. */
-:root{--paper:#cfc9bd;--paper-hover:#e1dbcf;--paper-bright:#f3eee4}
-.band{--tone:var(--paper-bright)}
+/* Earth tones, one per section, like a paper diary's tabs: the full color on its slip and number, a faint tint on the section. */
+#intro,.slips [href="#intro"]{--tone:#c86b4c}
+#try,.slips [href="#try"]{--tone:#c9a253}
+#allies,.slips [href="#allies"]{--tone:#bdae8e}
+#tricks,[data-slip=tricks],.slips [href="#tricks"]{--tone:#7f93ab}
+#studio,.slips [href="#studio"]{--tone:#a8869c}
 .band{--base:#0b0b0b;background:color-mix(in srgb,var(--tone,#000) 7%,var(--base));
   --panel:color-mix(in srgb,var(--tone,#000) 7%,#161616);--raised:color-mix(in srgb,var(--tone,#000) 9%,#202020);
   --line:color-mix(in srgb,var(--tone,#000) 14%,#252525);--line-strong:color-mix(in srgb,var(--tone,#000) 18%,#333)}
@@ -97,9 +100,9 @@ header nav a:hover{color:var(--ink);background:var(--raised)}
 .slips{display:flex;gap:6px}
 /* Handwritten labels, like tabs written on in a diary. */
 .slips a{font:600 19px/1 Caveat,"Segoe Print","Bradley Hand",cursive;letter-spacing:.01em;text-decoration:none;transition:color .15s,background-color .15s,left .2s;
-  color:#141414;background:var(--paper);border:0}
-.slips a:hover{background:var(--paper-hover)}
-.slips a[aria-current=true]{background:var(--paper-bright);font-weight:700;box-shadow:0 6px 18px rgba(0,0,0,.45)}
+  color:#141414;background:color-mix(in srgb,var(--tone) 72%,#111);border:0}
+.slips a:hover{background:color-mix(in srgb,var(--tone) 88%,#111)}
+.slips a[aria-current=true]{background:var(--tone);font-weight:700;box-shadow:0 6px 18px rgba(0,0,0,.45)}
 @media(min-width:1120px){
   /* Room for the tabs on the left edge. */
   .band,header,footer{padding-left:max(var(--gutter),88px)}
