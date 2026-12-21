@@ -41,11 +41,12 @@ code,pre,textarea{font-family:var(--mono);font-size:var(--t-xs)}
 .band,header,footer{padding-left:max(var(--gutter),env(safe-area-inset-left,0px));padding-right:max(var(--gutter),env(safe-area-inset-right,0px))}
 .band{padding-block:clamp(64px,8vw,112px);border-top:1px solid var(--line)}
 /* Earth tones, one per section, like a paper diary's tabs: the full color on its slip and number, a faint tint on the section. */
-#intro,.slips [href="#intro"]{--tone:#c86b4c}
-#try,.slips [href="#try"]{--tone:#c9a253}
-#allies,.slips [href="#allies"]{--tone:#bdae8e}
-#tricks,[data-slip=tricks],.slips [href="#tricks"]{--tone:#7f93ab}
-#studio,.slips [href="#studio"]{--tone:#a8869c}
+#intro,.slips [href="#intro"]{--tone:var(--c1)}
+#try,.slips [href="#try"]{--tone:var(--c2)}
+#allies,.slips [href="#allies"]{--tone:var(--c3)}
+#tricks,[data-slip=tricks],.slips [href="#tricks"]{--tone:var(--c4)}
+#studio,.slips [href="#studio"]{--tone:var(--c5)}
+:root{--c1:#c86b4c;--c2:#c9a253;--c3:#bdae8e;--c4:#7f93ab;--c5:#a8869c}
 .band{--base:#0b0b0b;background:color-mix(in srgb,var(--tone,#000) 7%,var(--base));
   --panel:color-mix(in srgb,var(--tone,#000) 7%,#161616);--raised:color-mix(in srgb,var(--tone,#000) 9%,#202020);
   --line:color-mix(in srgb,var(--tone,#000) 14%,#252525);--line-strong:color-mix(in srgb,var(--tone,#000) 18%,#333)}
@@ -88,10 +89,14 @@ pre .k{color:var(--muted)}
 /* Header */
 /* Header and tab row stick together, so both stay in reach after jumping to a section. */
 .topbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:40}
-header{display:flex;align-items:center;gap:24px;height:64px;
-  background:rgba(11,11,11,.85);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+header{position:relative;display:flex;align-items:center;gap:24px;height:64px;
+  background:rgba(11,11,11,.85);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+/* A ribbon of the five tab colors along the bar's edge, like a diary's bookmarks. */
+header::after{content:"";position:absolute;inset:auto 0 0;height:3px;
+  background:linear-gradient(90deg,var(--c1) 0 20%,var(--c2) 20% 40%,var(--c3) 40% 60%,var(--c4) 60% 80%,var(--c5) 80%)}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:41}
-.brand{font-weight:600;font-size:var(--t-lg);letter-spacing:-.02em;margin-right:auto;text-decoration:none}
+.brand{display:inline-flex;align-items:center;gap:10px;font:600 20px/1 "Shantell Sans",system-ui,sans-serif;margin-right:auto;text-decoration:none}
+.brand svg{flex:none}
 header nav{display:flex;gap:4px}
 header nav a{color:var(--muted);text-decoration:none;font-size:var(--t-sm);font-weight:500;padding:8px 10px;border-radius:var(--radius-sm);white-space:nowrap;transition:color .15s,background-color .15s}
 header nav a:hover{color:var(--ink);background:var(--raised)}
@@ -183,7 +188,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 <body>
 <div class="topbar" id="top">
 <header>
-  <a class="brand" href="#">Scroally</a>
+  <a class="brand" href="#"><svg width="14" height="28" viewBox="0 0 14 28" aria-hidden="true"><rect x="5" y="1" width="4" height="26" rx="2" fill="#333"/><rect x="1" y="7" width="12" height="11" rx="4" fill="var(--c1)"/><circle cx="7" cy="12.5" r="2" fill="#0b0b0b"/></svg>Scroally</a>
   <nav aria-label="Links">
     <a href="https://github.com/sheesh-meeta/scroally#readme">Docs</a><a href="https://www.npmjs.com/package/scroally">npm</a><a href="https://github.com/sheesh-meeta/scroally">GitHub</a>
   </nav>
