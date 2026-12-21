@@ -496,6 +496,7 @@ export class ScroallyElement extends Base {
     this.thumb.style.height = this.y ? `${this.thumbLen}px` : "";
     this.thumb.style.transform = this.shift(thumbStart);
     this.placeRider(this.leader, p * Math.max(0, this.trackLen - charLen));
+    this.bar.style.setProperty("--close-at", `${(this.leader.pos + charLen / 2 - 11).toFixed(1)}px`);
 
     this.edge = !max || !this.y ? null : p <= 0.001 ? "top" : p >= 0.999 ? "bottom" : null;
     const near = !max || !this.y ? "" : p > 1 - NEAR_EDGE ? "bottom" : p < NEAR_EDGE ? "top" : "";

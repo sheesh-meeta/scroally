@@ -4,262 +4,323 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Scroally demo</title>
-<meta name="claude:search" content="Interactive demo and playground for Scroally, a web component that turns a page's scrollbar into an animated character. Pick an ally, try options and copy the code, browse all nine characters in live scroll boxes, and test your own SVG art. Sky-blue illustrated landing page with a configurator, gallery and studio.">
+<meta name="claude:search" content="Demo and playground for Scroally, a web component that turns a page's scrollbar into an animated character. Pick an ally and options and copy the code, browse all nine characters in live scroll boxes, and try your own SVG art in the ally studio. Dark, minimal product page.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Scroally replaces your page's scrollbar with an animated ally that climbs, dives, rests and naps as you scroll.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 100'%3E%3Cpath d='M32 10 C46 22 48 44 46 70 L18 70 C16 44 18 22 32 10Z' fill='%23ff5d73'/%3E%3Ccircle cx='32' cy='42' r='8' fill='%23bfe3ff'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 100'%3E%3Cpath d='M32 10 C46 22 48 44 46 70 L18 70 C16 44 18 22 32 10Z' fill='%23ff6a3d'/%3E%3Ccircle cx='32' cy='42' r='8' fill='%230b0b0b'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Shantell+Sans:wght@500;600&display=swap">
 <style>
+/* One dark look: black page, slightly raised surfaces, one accent for primary actions only. */
 :root{color-scheme:dark;
-  --ground:#121212;--soft:#171717;--card:#1d1d1d;--ink:#f2f2f2;--muted:#a3a3a3;--line:#2c2c2c;
-  --night:#0a0a0a;--night-ink:#f2f2f2;--night-muted:#a3a3a3;--accent:#ff6a3d;--accent-ink:#0a0a0a;
-  --sea:#0f1b1d;--code:#0d0d0d;--focus:#ff6a3d}
-/* The page is always dark, so give the allies' bar its dark-theme colours too. */
+  --bg:#0a0a0a;--band:#151515;--panel:#141414;--raised:#1f1f1f;--line:#262626;--line-strong:#333;--hover:#4a4a4a;
+  --ink:#f5f5f5;--muted:#a1a1a1;--faint:#6b6b6b;--accent:#ff6a3d;--on-accent:#0b0b0b;--ok:#3ecf8e;
+  --sans:Geist,system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  /* Type scale: every size on the page comes from here. */
+  --t-xs:13px;--t-sm:14px;--t-md:16px;--t-lg:18px;--t-h3:18px;--t-h2:clamp(28px,3.2vw,36px);--t-h1:clamp(40px,5.6vw,64px);
+  --gutter:max(5vw,16px);--radius:12px;--radius-sm:8px}
+/* The page is always dark, so the allies' bar uses its dark colors too. */
 scro-ally{--scroally-rail:rgba(255,255,255,.14);--scroally-thumb:rgba(255,255,255,.32);--scroally-lines:#8a8a8a;--scroally-zzz:#c4c4ff;
-  --scroally-vapor:#7d7d7d;--scroally-ui-bg:#1d1d1d;--scroally-ui-fg:#f2f2f2;--scroally-ui-line:#3a3a3a;--scroally-ui-focus:#ff6a3d;
-  --spider-legs:#cfcfcf}
-:root[data-theme]{color-scheme:dark}
+  --scroally-vapor:#7d7d7d;--scroally-ui-bg:#1f1f1f;--scroally-ui-fg:#f5f5f5;--scroally-ui-line:#333;--scroally-ui-focus:#ff6a3d;--spider-legs:#cfcfcf}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px}
-body{margin:0;background:var(--ground);color:var(--ink);font:16px/1.6 "Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Schibsted Grotesk",system-ui,sans-serif;font-weight:700;letter-spacing:-.01em;line-height:1.08;margin:0;text-wrap:balance}
-h1{font-size:clamp(36px,5.4vw,56px)}h2{font-size:clamp(28px,3.6vw,40px);margin-bottom:10px}h3{font-size:20px}
-p{margin:0 0 12px}a{color:var(--ink);text-decoration-color:var(--accent);text-underline-offset:3px}
-.band{padding-block:clamp(40px,6vw,80px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-.wrap{max-width:1180px;margin:0 auto}
-.lead{font-size:18px;color:var(--muted);max-width:60ch;margin-bottom:0}
-/* Each section is a rounded sheet laid over the one above, so the divisions read at a glance. */
-.sheet{position:relative;margin-top:-28px;border-radius:28px 28px 0 0;box-shadow:0 -1px 0 #262626;background:var(--ground)}
-.alt{background:var(--soft)}.meadow{background:var(--ground)}
-.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-top:28px;align-items:stretch}
-@media(max-width:860px){.grid2{grid-template-columns:minmax(0,1fr)}}
-.panel h3{margin-bottom:6px}.panel>.note:first-of-type{margin-bottom:12px}
-button,select,input,textarea{font:inherit;color:inherit}
-button{min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:700}
-button.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
-button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#0a0a0a}
-button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
-select{min-height:44px;padding:0 10px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-size:16px}
-code,pre,textarea{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
-pre{overflow-x:auto;white-space:pre-wrap;overflow-wrap:anywhere;margin:0;background:var(--code);border-radius:14px;padding:16px;font-size:14px;line-height:1.55}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 var(--t-md)/1.6 var(--sans);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow-x:clip}
+button,select,input,textarea{font-family:inherit}
+h1,h2,h3{margin:0;font-weight:600;text-wrap:balance}
+h1{font-size:var(--t-h1);line-height:1.04;letter-spacing:-.035em}
+h2{font-size:var(--t-h2);line-height:1.15;letter-spacing:-.025em}
+h3{font-size:var(--t-h3);line-height:1.3;letter-spacing:-.01em}
+p{margin:0;text-wrap:pretty}
+a{color:var(--ink);text-decoration-color:var(--line-strong);text-underline-offset:3px}a:hover{text-decoration-color:var(--accent)}
+code,pre,textarea{font-family:var(--mono);font-size:var(--t-xs)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.small{font-size:var(--t-sm);line-height:1.5;color:var(--muted)}
+
+/* Layout: full-width bands split by a fine line, alternating two blacks */
+.band,header,footer{padding-left:max(var(--gutter),env(safe-area-inset-left,0px));padding-right:max(var(--gutter),env(safe-area-inset-right,0px))}
+.band{padding-block:clamp(64px,8vw,112px);border-top:1px solid var(--line)}
+/* Earth tones, one per section, like a paper diary's tabs: the full color on its slip and number, a faint tint on the section. */
+#intro,:is(.slips,.side) [href="#intro"]{--tone:var(--c1)}
+#try,:is(.slips,.side) [href="#try"]{--tone:var(--c2)}
+#allies,:is(.slips,.side) [href="#allies"]{--tone:var(--c3)}
+#tricks,[data-slip=tricks],:is(.slips,.side) [href="#tricks"]{--tone:var(--c4)}
+#studio,:is(.slips,.side) [href="#studio"]{--tone:var(--c5)}
+:root{--c1:#c86b4c;--c2:#c9a253;--c3:#bdae8e;--c4:#7f93ab;--c5:#a8869c}
+.band{--base:#0b0b0b;background:color-mix(in srgb,var(--tone,#000) 7%,var(--base));
+  --panel:color-mix(in srgb,var(--tone,#000) 7%,#161616);--raised:color-mix(in srgb,var(--tone,#000) 9%,#202020);
+  --line:color-mix(in srgb,var(--tone,#000) 14%,#252525);--line-strong:color-mix(in srgb,var(--tone,#000) 18%,#333)}
+.band.alt{--base:#121212}
+.eyebrow{display:block;margin-bottom:12px;font:500 var(--t-xs)/1 var(--mono);color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
+.band h1,.band h2{color:color-mix(in srgb,var(--tone,#fff) 22%,#fff)}
+.eyebrow b{color:var(--tone,var(--accent));font-weight:500;margin-right:8px}
+.wrap{max-width:1160px;margin:0 auto}
+.head{max-width:620px;margin-bottom:40px}
+.head p{margin-top:12px;font-size:var(--t-lg);line-height:1.55;color:var(--muted)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+@media(max-width:880px){.two{grid-template-columns:minmax(0,1fr)}}
+
+/* Components: one card, one button, one chip, one field label */
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:24px;display:flex;flex-direction:column;gap:20px}
+.card>h3+p{margin-top:-14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:40px;padding:0 16px;border-radius:var(--radius-sm);
+  border:1px solid var(--line-strong);background:var(--raised);color:var(--ink);font:500 var(--t-sm)/1 var(--sans);cursor:pointer;text-decoration:none;white-space:nowrap;transition:border-color .15s,background-color .15s}
+.btn:hover{border-color:var(--hover)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.btn.primary:hover{background:#ff7d55;border-color:#ff7d55}
+.btn.ghost{background:transparent}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{height:36px;padding:0 14px;border-radius:var(--radius-sm);border:1px solid var(--line-strong);background:transparent;color:var(--ink);font:500 var(--t-sm)/1 var(--sans);cursor:pointer;transition:border-color .15s,background-color .15s}
+.chip:hover{border-color:var(--hover)}
+.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.field{display:flex;flex-direction:column;gap:8px}
+.label{font-size:var(--t-xs);font-weight:500;line-height:1.2;color:var(--muted)}
+.fields{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+/* One select look on every browser, with our own arrow. */
+select{appearance:none;-webkit-appearance:none;height:40px;padding:0 36px 0 12px;border-radius:var(--radius-sm);border:1px solid var(--line-strong);color:var(--ink);font:400 var(--t-sm)/1 var(--sans);cursor:pointer;
+  background:var(--raised) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M3 4.5 6 7.5 9 4.5' fill='none' stroke='%23a1a1a1' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 12px center}
+select:hover{border-color:var(--hover)}
+pre{margin:0;padding:16px;border-radius:var(--radius-sm);background:var(--bg);border:1px solid var(--line);line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere}
+pre .k{color:var(--muted)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.row.end{align-items:flex-end}
+.grow{flex:1}.push{margin-left:auto}
 
 /* Header */
-header{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;display:flex;align-items:center;gap:16px;flex-wrap:wrap;
-  background:var(--night);color:var(--night-ink);border-bottom:1px solid rgba(255,255,255,.08);padding-block:10px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--night);z-index:41}
-header b{font:600 24px "Schibsted Grotesk",system-ui,sans-serif;margin-right:auto}
-header nav{display:flex;gap:4px;overflow-x:auto}
-header nav a{color:var(--night-ink);text-decoration:none;font-weight:700;padding:8px 10px;border-radius:10px;white-space:nowrap}
-header nav a:hover{background:rgba(255,255,255,.1)}
-@media(max-width:640px){header{position:static}}
+/* Header and tab row stick together, so both stay in reach after jumping to a section. */
+.topbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;margin-bottom:-60px}
+header{position:relative;display:flex;align-items:center;gap:24px;height:64px;
+  background:rgba(11,11,11,.85);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:41}
+.brand{display:inline-flex;align-items:center;gap:10px;font:600 20px/1 "Shantell Sans",system-ui,sans-serif;margin-right:auto;text-decoration:none}
+.brand svg{flex:none}
+header nav{display:flex;gap:4px}
+header nav a{color:var(--muted);text-decoration:none;font-size:var(--t-sm);font-weight:500;padding:8px 10px;border-radius:var(--radius-sm);white-space:nowrap;transition:color .15s,background-color .15s}
+header nav a:hover{color:var(--ink);background:var(--raised)}
+@media(max-width:359px){header nav a{padding:8px 6px}}
 
-/* Hero: the sky, with a live ally in a browser frame */
-.hero{background:var(--night);padding-bottom:calc(clamp(40px,6vw,80px) + 32px);color:var(--night-ink);position:relative;overflow:hidden}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(24px,4vw,56px);align-items:center}
-.hero h1{color:#fff}
-.hero .lead{color:var(--night-muted);margin-top:16px}
-.install{display:flex;gap:8px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 6px 6px 14px;max-width:420px;margin:24px 0 16px}
-.install code{flex:1;font-size:15px;color:var(--ink)}
-.cta{display:flex;gap:10px;flex-wrap:wrap}
-.cta a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:10px;font-weight:700;text-decoration:none;background:var(--accent);color:var(--accent-ink)}
-.cta a.alt{background:transparent;color:var(--ink);border:1px solid #3a3a3a}
-.frame{color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 24px 60px rgba(0,0,0,.6);overflow:hidden;position:relative;z-index:1}
-.frame .bar{display:flex;gap:6px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line);font-size:13px;color:var(--muted)}
-.frame .bar i{width:10px;height:10px;border-radius:50%;background:var(--line)}
-.frame .bar span{margin-left:8px}
-#stage{height:clamp(300px,44vh,420px);overflow:auto;padding:20px 84px 20px 22px}
-#stage p{color:var(--muted)}#stage h3{margin:18px 0 8px}
-.hint{font-size:14px;color:var(--night-muted);margin-top:12px}
-@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
-.hero .wrap{position:relative;z-index:1}
+/* Slips: a ribbon of the five section colors under the header, with each section's tab hanging from its own stretch,
+   like bookmarks from a diary's thread. The hanging strip is see-through; only the ribbon and tabs take clicks. */
+.slips{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));height:60px;pointer-events:none;
+  background:linear-gradient(90deg,var(--c1) 0 20%,var(--c2) 20% 40%,var(--c3) 40% 60%,var(--c4) 60% 80%,var(--c5) 80%) top/100% 3px no-repeat}
+/* A friendly hand-drawn face, upright so it stays easy to read. */
+/* Each tab is a little tag on a twisted twine cord; --drop is the cord's length. */
+.slips a{--drop:12px;position:relative;pointer-events:auto;justify-self:center;align-self:start;margin-top:calc(3px + var(--drop));padding:11px 14px 8px;border-radius:8px;
+  font:500 15px/1 "Shantell Sans","Comic Neue",system-ui,sans-serif;letter-spacing:.01em;text-decoration:none;white-space:nowrap;
+  color:#141414;background:color-mix(in srgb,var(--tone) 72%,#111);box-shadow:0 4px 12px rgba(0,0,0,.35);
+  transform-origin:50% calc(-1 * var(--drop));transition:margin-top .25s,background-color .15s}
+/* The cord: two strands twisting round each other. */
+.slips a::before{content:"";position:absolute;left:50%;bottom:calc(100% - 4px);width:3px;height:calc(var(--drop) + 4px);margin-left:-1.5px;border-radius:2px;
+  background:repeating-linear-gradient(-55deg,#7a6650 0 2px,#d9c6a5 2px 3.5px);transition:height .25s}
+/* The eyelet the cord is tied through. */
+.slips a::after{content:"";position:absolute;left:50%;top:3px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:#141414;opacity:.55}
+.slips a:hover{background:color-mix(in srgb,var(--tone) 88%,#111);animation:sway 1.2s ease-in-out}
+/* The current section's tab hangs on a longer cord, and brighter. */
+.slips a[aria-current=true]{--drop:22px;background:var(--tone);font-weight:600}
+@keyframes sway{0%,100%{rotate:0deg}25%{rotate:4deg}60%{rotate:-3deg}85%{rotate:1deg}}
+@media(prefers-reduced-motion:reduce){.slips a:hover{animation:none}}
+/* Side tabs: wide screens use tabs sticking out of the left edge instead of the hanging ones; the ribbon stays. */
+.side{display:none}
+@media(min-width:1120px){
+  .band,header,footer{padding-left:max(var(--gutter),88px)}
+  .slips{height:3px}.slips a{display:none}.topbar{margin-bottom:-3px}
+  .side{display:flex;position:fixed;left:0;top:calc(79px + env(safe-area-inset-top,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:30;flex-direction:column;gap:6px}
+  /* Rotated half a turn so the words read bottom to top; that flips which side is which. */
+  .side a{flex:1;display:flex;align-items:center;justify-content:center;position:relative;left:-14px;writing-mode:vertical-rl;transform:rotate(180deg);
+    padding:0 16px 0 18px;border-radius:12px 0 0 12px;font:500 17px/1 "Shantell Sans","Comic Neue",system-ui,sans-serif;text-decoration:none;
+    color:#141414;background:color-mix(in srgb,var(--tone) 72%,#111);transition:left .2s,background-color .15s}
+  .side a:hover{left:-6px;background:color-mix(in srgb,var(--tone) 88%,#111)}
+  .side a[aria-current=true]{left:0;background:var(--tone);font-weight:600;box-shadow:0 6px 18px rgba(0,0,0,.45)}
+}
+@media(max-width:520px){.slips a{padding:11px 9px 8px;font-size:14px}}
+@media(max-width:359px){.slips a{padding:10px 7px 7px;font-size:13px}}
 
-/* Configurator */
+/* Hero */
+.hero{border-top:0}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:center}
+@media(max-width:880px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+.lead{margin-top:24px;font-size:var(--t-lg);line-height:1.55;color:var(--muted);max-width:48ch}
+.install{display:flex;align-items:center;gap:8px;margin-top:32px;max-width:400px;padding:6px 6px 6px 16px;border:1px solid var(--line-strong);border-radius:10px;background:var(--panel)}
+.install code{flex:1;font-size:var(--t-sm)}
+.install code::before{content:"$ ";color:var(--faint)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
+.frame{border:1px solid var(--line-strong);border-radius:var(--radius);background:var(--panel);overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.frame .bar{display:flex;align-items:center;gap:6px;height:40px;padding:0 14px;border-bottom:1px solid var(--line);font:400 var(--t-xs) var(--mono);color:var(--muted)}
+.frame .bar i{width:10px;height:10px;border-radius:50%;background:var(--line-strong)}
+.frame .bar span{margin-left:10px}
+#stage{height:clamp(300px,44vh,400px);overflow:auto;padding:24px 88px 24px 24px;display:flex;flex-direction:column;gap:12px}
+#stage p{color:var(--muted)}#stage h3:not(:first-child){margin-top:12px}
 
-.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
-.field{margin-bottom:18px}.field>span{display:block;font-weight:700;margin-bottom:8px}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.toggles{display:flex;flex-wrap:wrap;gap:8px 18px}
-.toggles label{display:inline-flex;gap:8px;align-items:center;min-height:44px;cursor:pointer}
-.toggles input{width:20px;height:20px;accent-color:var(--accent)}
-.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.tabs{display:flex;gap:6px;margin-bottom:10px}
-.copy{margin-left:auto}
-.note{font-size:14px;color:var(--muted)}
-
-/* Gallery wall */
-.wall{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:28px}
-@media(max-width:900px){.wall{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){.wall{grid-template-columns:minmax(0,1fr)}}
-.ally-card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
-.ally-card .box{height:190px;overflow:auto;padding:14px 64px 14px 16px;background:var(--code);font-size:14px;color:var(--muted)}
-.ally-card .box p{margin:0 0 8px}
-.ally-card div.text{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
-.ally-card small{align-self:flex-start;color:var(--muted);background:#262626;font-weight:700;padding:2px 8px;border-radius:999px}
-.ally-card button{margin-top:auto;align-self:flex-start}
+/* Allies: every card the same surface; the scroll area is split off by a line, not a darker panel */
+.wall{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+@media(max-width:960px){.wall{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.wall{grid-template-columns:minmax(0,1fr)}}
+.ally{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column}
+.ally .box{height:180px;overflow:auto;padding:16px 64px 16px 20px;border-bottom:1px solid var(--line);font-size:var(--t-sm);color:var(--faint);display:flex;flex-direction:column;gap:8px}
+.ally .body{padding:20px;display:flex;flex-direction:column;flex:1}
+.ally .label{margin-top:4px}
+.ally .body p{margin:12px 0 20px}
+.ally .body .btn{margin-top:auto;align-self:flex-start}
 
 /* Tricks */
-
-.chat{height:240px;overflow:auto;border:1px solid var(--line);border-radius:16px;background:var(--card);padding:14px 60px 14px 16px}
-.chat p{background:var(--code);border-radius:12px;padding:8px 12px;margin:0 0 8px;width:fit-content;max-width:90%}
-.chat p:nth-child(even){margin-left:auto;background:#2a2a2a}
-.strip{overflow-x:auto;border:1px solid var(--line);border-radius:16px;background:var(--card);padding:16px 16px 70px;height:240px}
+.chat,.strip{height:220px;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--bg)}
+.chat{overflow:auto;padding:16px 60px 16px 16px;display:flex;flex-direction:column;gap:8px}
+.chat p{max-width:85%;width:fit-content;padding:8px 12px;border-radius:10px;background:var(--raised);font-size:var(--t-sm);line-height:1.5}
+.chat p:nth-child(even){margin-left:auto;background:#2b2b2b}
+.strip{overflow-x:auto;padding:12px 12px 56px;display:flex}
 .strip>div{display:flex;gap:12px;width:max-content}
-.strip span{flex:none;width:150px;height:96px;border-radius:12px;background:var(--code);display:grid;place-items:center;color:var(--muted);font-weight:700}
-.ocean{background:var(--sea);border-top:1px solid #1f2d30;color:#eef6ff;min-height:55vh}
-.ocean code{color:#fff}
-.ocean .lead{color:inherit}
+.strip span{flex:none;width:132px;border-radius:var(--radius-sm);background:var(--raised);display:grid;place-items:center;color:var(--muted);font:500 var(--t-sm) var(--mono)}
+.ocean{min-height:60vh;display:flex;align-items:center}
+.ocean .wrap{width:100%;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:48px;align-items:center}.ocean .head{margin:0}
+.live{display:flex;flex-direction:column;gap:6px;padding:24px;border:1px solid var(--line);border-radius:var(--radius);background:var(--panel)}
+.live strong{font-size:var(--t-h2);font-weight:600;letter-spacing:-.025em;line-height:1.15}
+@media(max-width:880px){.ocean .wrap{grid-template-columns:minmax(0,1fr);gap:24px}}
 
 /* Studio */
+.drop{display:flex;flex-direction:column;align-items:center;gap:4px;padding:28px;border:1px dashed var(--line-strong);border-radius:var(--radius-sm);text-align:center;cursor:pointer;font-size:var(--t-sm);font-weight:500;transition:border-color .15s}
+.drop:hover,.drop.over{border-color:var(--hover)}
+details summary{cursor:pointer;font-size:var(--t-sm);color:var(--muted)}
+details summary:hover{color:var(--ink)}
+textarea{width:100%;min-height:160px;margin-top:12px;padding:12px;border:1px solid var(--line-strong);border-radius:var(--radius-sm);background:var(--bg);color:var(--ink);line-height:1.6}
+.checks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.checks li{display:flex;align-items:center;gap:10px;font-size:var(--t-sm)}
+.checks .dot{width:8px;height:8px;border-radius:50%;flex:none;background:var(--line-strong)}
+.checks .dot.ok{background:var(--ok)}.checks .dot.no{background:var(--accent)}
+.checks li>span:last-child{margin-left:auto;color:var(--muted)}
+.msgs{display:flex;flex-direction:column;gap:6px;font-size:var(--t-sm)}
+.msgs:empty{display:none}
+.msgs .bad{color:var(--accent)}
 
-.drop{display:block;border:2px dashed var(--line);border-radius:16px;padding:22px;text-align:center;cursor:pointer;background:var(--card)}
-.drop.over{border-color:var(--accent);background:var(--code)}
-textarea{width:100%;min-height:160px;margin-top:10px;border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--card);font-size:13px}
-details summary{cursor:pointer;font-weight:700;margin-top:14px;min-height:32px}
-.checks{list-style:none;padding:0;margin:8px 0 16px;display:grid;gap:6px}
-.checks li{display:flex;gap:8px;align-items:center}
-.checks b{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:13px;color:#fff;flex:none}
-.ok{background:#2fbf5b}.no{color:#0a0a0a!important}.no{background:var(--accent)}.opt{background:var(--line);color:var(--muted)!important}
-.msgs p{font-size:14px}.msgs .bad{color:var(--accent);font-weight:700}
-
-footer,footer.sheet{background:var(--night);color:var(--night-ink)}
-footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center}
-footer a{color:var(--night-ink);font-weight:700}
-footer b{font:600 22px "Schibsted Grotesk",system-ui,sans-serif;margin-right:auto}
-
-.status{position:fixed;left:max(16px,env(safe-area-inset-left,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:15;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:14px;box-shadow:0 8px 24px rgba(14,27,58,.18);max-width:calc(100vw - 110px)}
-.status b{font-weight:700}
-@media(max-width:640px){.status{font-size:13px;padding:6px 12px}.status .note{display:none}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* Footer: a sign-off only; the links live in the header */
+footer{border-top:1px solid var(--line);padding-block:32px;color:var(--muted);font-size:var(--t-sm)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<header id="top">
-  <b>Scroally</b>
-  <nav aria-label="Sections">
-    <a href="#try">Try it</a><a href="#allies">Allies</a><a href="#tricks">Tricks</a><a href="#studio">Studio</a>
-    <a href="https://github.com/sheesh-meeta/scroally#readme">Docs</a><a href="https://github.com/sheesh-meeta/scroally">GitHub</a>
+<div class="topbar" id="top">
+<header>
+  <a class="brand" href="#"><svg width="14" height="28" viewBox="0 0 14 28" aria-hidden="true"><rect x="5" y="1" width="4" height="26" rx="2" fill="#333"/><rect x="1" y="7" width="12" height="11" rx="4" fill="var(--c1)"/><circle cx="7" cy="12.5" r="2" fill="#0b0b0b"/></svg>Scroally</a>
+  <nav aria-label="Links">
+    <a href="https://github.com/sheesh-meeta/scroally#readme">Docs</a><a href="https://www.npmjs.com/package/scroally">npm</a><a href="https://github.com/sheesh-meeta/scroally">GitHub</a>
   </nav>
 </header>
+<nav class="slips" aria-label="Sections">
+  <a href="#intro">Intro</a><a href="#try">Try it</a><a href="#allies">Allies</a><a href="#tricks">Tricks</a><a href="#studio">Studio</a>
+</nav>
+</div>
+<nav class="side" aria-label="Sections, side">
+  <a href="#intro">Intro</a><a href="#try">Try it</a><a href="#allies">Allies</a><a href="#tricks">Tricks</a><a href="#studio">Studio</a>
+</nav>
 
-<section class="band hero">
+<section class="band hero" id="intro">
   <div class="wrap">
     <div>
       <h1>A scrollbar with an ally in it.</h1>
-      <p class="lead">Scroally swaps your page’s scrollbar for a little character. It climbs when you scroll up, dives when you scroll fast, and rests in its own way when you stop.</p>
-      <div class="install"><code>npm install scroally</code><button type="button" data-copy="npm install scroally">Copy</button></div>
-      <div class="cta"><a href="#try">Try it</a><a class="alt" href="#studio">Make your own ally</a></div>
-      <p class="hint">Scroll inside the window, or this page: its scrollbar on the right is an ally too.</p>
+      <p class="lead">Scroally replaces your page’s scrollbar with a small character. It climbs when you scroll up, dives when you scroll fast, and rests in its own way when you stop.</p>
+      <div class="install"><code>npm install scroally</code><button type="button" class="btn" data-copy="npm install scroally">Copy</button></div>
+      <div class="cta"><a class="btn primary" href="#try">Try it</a><a class="btn ghost" href="#studio">Make your own ally</a></div>
     </div>
     <div class="frame">
       <div class="bar"><i></i><i></i><i></i><span>your-site.com</span></div>
       <div id="stage" tabindex="0" aria-label="Example page with a large ally as its scrollbar">
-        <h3>Welcome to your site</h3>
-        <p>This window is a page with Scroally on it. Scroll slowly, then fast, then stop and wait.</p>
+        <h3>Scroll this window</h3>
+        <p>It’s a page with Scroally on it. Scroll slowly, then fast, then stop and wait.</p>
         <p>Scrolling up, the ally climbs. Scrolling down, it descends its own way: a parachute, a hop, a dive.</p>
         <h3>When you stop</h3>
-        <p>It rests in steps: first it watches your cursor, then it busies itself, and after a while it sleeps or powers down.</p>
+        <p>It rests in steps: it watches your cursor, then busies itself, and after a while it sleeps or powers down.</p>
         <p>Objects don’t sleep. Rockets land, balls go still, balloons float.</p>
-        <h3>It’s still a scrollbar</h3>
-        <p>Drag it. Click above or below it. Use the keyboard. Everything native keeps working.</p>
-        <p>Keep scrolling to the end of this window.</p>
-        <p>Almost there…</p>
-        <p>The end.</p>
+        <h3>Still a scrollbar</h3>
+        <p>Drag it, click above or below it, or use the keyboard. Native scrolling keeps working.</p>
+        <p>The end of the window.</p>
       </div>
     </div>
   </div>
 </section>
 
-<section class="band sheet" id="try">
+<section class="band alt" id="try">
   <div class="wrap">
-    <h2>Try it, then copy the code</h2>
-    <p class="lead">Every change applies to this page’s own scrollbar and the window above.</p>
-    <div class="grid2">
-      <div class="panel">
-        <div class="field"><span>Ally</span><div class="chips" id="allies-pick" role="group" aria-label="Ally"></div></div>
-        <div class="field"><span>Layout</span><div class="chips" role="group" aria-label="Layout">
-          <button type="button" data-mode="expand" aria-pressed="true" title="Small until you scroll or point at the edge">Expand on hover</button><button type="button" data-mode="overlay" aria-pressed="false" title="Always full size">Overlay</button></div></div>
-        <div class="field row">
-          <label>Companion <select id="companion"><option value="">None</option></select></label>
-          <label>Mood <select id="mood"><option value="">Off</option><option value="auto">By the clock</option><option value="night">Night</option><option value="day">Day</option></select></label>
+    <div class="head"><span class="eyebrow"><b>01</b>Try it</span><h2>Try it, then copy the code</h2><p>Changes apply to this page’s scrollbar and the window above.</p></div>
+    <div class="two">
+      <div class="card">
+        <div class="field"><span class="label">Ally</span><div class="chips" id="allies-pick" role="group" aria-label="Ally"></div></div>
+        <div class="field"><span class="label">Layout</span><div class="chips" role="group" aria-label="Layout">
+          <button type="button" class="chip" data-mode="expand" aria-pressed="true" title="Small until you scroll or point at the edge">Expand on hover</button>
+          <button type="button" class="chip" data-mode="overlay" aria-pressed="false" title="Always full size">Overlay</button></div></div>
+        <div class="fields">
+          <label class="field"><span class="label">Companion</span><select id="companion"><option value="">None</option></select></label>
+          <label class="field"><span class="label">Mood</span><select id="mood"><option value="">Off</option><option value="auto">By the clock</option><option value="night">Night</option><option value="day">Day</option></select></label>
         </div>
-        <div class="field"><span>Extras</span><div class="toggles">
-          <label title="Visitors get a small button to turn the ally off"><input type="checkbox" id="opt-toggle" checked> Hide button</label>
-          <label title="Confetti when the reader reaches the end"><input type="checkbox" id="opt-celebrate" checked> Celebrate</label>
-          <label title="A thin line behind the ally"><input type="checkbox" id="opt-track"> Track</label>
-        </div></div>
+        <div class="field"><span class="label">Extras</span><div class="chips" role="group" aria-label="Extras">
+          <button type="button" class="chip" data-flag="toggle" aria-pressed="true" title="Visitors get a small button to turn the ally off">Hide button</button>
+          <button type="button" class="chip" data-flag="celebrate" aria-pressed="true" title="Confetti when the reader reaches the end">Celebrate</button>
+          <button type="button" class="chip" data-flag="track" aria-pressed="false" title="A thin line behind the ally">Track</button></div></div>
       </div>
-      <div class="panel">
-        <div class="tabs" role="tablist" aria-label="Code style">
-          <button type="button" role="tab" data-tab="html" aria-pressed="true">HTML</button><button type="button" role="tab" data-tab="react" aria-pressed="false">React</button>
-          <button type="button" class="copy" id="copy-code">Copy</button>
+      <div class="card">
+        <div class="row">
+          <div class="chips" role="group" aria-label="Code style">
+            <button type="button" class="chip" data-tab="html" aria-pressed="true">HTML</button>
+            <button type="button" class="chip" data-tab="react" aria-pressed="false">React</button>
+          </div>
+          <button type="button" class="btn push" id="copy-code">Copy</button>
         </div>
         <pre><code id="code"></code></pre>
-        <p class="note" style="margin-top:12px">Put it anywhere in your page. Colors, speeds and more: see the <a href="https://github.com/sheesh-meeta/scroally#readme">README</a>.</p>
-        <div class="field" style="margin:24px 0 0"><span>Play one animation</span>
-          <div class="row"><select id="play" aria-label="Animation"></select><button type="button" id="play-back">Back to normal</button></div>
-          <p class="note" style="margin-top:8px">Holds it on this page’s ally and in the window above.</p>
+        <div class="field"><span class="label">Play an animation</span>
+          <div class="row"><select id="play" class="grow" aria-label="Animation"></select><button type="button" class="btn" id="play-back">Back to normal</button></div>
+          <p class="small" aria-live="off">Now: <span id="now">…</span><span id="next"></span></p>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<section class="band sheet alt" id="allies">
+<section class="band" id="allies">
   <div class="wrap">
-    <h2>Meet the allies</h2>
-    <p class="lead">Each one behaves like the real thing. Scroll inside any card to see it move.</p>
+    <div class="head"><span class="eyebrow"><b>02</b>Allies</span><h2>Meet the allies</h2><p>Each one behaves like the real thing. Scroll inside a card to see it move.</p></div>
     <div class="wall" id="wall"></div>
   </div>
 </section>
 
-<section class="band sheet" id="tricks">
+<section class="band alt" id="tricks">
   <div class="wrap">
-    <h2>More tricks</h2>
-    <p class="lead">Scroll boxes and sideways scrolling get their own allies.</p>
-    <div class="grid2">
-      <div class="panel"><h3>A chat box with a fish</h3><p class="note"><code>&lt;scro-ally for="#chat" ally="fish"&gt;</code></p>
-        <div class="chat" id="chat">
-          <p>Does the scrollbar really have a fish in it?</p><p>Scroll this box and see.</p><p>It swims up and sinks down.</p><p>And when you stop?</p><p>It hovers and blows bubbles.</p><p>The page’s ally doesn’t move meanwhile.</p><p>Every box can have its own.</p><p>That’s the end of the chat.</p>
-        </div></div>
-      <div class="panel"><h3>A sideways strip with a plane</h3><p class="note"><code>&lt;scro-ally for="#strip" axis="x" ally="plane"&gt;</code></p>
+    <div class="head"><span class="eyebrow"><b>03</b>Tricks</span><h2>Scroll boxes and sideways scrolling</h2><p>Any scrolling element can have its own ally, in either direction.</p></div>
+    <div class="two">
+      <div class="card"><h3>A chat box with a fish</h3><p class="small"><code>&lt;scro-ally for="#chat" ally="fish"&gt;</code></p>
+        <div class="chat" id="chat"><p>Does the scrollbar really have a fish in it?</p><p>Scroll this box and see.</p><p>It swims up and sinks down.</p><p>And when you stop?</p><p>It hovers and blows bubbles.</p><p>The page’s ally stays put meanwhile.</p><p>Every box can have its own.</p><p>That’s the end of the chat.</p></div></div>
+      <div class="card"><h3>A sideways strip with a plane</h3><p class="small"><code>&lt;scro-ally for="#strip" axis="x" ally="plane"&gt;</code></p>
         <div class="strip" id="strip"><div><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span></div></div></div>
     </div>
   </div>
 </section>
 
-<section class="band sheet ocean" data-scroally-ally="fish">
+<section class="band ocean" data-scroally-ally="fish" data-slip="tricks">
   <div class="wrap">
-    <h2>A section with its own ally</h2>
-    <p class="lead">This section has <code>data-scroally-ally="fish"</code>. While it’s in the middle of the screen, the page’s ally becomes a fish. Keep scrolling and the usual one comes back.</p>
+    <div class="head"><h2>A section with its own ally</h2><p>This section has <code>data-scroally-ally="fish"</code>. While it’s in the middle of the screen, the page’s ally becomes a fish. Keep scrolling and the usual one comes back.</p></div>
+    <div class="live" aria-live="polite"><span class="label">This page’s ally right now</span><strong id="live-ally">Rocket</strong></div>
   </div>
 </section>
 
-<section class="band sheet meadow" id="studio">
+<section class="band alt" id="studio">
   <div class="wrap">
-    <h2>Ally studio</h2>
-    <p class="lead">Draw your ally in Figma, Illustrator or Inkscape, name the moving layers with the category’s part names, and drop the SVG here. No animation code needed.</p>
-    <div class="grid2">
-      <div class="panel">
-        <div class="row" style="margin-bottom:12px">
-          <label>Category <select id="cat"></select></label>
-          <button type="button" id="template">Load its template</button>
+    <div class="head"><span class="eyebrow"><b>04</b>Studio</span><h2>Ally studio</h2><p>Draw your ally in Figma, Illustrator or Inkscape, name the moving layers with the category’s part names, and drop the SVG here. No animation code needed. <a href="https://github.com/sheesh-meeta/scroally/blob/main/docs/create-an-ally.md">How to make an ally</a></p></div>
+    <div class="two">
+      <div class="card">
+        <div class="row end">
+          <label class="field grow"><span class="label">Category</span><select id="cat"></select></label>
+          <button type="button" class="btn" id="template">Load template</button>
         </div>
-        <label class="drop" id="drop" for="file">
-          <strong>Drop an SVG file here</strong><br><span class="note">or click to choose one</span>
-          <input type="file" id="file" accept=".svg,image/svg+xml" hidden>
-        </label>
+        <label class="drop" id="drop" for="file"><span>Drop an SVG file here</span><span class="small">or click to choose one</span>
+          <input type="file" id="file" accept=".svg,image/svg+xml" hidden></label>
         <details><summary>Or paste the SVG</summary><textarea id="svg" spellcheck="false" aria-label="SVG art"></textarea></details>
-        <div class="row" style="margin-top:14px">
-          <button type="button" class="primary" id="try-art">Try it on this page</button>
-          <button type="button" id="dl-json">Download ally.json</button>
-          <button type="button" id="dl-svg">Download ally.svg</button>
+        <div class="row">
+          <button type="button" class="btn primary" id="try-art">Try it on this page</button>
+          <button type="button" class="btn" id="dl-json">Download ally.json</button>
+          <button type="button" class="btn" id="dl-svg">Download ally.svg</button>
         </div>
       </div>
-      <div class="panel">
+      <div class="card">
         <h3>Parts found in your art</h3>
-        <p class="note">Needed parts make it move; optional ones add extras, like blinking eyes.</p>
+        <p class="small">Needed parts make it move. Optional ones add extras, like blinking eyes.</p>
         <ul class="checks" id="checks"></ul>
         <div class="msgs" id="msgs" aria-live="polite"></div>
       </div>
@@ -267,18 +328,7 @@ footer b{font:600 22px "Schibsted Grotesk",system-ui,sans-serif;margin-right:aut
   </div>
 </section>
 
-<footer class="band sheet">
-  <div class="wrap">
-    <b>Scroally</b>
-    <a href="https://github.com/sheesh-meeta/scroally">GitHub</a>
-    <a href="https://www.npmjs.com/package/scroally">npm</a>
-    <a href="https://github.com/sheesh-meeta/scroally/blob/main/docs/create-an-ally.md">Create an ally</a>
-    <a href="https://github.com/sheesh-meeta/scroally/blob/main/docs/gallery.md">Gallery</a>
-    <span>MIT license · original characters only</span>
-  </div>
-</footer>
-
-<div class="status" aria-live="off"><b id="st-label">…</b> <span id="st-meta" class="note"></span></div>
+<footer><div class="wrap"><span>Scroally · MIT license</span><span>All characters are original.</span></div></footer>
 
 <scro-ally id="scroally" ally="rocket" inset-top="#top" toggle celebrate></scro-ally>
 <scro-ally id="hero-ally" for="#stage" ally="rocket" mode="overlay"></scro-ally>
@@ -292,6 +342,8 @@ import { checkAlly, getAlly, getCategory, listAllies, listCategories, registerAl
   const page = $("#scroally");
   const hero = $("#hero-ally");
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  const nameOf = (id) => getAlly(id)?.file.name ?? id;
+  const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
   const ids = listAllies();
   const blurb = {
     rocket: "Thrusts up, parachutes down, lands and powers down.", bird: "Turns its back to fly up, flutters down, pecks and sleeps.",
@@ -300,21 +352,22 @@ import { checkAlly, getAlly, getCategory, listAllies, listCategories, registerAl
     ball: "Bounces up, rolls down, settles with a wobble.", balloon: "Rises easily, drifts down, presses against the top.",
     parachute: "Drifts down, free-falls, lands and packs up.",
   };
+  const FLAGS = ["toggle", "celebrate", "track"];
   const state = { ally: "rocket", mode: "expand", companion: "", mood: "", toggle: true, celebrate: true, track: false, tab: "html" };
 
   /* A bigger copy of an ally for the hero window. */
   const big = (id) => { const a = getAlly(id); return { ...a, file: { ...a.file, size: { full: 64, compact: 24 } } }; };
 
   /* ----- Configurator ----- */
-  $("#allies-pick").innerHTML = ids.map((id) => `<button type="button" data-ally="${esc(id)}" aria-pressed="${id === state.ally}">${esc(getAlly(id).file.name)}</button>`).join("");
-  $("#companion").innerHTML += ids.map((id) => `<option value="${esc(id)}">${esc(getAlly(id).file.name)}</option>`).join("");
+  $("#allies-pick").innerHTML = ids.map((id) => `<button type="button" class="chip" data-ally="${esc(id)}" aria-pressed="false">${esc(nameOf(id))}</button>`).join("");
+  $("#companion").innerHTML += ids.map((id) => `<option value="${esc(id)}">${esc(nameOf(id))}</option>`).join("");
 
   function code() {
     const attrs = [`ally="${state.ally}"`];
     if (state.mode === "overlay") attrs.push('mode="overlay"');
     if (state.companion) attrs.push(`companion="${state.companion}"`);
     if (state.mood) attrs.push(`mood="${state.mood}"`);
-    for (const k of ["toggle", "celebrate", "track"]) if (state[k]) attrs.push(k);
+    for (const k of FLAGS) if (state[k]) attrs.push(k);
     if (state.tab === "html") return `<script type="module" src="https://cdn.jsdelivr.net/npm/scroally@1/dist/index.js"><\/script>\n<scro-ally ${attrs.join(" ")}></scro-ally>`;
     return `import "scroally";\nimport { Scroally } from "scroally/react";\n\n<Scroally ${attrs.join(" ")} />`;
   }
@@ -325,16 +378,18 @@ import { checkAlly, getAlly, getCategory, listAllies, listCategories, registerAl
     set(page, "mode", state.mode === "overlay" ? "overlay" : "");
     set(page, "companion", state.companion);
     set(page, "mood", state.mood);
-    for (const k of ["toggle", "celebrate", "track"]) set(page, k, state[k]);
+    for (const k of FLAGS) set(page, k, state[k]);
     hero.setAlly(big(state.ally));
     set(hero, "companion", state.companion);
     set(hero, "mood", state.mood);
-    document.querySelectorAll("[data-ally]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.ally === state.ally)));
-    document.querySelectorAll("[data-mode]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.mode === state.mode)));
-    document.querySelectorAll("[data-tab]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.tab === state.tab)));
-    $("#code").textContent = code();
+    const press = (sel, on) => document.querySelectorAll(sel).forEach((b) => b.setAttribute("aria-pressed", String(on(b))));
+    press("[data-ally]", (b) => b.dataset.ally === state.ally);
+    press("[data-mode]", (b) => b.dataset.mode === state.mode);
+    press("[data-tab]", (b) => b.dataset.tab === state.tab);
+    press("[data-flag]", (b) => state[b.dataset.flag]);
+    $("#code").innerHTML = esc(code()).replace(/&lt;\/?|\/?&gt;|=|&quot;/g, (m) => `<span class="k">${m}</span>`);
     const plays = page.preview(null);
-    $("#play").innerHTML = `<option value="">Choose an animation…</option>` + plays.map((p) => `<option>${esc(p)}</option>`).join("");
+    $("#play").innerHTML = `<option value="">Choose an animation</option>` + plays.map((p) => `<option>${esc(p)}</option>`).join("");
   }
 
   document.addEventListener("click", (e) => {
@@ -343,13 +398,13 @@ import { checkAlly, getAlly, getCategory, listAllies, listCategories, registerAl
     if (b.dataset.ally) state.ally = b.dataset.ally;
     else if (b.dataset.mode) state.mode = b.dataset.mode;
     else if (b.dataset.tab) state.tab = b.dataset.tab;
+    else if (b.dataset.flag) state[b.dataset.flag] = !state[b.dataset.flag];
     else if (b.dataset.use) { state.ally = b.dataset.use; $("#try").scrollIntoView({ behavior: "smooth" }); }
     else return;
     apply();
   });
   $("#companion").onchange = (e) => { state.companion = e.target.value; apply(); };
   $("#mood").onchange = (e) => { state.mood = e.target.value; apply(); };
-  for (const k of ["toggle", "celebrate", "track"]) $(`#opt-${k}`).onchange = (e) => { state[k] = e.target.checked; apply(); };
   $("#play").onchange = (e) => { if (e.target.value) { page.preview(e.target.value); hero.preview(e.target.value); } };
   $("#play-back").onclick = () => { page.preview(null); hero.preview(null); $("#play").value = ""; };
 
@@ -362,15 +417,18 @@ import { checkAlly, getAlly, getCategory, listAllies, listCategories, registerAl
   $("#copy-code").onclick = (e) => copy($("#code").textContent, e.currentTarget);
   document.querySelectorAll("[data-copy]").forEach((b) => (b.onclick = () => copy(b.dataset.copy, b)));
 
-  /* ----- Gallery wall ----- */
-  const filler = "<p>Scroll this card.</p><p>Slowly up, then down.</p><p>Fast, then stop.</p><p>Wait a few seconds.</p><p>It rests its own way.</p><p>Keep going…</p><p>The end.</p>";
-  $("#wall").innerHTML = ids.map((id) => {
-    const a = getAlly(id);
-    return `<article class="ally-card"><div class="box" id="g-${esc(id)}" tabindex="0" aria-label="${esc(a.file.name)} example">${filler}</div>
-      <div class="text"><h3>${esc(a.file.name)}</h3><small>${esc(a.file.extends)}</small><p class="note">${esc(blurb[id] ?? "")}</p>
-      <button type="button" data-use="${esc(id)}">Use this ally</button></div>
-      <scro-ally for="#g-${esc(id)}" ally="${esc(id)}" mode="overlay"></scro-ally></article>`;
-  }).join("");
+  /* What the page's ally is doing, shown under the code. */
+  page.addEventListener("scroally:change", (e) => { $("#live-ally").textContent = nameOf(e.detail.ally); });
+  page.addEventListener("scroally:change", (e) => { $("#now").textContent = `${nameOf(e.detail.ally)}, ${String(e.detail.label ?? e.detail.play).toLowerCase()}`; });
+  setInterval(() => { const n = page.nextStep(); $("#next").textContent = n ? ` · ${String(n.label).toLowerCase()} in ${Math.max(1, Math.ceil(n.ms / 1000))} s` : ""; }, 300);
+
+  /* ----- Allies ----- */
+  const filler = "<p>Scroll this card.</p><p>Slowly up, then down.</p><p>Fast, then stop.</p><p>Wait a few seconds.</p><p>It rests its own way.</p><p>Keep going.</p><p>The end.</p>";
+  $("#wall").innerHTML = ids.map((id) => `<article class="ally">
+      <div class="box" id="g-${esc(id)}" tabindex="0" aria-label="${esc(nameOf(id))} example">${filler}</div>
+      <div class="body"><h3>${esc(nameOf(id))}</h3><span class="label">${esc(cap(getAlly(id).file.extends))}</span><p class="small">${esc(blurb[id] ?? "")}</p>
+      <button type="button" class="btn" data-use="${esc(id)}">Use this ally</button></div>
+      <scro-ally for="#g-${esc(id)}" ally="${esc(id)}" mode="overlay"></scro-ally></article>`).join("");
 
   /* ----- Studio ----- */
   const samples = Object.fromEntries(ids.map((id) => [getAlly(id).file.extends, id]));
@@ -379,20 +437,24 @@ import { checkAlly, getAlly, getCategory, listAllies, listCategories, registerAl
 
   function partsCheck() {
     const svg = $("#svg").value.trim();
-    if (!svg) { $("#checks").innerHTML = `<li class="note">Drop your SVG or load a template to see which parts it has.</li>`; return; }
+    if (!svg) { $("#checks").innerHTML = `<li class="small">Drop your SVG or load a template to see which parts it has.</li>`; return; }
     const parts = getCategory($("#cat").value)?.parts ?? {};
     const has = (p) => new RegExp(`(class|id)=["'][^"']*\\bp-${p}\\b`).test(svg);
-    const row = (p, req) => { const ok = has(p); return `<li><b class="${ok ? "ok" : req ? "no" : "opt"}">${ok ? "✓" : req ? "!" : "–"}</b><code>p-${esc(p)}</code><span class="note">${req ? "needed" : "optional"}</span></li>`; };
+    const row = (p, req) => {
+      const ok = has(p);
+      return `<li><span class="dot ${ok ? "ok" : req ? "no" : ""}"></span><code>p-${esc(p)}</code><span>${ok ? "found" : req ? "missing, needed" : "optional"}</span></li>`;
+    };
     $("#checks").innerHTML = (parts.required ?? []).map((p) => row(p, true)).join("") + (parts.optional ?? []).map((p) => row(p, false)).join("");
   }
   function allyFromStudio() {
     const cat = $("#cat").value;
     return { file: { schema: "scroally.ally/1", id: "my-ally", name: "Your ally", extends: cat }, svg: $("#svg").value, css: getAlly(samples[cat])?.css };
   }
-  $("#template").onclick = () => { $("#svg").value = getAlly(samples[$("#cat").value]).svg; $("#svg").closest("details").open = true; partsCheck(); };
+  const showSvg = (text) => { $("#svg").value = text; $("#svg").closest("details").open = true; partsCheck(); };
+  $("#template").onclick = () => showSvg(getAlly(samples[$("#cat").value]).svg);
   $("#cat").onchange = partsCheck;
   $("#svg").oninput = partsCheck;
-  const readFile = (f) => f && f.text().then((t) => { $("#svg").value = t; $("#svg").closest("details").open = true; partsCheck(); });
+  const readFile = (f) => f && f.text().then(showSvg);
   $("#file").onchange = (e) => readFile(e.target.files[0]);
   const drop = $("#drop");
   drop.ondragover = (e) => { e.preventDefault(); drop.classList.add("over"); };
@@ -403,19 +465,34 @@ import { checkAlly, getAlly, getCategory, listAllies, listCategories, registerAl
     const ally = allyFromStudio();
     const { problems, notes } = checkAlly(ally);
     const line = (cls, t) => `<p class="${cls}">${esc(t)}</p>`;
-    $("#msgs").innerHTML = (problems.length ? problems.map((p) => line("bad", p)).join("") : line("", "Looks good. Scroll the page to see your ally.")) + notes.map((n) => line("note", n)).join("");
+    $("#msgs").innerHTML = (problems.length ? problems.map((p) => line("bad", p)).join("") : line("", "Looks good. Scroll the page to see your ally.")) + notes.map((n) => line("small", n)).join("");
     if (!problems.some((p) => /no art yet|not an SVG/.test(p))) { registerAlly(ally); page.setAttribute("ally", "my-ally"); hero.setAlly(big("my-ally")); }
   };
   function download(name, text, type) {
     const a = Object.assign(document.createElement("a"), { href: URL.createObjectURL(new Blob([text], { type })), download: name });
     a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   }
-  $("#dl-json").onclick = () => download("ally.json", JSON.stringify({ ...allyFromStudio().file, id: "my-ally", art: { format: "svg", file: "ally.svg" } }, null, 2) + "\n", "application/json");
+  $("#dl-json").onclick = () => download("ally.json", JSON.stringify({ ...allyFromStudio().file, art: { format: "svg", file: "ally.svg" } }, null, 2) + "\n", "application/json");
   $("#dl-svg").onclick = () => download("ally.svg", $("#svg").value, "image/svg+xml");
 
-  /* ----- Status pill ----- */
-  page.addEventListener("scroally:change", (e) => { $("#st-label").textContent = `${getAlly(e.detail.ally)?.file.name ?? e.detail.ally}: ${e.detail.label ?? e.detail.play}`; });
-  setInterval(() => { const n = page.nextStep(); $("#st-meta").textContent = n ? `· ${n.label} in ${Math.ceil(n.ms / 1000)} s` : ""; }, 300);
+  /* ----- Slips: mark the section in the middle of the screen ----- */
+  const slips = [...document.querySelectorAll(".slips a, .side a")];
+  /* Worked out from scroll position: an IntersectionObserver's margins are ignored inside cross-origin frames. */
+  const sections = [...document.querySelectorAll("section[id], section[data-slip]")];
+  let queued = false;
+  function markSlip() {
+    queued = false;
+    const mid = innerHeight / 2;
+    const s = sections.find((el) => { const r = el.getBoundingClientRect(); return r.top <= mid && r.bottom > mid; }) ?? sections.at(-1);
+    const id = s.dataset.slip ?? s.id;
+    slips.forEach((a) => a.setAttribute("aria-current", String(a.hash === `#${id}`)));
+  }
+  addEventListener("scroll", () => { if (!queued) { queued = true; requestAnimationFrame(markSlip); } }, { passive: true });
+  /* Jumps land just under the header, so the tabs hang over the section's own top space. */
+  const fitPadding = () => (document.documentElement.style.scrollPaddingTop = `${$("#top header").offsetHeight}px`);
+  addEventListener("resize", () => { fitPadding(); markSlip(); });
+  fitPadding();
+  markSlip();
 
   partsCheck();
   apply();
