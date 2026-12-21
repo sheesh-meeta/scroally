@@ -14,7 +14,7 @@
 <style>
 /* One dark look: black page, slightly raised surfaces, one accent for primary actions only. */
 :root{color-scheme:dark;
-  --bg:#0b0b0b;--band:#111;--panel:#161616;--raised:#1f1f1f;--line:#262626;--line-strong:#333;--hover:#4a4a4a;
+  --bg:#0a0a0a;--band:#151515;--panel:#141414;--raised:#1f1f1f;--line:#262626;--line-strong:#333;--hover:#4a4a4a;
   --ink:#f5f5f5;--muted:#a1a1a1;--faint:#6b6b6b;--accent:#ff6a3d;--on-accent:#0b0b0b;--ok:#3ecf8e;
   --sans:Geist,system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
   /* Type scale: every size on the page comes from here. */
@@ -24,7 +24,7 @@
 scro-ally{--scroally-rail:rgba(255,255,255,.14);--scroally-thumb:rgba(255,255,255,.32);--scroally-lines:#8a8a8a;--scroally-zzz:#c4c4ff;
   --scroally-vapor:#7d7d7d;--scroally-ui-bg:#1f1f1f;--scroally-ui-fg:#f5f5f5;--scroally-ui-line:#333;--scroally-ui-focus:#ff6a3d;--spider-legs:#cfcfcf}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px}
+html{scroll-padding-top:64px}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 var(--t-md)/1.6 var(--sans);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow-x:clip}
 button,select,input,textarea{font-family:inherit}
 h1,h2,h3{margin:0;font-weight:600;text-wrap:balance}
@@ -40,7 +40,9 @@ code,pre,textarea{font-family:var(--mono);font-size:var(--t-xs)}
 /* Layout: full-width bands split by a fine line, alternating two blacks */
 .band,header,footer{padding-left:max(var(--gutter),env(safe-area-inset-left,0px));padding-right:max(var(--gutter),env(safe-area-inset-right,0px))}
 .band{padding-block:clamp(64px,8vw,112px);border-top:1px solid var(--line)}
-.band.alt{background:var(--band)}
+.band.alt{background:var(--band);--panel:#1c1c1c;--raised:#262626;--line:#2a2a2a;--line-strong:#383838}
+.eyebrow{display:block;margin-bottom:12px;font:500 var(--t-xs)/1 var(--mono);color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
+.eyebrow b{color:var(--accent);font-weight:500;margin-right:8px}
 .wrap{max-width:1160px;margin:0 auto}
 .head{max-width:620px;margin-bottom:40px}
 .head p{margin-top:12px;font-size:var(--t-lg);line-height:1.55;color:var(--muted)}
@@ -78,12 +80,27 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;display:flex;
   background:rgba(11,11,11,.85);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:41}
 .brand{font-weight:600;font-size:var(--t-lg);letter-spacing:-.02em;margin-right:auto;text-decoration:none}
-header nav{display:flex;flex-wrap:wrap;gap:4px}
+header nav{display:flex;gap:4px}
 header nav a{color:var(--muted);text-decoration:none;font-size:var(--t-sm);font-weight:500;padding:8px 10px;border-radius:var(--radius-sm);white-space:nowrap;transition:color .15s,background-color .15s}
 header nav a:hover{color:var(--ink);background:var(--raised)}
-@media(max-width:640px){header{position:static;height:auto;flex-direction:column;align-items:flex-start;padding-block:16px;gap:8px}header nav{margin-left:-8px;gap:0;flex-wrap:nowrap}header nav a{padding:8px}}
-@media(max-width:480px){header nav{overflow-x:auto}header nav .wide{display:none}}
+@media(max-width:999px){header{position:static}}
 @media(max-width:359px){header nav a{padding:8px 6px}}
+
+/* Slips: section tabs sticking out of the left edge, like a diary's. On smaller screens, a row of tabs under the header. */
+.slips{display:flex;gap:6px}
+.slips a{font:500 var(--t-xs)/1 var(--sans);letter-spacing:.02em;color:var(--muted);text-decoration:none;background:var(--raised);border:1px solid var(--line-strong);transition:color .15s,background-color .15s,left .2s}
+.slips a:hover{color:var(--ink)}
+.slips a[aria-current=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+@media(min-width:1000px){
+  .slips{position:fixed;left:0;top:50%;transform:translateY(-50%);z-index:30;flex-direction:column}
+  /* Rotated half a turn so the words read bottom to top; that flips which side is which. */
+  .slips a{position:relative;left:-8px;writing-mode:vertical-rl;transform:rotate(180deg);padding:16px 10px 16px 9px;border-right:0;border-radius:8px 0 0 8px}
+  .slips a:hover,.slips a[aria-current=true]{left:0}
+}
+@media(max-width:999px){
+  .slips{overflow-x:auto;padding:10px 56px 10px max(var(--gutter),env(safe-area-inset-left,0px));border-bottom:1px solid var(--line);scrollbar-width:none}
+  .slips a{flex:none;padding:9px 12px;border-radius:999px}
+}
 
 /* Hero */
 .hero{border-top:0}
@@ -113,15 +130,18 @@ header nav a:hover{color:var(--ink);background:var(--raised)}
 .ally .body .btn{margin-top:auto;align-self:flex-start}
 
 /* Tricks */
-.chat,.strip{height:240px;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--bg)}
+.chat,.strip{height:220px;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--bg)}
 .chat{overflow:auto;padding:16px 60px 16px 16px;display:flex;flex-direction:column;gap:8px}
 .chat p{max-width:85%;width:fit-content;padding:8px 12px;border-radius:10px;background:var(--raised);font-size:var(--t-sm);line-height:1.5}
 .chat p:nth-child(even){margin-left:auto;background:#2b2b2b}
-.strip{overflow-x:auto;padding:16px 16px 72px}
+.strip{overflow-x:auto;padding:12px 12px 56px;display:flex}
 .strip>div{display:flex;gap:12px;width:max-content}
-.strip span{flex:none;width:140px;height:96px;border-radius:var(--radius-sm);background:var(--raised);display:grid;place-items:center;color:var(--muted);font:500 var(--t-sm) var(--mono)}
+.strip span{flex:none;width:132px;border-radius:var(--radius-sm);background:var(--raised);display:grid;place-items:center;color:var(--muted);font:500 var(--t-sm) var(--mono)}
 .ocean{min-height:60vh;display:flex;align-items:center}
-.ocean .wrap{width:100%}.ocean .head{margin:0}
+.ocean .wrap{width:100%;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:48px;align-items:center}.ocean .head{margin:0}
+.live{display:flex;flex-direction:column;gap:6px;padding:24px;border:1px solid var(--line);border-radius:var(--radius);background:var(--panel)}
+.live strong{font-size:var(--t-h2);font-weight:600;letter-spacing:-.025em;line-height:1.15}
+@media(max-width:880px){.ocean .wrap{grid-template-columns:minmax(0,1fr);gap:24px}}
 
 /* Studio */
 .drop{display:flex;flex-direction:column;align-items:center;gap:4px;padding:28px;border:1px dashed var(--line-strong);border-radius:var(--radius-sm);text-align:center;cursor:pointer;font-size:var(--t-sm);font-weight:500;transition:border-color .15s}
@@ -147,13 +167,15 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 <body>
 <header id="top">
   <a class="brand" href="#">Scroally</a>
-  <nav aria-label="Sections">
-    <a href="#try">Try it</a><a href="#allies">Allies</a><a href="#tricks">Tricks</a><a href="#studio">Studio</a>
-    <a href="https://github.com/sheesh-meeta/scroally#readme">Docs</a><a class="wide" href="https://www.npmjs.com/package/scroally">npm</a><a href="https://github.com/sheesh-meeta/scroally">GitHub</a>
+  <nav aria-label="Links">
+    <a href="https://github.com/sheesh-meeta/scroally#readme">Docs</a><a href="https://www.npmjs.com/package/scroally">npm</a><a href="https://github.com/sheesh-meeta/scroally">GitHub</a>
   </nav>
 </header>
+<nav class="slips" aria-label="Sections">
+  <a href="#intro">Intro</a><a href="#try">Try it</a><a href="#allies">Allies</a><a href="#tricks">Tricks</a><a href="#studio">Studio</a>
+</nav>
 
-<section class="band hero">
+<section class="band hero" id="intro">
   <div class="wrap">
     <div>
       <h1>A scrollbar with an ally in it.</h1>
@@ -180,7 +202,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 
 <section class="band alt" id="try">
   <div class="wrap">
-    <div class="head"><h2>Try it, then copy the code</h2><p>Changes apply to this page’s scrollbar and the window above.</p></div>
+    <div class="head"><span class="eyebrow"><b>01</b>Try it</span><h2>Try it, then copy the code</h2><p>Changes apply to this page’s scrollbar and the window above.</p></div>
     <div class="two">
       <div class="card">
         <div class="field"><span class="label">Ally</span><div class="chips" id="allies-pick" role="group" aria-label="Ally"></div></div>
@@ -216,14 +238,14 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 
 <section class="band" id="allies">
   <div class="wrap">
-    <div class="head"><h2>Meet the allies</h2><p>Each one behaves like the real thing. Scroll inside a card to see it move.</p></div>
+    <div class="head"><span class="eyebrow"><b>02</b>Allies</span><h2>Meet the allies</h2><p>Each one behaves like the real thing. Scroll inside a card to see it move.</p></div>
     <div class="wall" id="wall"></div>
   </div>
 </section>
 
 <section class="band alt" id="tricks">
   <div class="wrap">
-    <div class="head"><h2>Scroll boxes and sideways scrolling</h2><p>Any scrolling element can have its own ally, in either direction.</p></div>
+    <div class="head"><span class="eyebrow"><b>03</b>Tricks</span><h2>Scroll boxes and sideways scrolling</h2><p>Any scrolling element can have its own ally, in either direction.</p></div>
     <div class="two">
       <div class="card"><h3>A chat box with a fish</h3><p class="small"><code>&lt;scro-ally for="#chat" ally="fish"&gt;</code></p>
         <div class="chat" id="chat"><p>Does the scrollbar really have a fish in it?</p><p>Scroll this box and see.</p><p>It swims up and sinks down.</p><p>And when you stop?</p><p>It hovers and blows bubbles.</p><p>The page’s ally stays put meanwhile.</p><p>Every box can have its own.</p><p>That’s the end of the chat.</p></div></div>
@@ -233,15 +255,16 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
   </div>
 </section>
 
-<section class="band ocean" data-scroally-ally="fish">
+<section class="band ocean" data-scroally-ally="fish" data-slip="tricks">
   <div class="wrap">
     <div class="head"><h2>A section with its own ally</h2><p>This section has <code>data-scroally-ally="fish"</code>. While it’s in the middle of the screen, the page’s ally becomes a fish. Keep scrolling and the usual one comes back.</p></div>
+    <div class="live" aria-live="polite"><span class="label">This page’s ally right now</span><strong id="live-ally">Rocket</strong></div>
   </div>
 </section>
 
 <section class="band alt" id="studio">
   <div class="wrap">
-    <div class="head"><h2>Ally studio</h2><p>Draw your ally in Figma, Illustrator or Inkscape, name the moving layers with the category’s part names, and drop the SVG here. No animation code needed. <a href="https://github.com/sheesh-meeta/scroally/blob/main/docs/create-an-ally.md">How to make an ally</a></p></div>
+    <div class="head"><span class="eyebrow"><b>04</b>Studio</span><h2>Ally studio</h2><p>Draw your ally in Figma, Illustrator or Inkscape, name the moving layers with the category’s part names, and drop the SVG here. No animation code needed. <a href="https://github.com/sheesh-meeta/scroally/blob/main/docs/create-an-ally.md">How to make an ally</a></p></div>
     <div class="two">
       <div class="card">
         <div class="row end">
@@ -357,6 +380,7 @@ import { checkAlly, getAlly, getCategory, listAllies, listCategories, registerAl
   document.querySelectorAll("[data-copy]").forEach((b) => (b.onclick = () => copy(b.dataset.copy, b)));
 
   /* What the page's ally is doing, shown under the code. */
+  page.addEventListener("scroally:change", (e) => { $("#live-ally").textContent = nameOf(e.detail.ally); });
   page.addEventListener("scroally:change", (e) => { $("#now").textContent = `${nameOf(e.detail.ally)}, ${String(e.detail.label ?? e.detail.play).toLowerCase()}`; });
   setInterval(() => { const n = page.nextStep(); $("#next").textContent = n ? ` · ${String(n.label).toLowerCase()} in ${Math.ceil(n.ms / 1000)} s` : ""; }, 300);
 
@@ -412,6 +436,17 @@ import { checkAlly, getAlly, getCategory, listAllies, listCategories, registerAl
   }
   $("#dl-json").onclick = () => download("ally.json", JSON.stringify({ ...allyFromStudio().file, art: { format: "svg", file: "ally.svg" } }, null, 2) + "\n", "application/json");
   $("#dl-svg").onclick = () => download("ally.svg", $("#svg").value, "image/svg+xml");
+
+  /* ----- Slips: mark the section in the middle of the screen ----- */
+  const slips = [...document.querySelectorAll(".slips a")];
+  const seen = new IntersectionObserver((entries) => {
+    for (const e of entries) {
+      if (!e.isIntersecting) continue;
+      const id = e.target.dataset.slip ?? e.target.id;
+      slips.forEach((a) => a.setAttribute("aria-current", String(a.hash === `#${id}`)));
+    }
+  }, { rootMargin: "-45% 0px -54% 0px" });
+  document.querySelectorAll("section[id], section[data-slip]").forEach((s) => seen.observe(s));
 
   partsCheck();
   apply();
