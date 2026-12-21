@@ -41,11 +41,11 @@ code,pre,textarea{font-family:var(--mono);font-size:var(--t-xs)}
 .band,header,footer{padding-left:max(var(--gutter),env(safe-area-inset-left,0px));padding-right:max(var(--gutter),env(safe-area-inset-right,0px))}
 .band{padding-block:clamp(64px,8vw,112px);border-top:1px solid var(--line)}
 /* Earth tones, one per section, like a paper diary's tabs: the full color on its slip and number, a faint tint on the section. */
-#intro,.slips [href="#intro"]{--tone:var(--c1)}
-#try,.slips [href="#try"]{--tone:var(--c2)}
-#allies,.slips [href="#allies"]{--tone:var(--c3)}
-#tricks,[data-slip=tricks],.slips [href="#tricks"]{--tone:var(--c4)}
-#studio,.slips [href="#studio"]{--tone:var(--c5)}
+#intro,:is(.slips,.side) [href="#intro"]{--tone:var(--c1)}
+#try,:is(.slips,.side) [href="#try"]{--tone:var(--c2)}
+#allies,:is(.slips,.side) [href="#allies"]{--tone:var(--c3)}
+#tricks,[data-slip=tricks],:is(.slips,.side) [href="#tricks"]{--tone:var(--c4)}
+#studio,:is(.slips,.side) [href="#studio"]{--tone:var(--c5)}
 :root{--c1:#c86b4c;--c2:#c9a253;--c3:#bdae8e;--c4:#7f93ab;--c5:#a8869c}
 .band{--base:#0b0b0b;background:color-mix(in srgb,var(--tone,#000) 7%,var(--base));
   --panel:color-mix(in srgb,var(--tone,#000) 7%,#161616);--raised:color-mix(in srgb,var(--tone,#000) 9%,#202020);
@@ -119,6 +119,18 @@ header nav a:hover{color:var(--ink);background:var(--raised)}
 .slips a[aria-current=true]{--drop:22px;background:var(--tone);font-weight:600}
 @keyframes sway{0%,100%{rotate:0deg}25%{rotate:4deg}60%{rotate:-3deg}85%{rotate:1deg}}
 @media(prefers-reduced-motion:reduce){.slips a:hover{animation:none}}
+/* Side tabs: on wide screens the same tabs also stick out of the left edge, sharing the height below the hanging ones. */
+.side{display:none}
+@media(min-width:1120px){
+  .band,header,footer{padding-left:max(var(--gutter),88px)}
+  .side{display:flex;position:fixed;left:0;top:calc(136px + env(safe-area-inset-top,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:30;flex-direction:column;gap:6px}
+  /* Rotated half a turn so the words read bottom to top; that flips which side is which. */
+  .side a{flex:1;display:flex;align-items:center;justify-content:center;position:relative;left:-14px;writing-mode:vertical-rl;transform:rotate(180deg);
+    padding:0 16px 0 18px;border-radius:12px 0 0 12px;font:500 17px/1 "Shantell Sans","Comic Neue",system-ui,sans-serif;text-decoration:none;
+    color:#141414;background:color-mix(in srgb,var(--tone) 72%,#111);transition:left .2s,background-color .15s}
+  .side a:hover{left:-6px;background:color-mix(in srgb,var(--tone) 88%,#111)}
+  .side a[aria-current=true]{left:0;background:var(--tone);font-weight:600;box-shadow:0 6px 18px rgba(0,0,0,.45)}
+}
 @media(max-width:520px){.slips a{padding:11px 9px 8px;font-size:14px}}
 @media(max-width:359px){.slips a{padding:10px 7px 7px;font-size:13px}}
 
@@ -196,6 +208,9 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
   <a href="#intro">Intro</a><a href="#try">Try it</a><a href="#allies">Allies</a><a href="#tricks">Tricks</a><a href="#studio">Studio</a>
 </nav>
 </div>
+<nav class="side" aria-label="Sections, side">
+  <a href="#intro">Intro</a><a href="#try">Try it</a><a href="#allies">Allies</a><a href="#tricks">Tricks</a><a href="#studio">Studio</a>
+</nav>
 
 <section class="band hero" id="intro">
   <div class="wrap">
@@ -404,7 +419,7 @@ import { checkAlly, getAlly, getCategory, listAllies, listCategories, registerAl
   /* What the page's ally is doing, shown under the code. */
   page.addEventListener("scroally:change", (e) => { $("#live-ally").textContent = nameOf(e.detail.ally); });
   page.addEventListener("scroally:change", (e) => { $("#now").textContent = `${nameOf(e.detail.ally)}, ${String(e.detail.label ?? e.detail.play).toLowerCase()}`; });
-  setInterval(() => { const n = page.nextStep(); $("#next").textContent = n ? ` · ${String(n.label).toLowerCase()} in ${Math.ceil(n.ms / 1000)} s` : ""; }, 300);
+  setInterval(() => { const n = page.nextStep(); $("#next").textContent = n ? ` · ${String(n.label).toLowerCase()} in ${Math.max(1, Math.ceil(n.ms / 1000))} s` : ""; }, 300);
 
   /* ----- Allies ----- */
   const filler = "<p>Scroll this card.</p><p>Slowly up, then down.</p><p>Fast, then stop.</p><p>Wait a few seconds.</p><p>It rests its own way.</p><p>Keep going.</p><p>The end.</p>";
@@ -460,7 +475,7 @@ import { checkAlly, getAlly, getCategory, listAllies, listCategories, registerAl
   $("#dl-svg").onclick = () => download("ally.svg", $("#svg").value, "image/svg+xml");
 
   /* ----- Slips: mark the section in the middle of the screen ----- */
-  const slips = [...document.querySelectorAll(".slips a")];
+  const slips = [...document.querySelectorAll(".slips a, .side a")];
   /* Worked out from scroll position: an IntersectionObserver's margins are ignored inside cross-origin frames. */
   const sections = [...document.querySelectorAll("section[id], section[data-slip]")];
   let queued = false;
