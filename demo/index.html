@@ -119,11 +119,12 @@ header nav a:hover{color:var(--ink);background:var(--raised)}
 .slips a[aria-current=true]{--drop:22px;background:var(--tone);font-weight:600}
 @keyframes sway{0%,100%{rotate:0deg}25%{rotate:4deg}60%{rotate:-3deg}85%{rotate:1deg}}
 @media(prefers-reduced-motion:reduce){.slips a:hover{animation:none}}
-/* Side tabs: on wide screens the same tabs also stick out of the left edge, sharing the height below the hanging ones. */
+/* Side tabs: wide screens use tabs sticking out of the left edge instead of the hanging ones; the ribbon stays. */
 .side{display:none}
 @media(min-width:1120px){
   .band,header,footer{padding-left:max(var(--gutter),88px)}
-  .side{display:flex;position:fixed;left:0;top:calc(136px + env(safe-area-inset-top,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:30;flex-direction:column;gap:6px}
+  .slips{height:3px}.slips a{display:none}.topbar{margin-bottom:-3px}
+  .side{display:flex;position:fixed;left:0;top:calc(79px + env(safe-area-inset-top,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:30;flex-direction:column;gap:6px}
   /* Rotated half a turn so the words read bottom to top; that flips which side is which. */
   .side a{flex:1;display:flex;align-items:center;justify-content:center;position:relative;left:-14px;writing-mode:vertical-rl;transform:rotate(180deg);
     padding:0 16px 0 18px;border-radius:12px 0 0 12px;font:500 17px/1 "Shantell Sans","Comic Neue",system-ui,sans-serif;text-decoration:none;
