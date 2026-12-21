@@ -88,12 +88,9 @@ pre .k{color:var(--muted)}
 
 /* Header */
 /* Header and tab row stick together, so both stay in reach after jumping to a section. */
-.topbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:40}
+.topbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;margin-bottom:-44px}
 header{position:relative;display:flex;align-items:center;gap:24px;height:64px;
   background:rgba(11,11,11,.85);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
-/* A ribbon of the five tab colors along the bar's edge, like a diary's bookmarks. */
-header::after{content:"";position:absolute;inset:auto 0 0;height:3px;
-  background:linear-gradient(90deg,var(--c1) 0 20%,var(--c2) 20% 40%,var(--c3) 40% 60%,var(--c4) 60% 80%,var(--c5) 80%)}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:41}
 .brand{display:inline-flex;align-items:center;gap:10px;font:600 20px/1 "Shantell Sans",system-ui,sans-serif;margin-right:auto;text-decoration:none}
 .brand svg{flex:none}
@@ -102,26 +99,19 @@ header nav a{color:var(--muted);text-decoration:none;font-size:var(--t-sm);font-
 header nav a:hover{color:var(--ink);background:var(--raised)}
 @media(max-width:359px){header nav a{padding:8px 6px}}
 
-/* Slips: section tabs sticking out of the left edge, like a diary's. On smaller screens, a row of tabs under the header. */
-.slips{display:flex;gap:6px}
+/* Slips: a ribbon of the five section colors under the header, with each section's tab hanging from its own stretch,
+   like bookmarks from a diary's thread. The hanging strip is see-through; only the ribbon and tabs take clicks. */
+.slips{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));height:44px;pointer-events:none;
+  background:linear-gradient(90deg,var(--c1) 0 20%,var(--c2) 20% 40%,var(--c3) 40% 60%,var(--c4) 60% 80%,var(--c5) 80%) top/100% 3px no-repeat}
 /* A friendly hand-drawn face, upright so it stays easy to read. */
-.slips a{font:500 15px/1 "Shantell Sans","Comic Neue",system-ui,sans-serif;letter-spacing:.01em;text-decoration:none;transition:color .15s,background-color .15s,left .2s;
-  color:#141414;background:color-mix(in srgb,var(--tone) 72%,#111);border:0}
-.slips a:hover{background:color-mix(in srgb,var(--tone) 88%,#111)}
-.slips a[aria-current=true]{background:var(--tone);font-weight:600;box-shadow:0 6px 18px rgba(0,0,0,.45)}
-@media(min-width:1120px){
-  /* Room for the tabs on the left edge. */
-  .band,header,footer{padding-left:max(var(--gutter),88px)}
-  /* The tabs share the full height below the header. */
-  .slips{position:fixed;left:0;top:calc(64px + env(safe-area-inset-top,0px) + 12px);bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:30;flex-direction:column;gap:6px}
-  /* Rotated half a turn so the words read bottom to top; that flips which side is which. */
-  .slips a{flex:1;display:flex;align-items:center;justify-content:center;position:relative;left:-14px;writing-mode:vertical-rl;transform:rotate(180deg);padding:0 16px 0 18px;border-radius:12px 0 0 12px;font-size:17px}
-  .slips a:hover,.slips a[aria-current=true]{left:0}
-}
-@media(max-width:1119px){
-  .slips{overflow-x:auto;padding:10px 56px 10px max(var(--gutter),env(safe-area-inset-left,0px));border-bottom:1px solid var(--line);scrollbar-width:none;background:rgba(11,11,11,.85);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
-  .slips a{flex:none;padding:9px 12px;border-radius:999px}
-}
+.slips a{pointer-events:auto;justify-self:center;align-self:start;margin-top:3px;padding:7px 16px 9px;border-radius:0 0 10px 10px;
+  font:500 15px/1 "Shantell Sans","Comic Neue",system-ui,sans-serif;letter-spacing:.01em;text-decoration:none;white-space:nowrap;
+  color:#141414;background:color-mix(in srgb,var(--tone) 72%,#111);box-shadow:0 4px 12px rgba(0,0,0,.35);transition:padding .2s,background-color .15s}
+.slips a:hover{background:color-mix(in srgb,var(--tone) 88%,#111);padding-bottom:12px}
+/* The current section's tab hangs lower and brighter. */
+.slips a[aria-current=true]{background:var(--tone);font-weight:600;padding-bottom:15px}
+@media(max-width:520px){.slips a{padding:7px 10px 9px;font-size:14px}}
+@media(max-width:359px){.slips a{padding:6px 7px 8px;font-size:13px}}
 
 /* Hero */
 .hero{border-top:0}
@@ -473,8 +463,8 @@ import { checkAlly, getAlly, getCategory, listAllies, listCategories, registerAl
     slips.forEach((a) => a.setAttribute("aria-current", String(a.hash === `#${id}`)));
   }
   addEventListener("scroll", () => { if (!queued) { queued = true; requestAnimationFrame(markSlip); } }, { passive: true });
-  /* Jumps land just under the sticky bar, whatever its height on this screen. */
-  const fitPadding = () => (document.documentElement.style.scrollPaddingTop = `${$("#top").offsetHeight}px`);
+  /* Jumps land just under the header, so the tabs hang over the section's own top space. */
+  const fitPadding = () => (document.documentElement.style.scrollPaddingTop = `${$("#top header").offsetHeight}px`);
   addEventListener("resize", () => { fitPadding(); markSlip(); });
   fitPadding();
   markSlip();
