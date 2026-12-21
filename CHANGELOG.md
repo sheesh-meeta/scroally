@@ -6,6 +6,7 @@ All notable changes are listed here. This project follows [Semantic Versioning](
 
 - Swapping allies mid-scroll (e.g. entering a `data-scroally-ally` section) no longer resets the speed, so a fast scroll stays fast.
 - The spider's legs have their own color setting, `--spider-legs`, so they stay visible on dark sites.
+- The visitor hide button (`toggle`) now sits beside the ally instead of at the end of the bar.
 
 ## 1.0.0
 

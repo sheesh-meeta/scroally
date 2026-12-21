@@ -109,10 +109,10 @@
   border: 1px solid var(--scroally-ui-line); background: var(--scroally-ui-bg); color: var(--scroally-ui-fg);
   font: 600 14px/1 system-ui, sans-serif; cursor: pointer; opacity: 0; pointer-events: none; transition: opacity .2s;
 }
-/* Just outside the bar, toward the page, so it never covers the ally. */
-.sa[data-axis="y"] .sa-close { bottom: 6px; right: calc(100% + 2px); }
-.sa[data-axis="y"][data-side="left"] .sa-close { right: auto; left: calc(100% + 2px); }
-.sa[data-axis="x"] .sa-close { right: 6px; bottom: calc(100% + 2px); }
+/* Beside the ally, on the page side, so it's where the eye already is and never covers the ally. */
+.sa[data-axis="y"] .sa-close { top: 0; right: calc(100% + 4px); transform: translateY(var(--close-at, 0px)); }
+.sa[data-axis="y"][data-side="left"] .sa-close { right: auto; left: calc(100% + 4px); }
+.sa[data-axis="x"] .sa-close { left: 0; bottom: calc(100% + 4px); transform: translateX(var(--close-at, 0px)); }
 .sa[data-toggle="on"][data-expanded="true"] .sa-close, .sa[data-toggle="on"][data-mode="overlay"] .sa-close, .sa-close:focus-visible { opacity: 1; pointer-events: auto; }
 .sa-close:focus-visible, .sa-toast button:focus-visible { outline: 2px solid var(--scroally-ui-focus); outline-offset: 2px; }
 .sa-toast {
