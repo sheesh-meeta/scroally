@@ -51,6 +51,7 @@ code,pre,textarea{font-family:var(--mono);font-size:var(--t-xs)}
   --line:color-mix(in srgb,var(--tone,#000) 14%,#252525);--line-strong:color-mix(in srgb,var(--tone,#000) 18%,#333)}
 .band.alt{--base:#121212}
 .eyebrow{display:block;margin-bottom:12px;font:500 var(--t-xs)/1 var(--mono);color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
+.band h1,.band h2{color:color-mix(in srgb,var(--tone,#fff) 22%,#fff)}
 .eyebrow b{color:var(--tone,var(--accent));font-weight:500;margin-right:8px}
 .wrap{max-width:1160px;margin:0 auto}
 .head{max-width:620px;margin-bottom:40px}
@@ -92,7 +93,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 header nav{display:flex;gap:4px}
 header nav a{color:var(--muted);text-decoration:none;font-size:var(--t-sm);font-weight:500;padding:8px 10px;border-radius:var(--radius-sm);white-space:nowrap;transition:color .15s,background-color .15s}
 header nav a:hover{color:var(--ink);background:var(--raised)}
-@media(max-width:999px){header{position:static}}
+@media(max-width:1119px){header{position:static}}
 @media(max-width:359px){header nav a{padding:8px 6px}}
 
 /* Slips: section tabs sticking out of the left edge, like a diary's. On smaller screens, a row of tabs under the header. */
@@ -101,13 +102,13 @@ header nav a:hover{color:var(--ink);background:var(--raised)}
   color:color-mix(in srgb,var(--tone) 55%,#fff);background:color-mix(in srgb,var(--tone) 16%,#151515);border:1px solid color-mix(in srgb,var(--tone) 35%,#222)}
 .slips a:hover{color:#fff}
 .slips a[aria-current=true]{background:var(--tone);border-color:var(--tone);color:#0b0b0b}
-@media(min-width:1000px){
+@media(min-width:1120px){
   .slips{position:fixed;left:0;top:50%;transform:translateY(-50%);z-index:30;flex-direction:column}
   /* Rotated half a turn so the words read bottom to top; that flips which side is which. */
-  .slips a{position:relative;left:-8px;writing-mode:vertical-rl;transform:rotate(180deg);padding:16px 10px 16px 9px;border-right:0;border-radius:8px 0 0 8px}
+  .slips a{position:relative;left:-12px;writing-mode:vertical-rl;transform:rotate(180deg);padding:20px 14px 20px 16px;border-right:0;border-radius:10px 0 0 10px;font-size:var(--t-sm)}
   .slips a:hover,.slips a[aria-current=true]{left:0}
 }
-@media(max-width:999px){
+@media(max-width:1119px){
   .slips{overflow-x:auto;padding:10px 56px 10px max(var(--gutter),env(safe-area-inset-left,0px));border-bottom:1px solid var(--line);scrollbar-width:none}
   .slips a{flex:none;padding:9px 12px;border-radius:999px}
 }
@@ -449,14 +450,19 @@ import { checkAlly, getAlly, getCategory, listAllies, listCategories, registerAl
 
   /* ----- Slips: mark the section in the middle of the screen ----- */
   const slips = [...document.querySelectorAll(".slips a")];
-  const seen = new IntersectionObserver((entries) => {
-    for (const e of entries) {
-      if (!e.isIntersecting) continue;
-      const id = e.target.dataset.slip ?? e.target.id;
-      slips.forEach((a) => a.setAttribute("aria-current", String(a.hash === `#${id}`)));
-    }
-  }, { rootMargin: "-45% 0px -54% 0px" });
-  document.querySelectorAll("section[id], section[data-slip]").forEach((s) => seen.observe(s));
+  /* Worked out from scroll position: an IntersectionObserver's margins are ignored inside cross-origin frames. */
+  const sections = [...document.querySelectorAll("section[id], section[data-slip]")];
+  let queued = false;
+  function markSlip() {
+    queued = false;
+    const mid = innerHeight / 2;
+    const s = sections.find((el) => { const r = el.getBoundingClientRect(); return r.top <= mid && r.bottom > mid; }) ?? sections.at(-1);
+    const id = s.dataset.slip ?? s.id;
+    slips.forEach((a) => a.setAttribute("aria-current", String(a.hash === `#${id}`)));
+  }
+  addEventListener("scroll", () => { if (!queued) { queued = true; requestAnimationFrame(markSlip); } }, { passive: true });
+  addEventListener("resize", markSlip);
+  markSlip();
 
   partsCheck();
   apply();
