@@ -10,7 +10,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 100'%3E%3Cpath d='M32 10 C46 22 48 44 46 70 L18 70 C16 44 18 22 32 10Z' fill='%23ff6a3d'/%3E%3Ccircle cx='32' cy='42' r='8' fill='%230b0b0b'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Instrument+Serif&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Shantell+Sans:wght@500;600&display=swap">
 <style>
 /* One dark look: black page, slightly raised surfaces, one accent for primary actions only. */
 :root{color-scheme:dark;
@@ -86,34 +86,35 @@ pre .k{color:var(--muted)}
 .grow{flex:1}.push{margin-left:auto}
 
 /* Header */
-header{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;display:flex;align-items:center;gap:24px;height:64px;
+/* Header and tab row stick together, so both stay in reach after jumping to a section. */
+.topbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:40}
+header{display:flex;align-items:center;gap:24px;height:64px;
   background:rgba(11,11,11,.85);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:41}
 .brand{font-weight:600;font-size:var(--t-lg);letter-spacing:-.02em;margin-right:auto;text-decoration:none}
 header nav{display:flex;gap:4px}
 header nav a{color:var(--muted);text-decoration:none;font-size:var(--t-sm);font-weight:500;padding:8px 10px;border-radius:var(--radius-sm);white-space:nowrap;transition:color .15s,background-color .15s}
 header nav a:hover{color:var(--ink);background:var(--raised)}
-@media(max-width:1119px){header{position:static}}
 @media(max-width:359px){header nav a{padding:8px 6px}}
 
 /* Slips: section tabs sticking out of the left edge, like a diary's. On smaller screens, a row of tabs under the header. */
 .slips{display:flex;gap:6px}
-/* Printed serif labels, like a diary's tabs. */
-.slips a{font:400 18px/1 "Instrument Serif",Georgia,serif;letter-spacing:.01em;text-decoration:none;transition:color .15s,background-color .15s,left .2s;
+/* A friendly hand-drawn face, upright so it stays easy to read. */
+.slips a{font:500 15px/1 "Shantell Sans","Comic Neue",system-ui,sans-serif;letter-spacing:.01em;text-decoration:none;transition:color .15s,background-color .15s,left .2s;
   color:#141414;background:color-mix(in srgb,var(--tone) 72%,#111);border:0}
 .slips a:hover{background:color-mix(in srgb,var(--tone) 88%,#111)}
-.slips a[aria-current=true]{background:var(--tone);box-shadow:0 6px 18px rgba(0,0,0,.45)}
+.slips a[aria-current=true]{background:var(--tone);font-weight:600;box-shadow:0 6px 18px rgba(0,0,0,.45)}
 @media(min-width:1120px){
   /* Room for the tabs on the left edge. */
   .band,header,footer{padding-left:max(var(--gutter),88px)}
   /* The tabs share the full height below the header. */
   .slips{position:fixed;left:0;top:calc(64px + env(safe-area-inset-top,0px) + 12px);bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:30;flex-direction:column;gap:6px}
   /* Rotated half a turn so the words read bottom to top; that flips which side is which. */
-  .slips a{flex:1;display:flex;align-items:center;justify-content:center;position:relative;left:-14px;writing-mode:vertical-rl;transform:rotate(180deg);padding:0 16px 0 18px;border-radius:12px 0 0 12px;font-size:21px}
+  .slips a{flex:1;display:flex;align-items:center;justify-content:center;position:relative;left:-14px;writing-mode:vertical-rl;transform:rotate(180deg);padding:0 16px 0 18px;border-radius:12px 0 0 12px;font-size:17px}
   .slips a:hover,.slips a[aria-current=true]{left:0}
 }
 @media(max-width:1119px){
-  .slips{overflow-x:auto;padding:10px 56px 10px max(var(--gutter),env(safe-area-inset-left,0px));border-bottom:1px solid var(--line);scrollbar-width:none}
+  .slips{overflow-x:auto;padding:10px 56px 10px max(var(--gutter),env(safe-area-inset-left,0px));border-bottom:1px solid var(--line);scrollbar-width:none;background:rgba(11,11,11,.85);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
   .slips a{flex:none;padding:9px 12px;border-radius:999px}
 }
 
@@ -180,7 +181,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 </style>
 </head>
 <body>
-<header id="top">
+<div class="topbar" id="top">
+<header>
   <a class="brand" href="#">Scroally</a>
   <nav aria-label="Links">
     <a href="https://github.com/sheesh-meeta/scroally#readme">Docs</a><a href="https://www.npmjs.com/package/scroally">npm</a><a href="https://github.com/sheesh-meeta/scroally">GitHub</a>
@@ -189,6 +191,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 <nav class="slips" aria-label="Sections">
   <a href="#intro">Intro</a><a href="#try">Try it</a><a href="#allies">Allies</a><a href="#tricks">Tricks</a><a href="#studio">Studio</a>
 </nav>
+</div>
 
 <section class="band hero" id="intro">
   <div class="wrap">
@@ -465,7 +468,10 @@ import { checkAlly, getAlly, getCategory, listAllies, listCategories, registerAl
     slips.forEach((a) => a.setAttribute("aria-current", String(a.hash === `#${id}`)));
   }
   addEventListener("scroll", () => { if (!queued) { queued = true; requestAnimationFrame(markSlip); } }, { passive: true });
-  addEventListener("resize", markSlip);
+  /* Jumps land just under the sticky bar, whatever its height on this screen. */
+  const fitPadding = () => (document.documentElement.style.scrollPaddingTop = `${$("#top").offsetHeight}px`);
+  addEventListener("resize", () => { fitPadding(); markSlip(); });
+  fitPadding();
   markSlip();
 
   partsCheck();
