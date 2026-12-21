@@ -40,9 +40,18 @@ code,pre,textarea{font-family:var(--mono);font-size:var(--t-xs)}
 /* Layout: full-width bands split by a fine line, alternating two blacks */
 .band,header,footer{padding-left:max(var(--gutter),env(safe-area-inset-left,0px));padding-right:max(var(--gutter),env(safe-area-inset-right,0px))}
 .band{padding-block:clamp(64px,8vw,112px);border-top:1px solid var(--line)}
-.band.alt{background:var(--band);--panel:#1c1c1c;--raised:#262626;--line:#2a2a2a;--line-strong:#383838}
+/* Each section has its own color, like a diary's slips: a faint tint on the section, the full color on its slip and number. */
+#intro,.slips [href="#intro"]{--tone:#ff6a3d}
+#try,.slips [href="#try"]{--tone:#f2b544}
+#allies,.slips [href="#allies"]{--tone:#9584f7}
+#tricks,[data-slip=tricks],.slips [href="#tricks"]{--tone:#4ea8f5}
+#studio,.slips [href="#studio"]{--tone:#ee6fa8}
+.band{--base:#0b0b0b;background:color-mix(in srgb,var(--tone,#000) 7%,var(--base));
+  --panel:color-mix(in srgb,var(--tone,#000) 7%,#161616);--raised:color-mix(in srgb,var(--tone,#000) 9%,#202020);
+  --line:color-mix(in srgb,var(--tone,#000) 14%,#252525);--line-strong:color-mix(in srgb,var(--tone,#000) 18%,#333)}
+.band.alt{--base:#121212}
 .eyebrow{display:block;margin-bottom:12px;font:500 var(--t-xs)/1 var(--mono);color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
-.eyebrow b{color:var(--accent);font-weight:500;margin-right:8px}
+.eyebrow b{color:var(--tone,var(--accent));font-weight:500;margin-right:8px}
 .wrap{max-width:1160px;margin:0 auto}
 .head{max-width:620px;margin-bottom:40px}
 .head p{margin-top:12px;font-size:var(--t-lg);line-height:1.55;color:var(--muted)}
@@ -88,9 +97,10 @@ header nav a:hover{color:var(--ink);background:var(--raised)}
 
 /* Slips: section tabs sticking out of the left edge, like a diary's. On smaller screens, a row of tabs under the header. */
 .slips{display:flex;gap:6px}
-.slips a{font:500 var(--t-xs)/1 var(--sans);letter-spacing:.02em;color:var(--muted);text-decoration:none;background:var(--raised);border:1px solid var(--line-strong);transition:color .15s,background-color .15s,left .2s}
-.slips a:hover{color:var(--ink)}
-.slips a[aria-current=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.slips a{font:500 var(--t-xs)/1 var(--sans);letter-spacing:.02em;text-decoration:none;transition:color .15s,background-color .15s,left .2s;
+  color:color-mix(in srgb,var(--tone) 55%,#fff);background:color-mix(in srgb,var(--tone) 16%,#151515);border:1px solid color-mix(in srgb,var(--tone) 35%,#222)}
+.slips a:hover{color:#fff}
+.slips a[aria-current=true]{background:var(--tone);border-color:var(--tone);color:#0b0b0b}
 @media(min-width:1000px){
   .slips{position:fixed;left:0;top:50%;transform:translateY(-50%);z-index:30;flex-direction:column}
   /* Rotated half a turn so the words read bottom to top; that flips which side is which. */
