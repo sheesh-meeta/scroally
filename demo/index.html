@@ -10,7 +10,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 100'%3E%3Cpath d='M32 10 C46 22 48 44 46 70 L18 70 C16 44 18 22 32 10Z' fill='%23ff6a3d'/%3E%3Ccircle cx='32' cy='42' r='8' fill='%230b0b0b'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Caveat:wght@600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Instrument+Serif&display=swap">
 <style>
 /* One dark look: black page, slightly raised surfaces, one accent for primary actions only. */
 :root{color-scheme:dark;
@@ -98,18 +98,18 @@ header nav a:hover{color:var(--ink);background:var(--raised)}
 
 /* Slips: section tabs sticking out of the left edge, like a diary's. On smaller screens, a row of tabs under the header. */
 .slips{display:flex;gap:6px}
-/* Handwritten labels, like tabs written on in a diary. */
-.slips a{font:600 19px/1 Caveat,"Segoe Print","Bradley Hand",cursive;letter-spacing:.01em;text-decoration:none;transition:color .15s,background-color .15s,left .2s;
+/* Printed serif labels, like a diary's tabs. */
+.slips a{font:400 18px/1 "Instrument Serif",Georgia,serif;letter-spacing:.01em;text-decoration:none;transition:color .15s,background-color .15s,left .2s;
   color:#141414;background:color-mix(in srgb,var(--tone) 72%,#111);border:0}
 .slips a:hover{background:color-mix(in srgb,var(--tone) 88%,#111)}
-.slips a[aria-current=true]{background:var(--tone);font-weight:700;box-shadow:0 6px 18px rgba(0,0,0,.45)}
+.slips a[aria-current=true]{background:var(--tone);box-shadow:0 6px 18px rgba(0,0,0,.45)}
 @media(min-width:1120px){
   /* Room for the tabs on the left edge. */
   .band,header,footer{padding-left:max(var(--gutter),88px)}
   /* The tabs share the full height below the header. */
   .slips{position:fixed;left:0;top:calc(64px + env(safe-area-inset-top,0px) + 12px);bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:30;flex-direction:column;gap:6px}
   /* Rotated half a turn so the words read bottom to top; that flips which side is which. */
-  .slips a{flex:1;display:flex;align-items:center;justify-content:center;position:relative;left:-14px;writing-mode:vertical-rl;transform:rotate(180deg);padding:0 16px 0 18px;border-radius:12px 0 0 12px;font-size:22px}
+  .slips a{flex:1;display:flex;align-items:center;justify-content:center;position:relative;left:-14px;writing-mode:vertical-rl;transform:rotate(180deg);padding:0 16px 0 18px;border-radius:12px 0 0 12px;font-size:21px}
   .slips a:hover,.slips a[aria-current=true]{left:0}
 }
 @media(max-width:1119px){
