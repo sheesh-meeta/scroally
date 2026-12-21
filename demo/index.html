@@ -40,12 +40,9 @@ code,pre,textarea{font-family:var(--mono);font-size:var(--t-xs)}
 /* Layout: full-width bands split by a fine line, alternating two blacks */
 .band,header,footer{padding-left:max(var(--gutter),env(safe-area-inset-left,0px));padding-right:max(var(--gutter),env(safe-area-inset-right,0px))}
 .band{padding-block:clamp(64px,8vw,112px);border-top:1px solid var(--line)}
-/* Each section has its own color, like a diary's slips: a faint tint on the section, the full color on its slip and number. */
-#intro,.slips [href="#intro"]{--tone:#ff8f6b}
-#try,.slips [href="#try"]{--tone:#f5c56b}
-#allies,.slips [href="#allies"]{--tone:#b1a3fa}
-#tricks,[data-slip=tricks],.slips [href="#tricks"]{--tone:#7cbcf5}
-#studio,.slips [href="#studio"]{--tone:#f59ac0}
+/* Paper: the slips are off-white paper tabs, and the sections take a faint warm tint of the same paper. */
+:root{--paper:#cfc9bd;--paper-hover:#e1dbcf;--paper-bright:#f3eee4}
+.band{--tone:var(--paper-bright)}
 .band{--base:#0b0b0b;background:color-mix(in srgb,var(--tone,#000) 7%,var(--base));
   --panel:color-mix(in srgb,var(--tone,#000) 7%,#161616);--raised:color-mix(in srgb,var(--tone,#000) 9%,#202020);
   --line:color-mix(in srgb,var(--tone,#000) 14%,#252525);--line-strong:color-mix(in srgb,var(--tone,#000) 18%,#333)}
@@ -99,9 +96,9 @@ header nav a:hover{color:var(--ink);background:var(--raised)}
 /* Slips: section tabs sticking out of the left edge, like a diary's. On smaller screens, a row of tabs under the header. */
 .slips{display:flex;gap:6px}
 .slips a{font:500 var(--t-xs)/1 var(--sans);letter-spacing:.02em;text-decoration:none;transition:color .15s,background-color .15s,left .2s;
-  color:#141414;background:color-mix(in srgb,var(--tone) 72%,#111);border:0}
-.slips a:hover{background:color-mix(in srgb,var(--tone) 88%,#111)}
-.slips a[aria-current=true]{background:var(--tone);font-weight:600;box-shadow:0 6px 18px rgba(0,0,0,.45)}
+  color:#141414;background:var(--paper);border:0}
+.slips a:hover{background:var(--paper-hover)}
+.slips a[aria-current=true]{background:var(--paper-bright);font-weight:600;box-shadow:0 6px 18px rgba(0,0,0,.45)}
 @media(min-width:1120px){
   .slips{position:fixed;left:0;top:50%;transform:translateY(-50%);z-index:30;flex-direction:column}
   /* Rotated half a turn so the words read bottom to top; that flips which side is which. */
